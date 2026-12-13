@@ -1,0 +1,16 @@
+{
+  "moveMoney": "转账付款",
+  "search": "搜索",
+  "searchPrompt": "搜索或跳转",
+  "notifications": "{count, plural, =0 {通知} other {通知，# 条新消息}}",
+  "switchBusiness": "切换企业",
+  "language": "语言",
+  "languageName": "简体中文",
+  "theme": "主题",
+  "themeLight": "浅色",
+  "themeDark": "深色",
+  "themeSystem": "跟随系统",
+  "signOut": "退出登录",
+  "placeholderBody": "此模块正在开发中。首页和账户已可使用。",
+  "backHome": "返回首页"
+}

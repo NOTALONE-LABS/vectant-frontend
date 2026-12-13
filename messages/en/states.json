@@ -1,0 +1,20 @@
+{
+  "errorTitle": "We couldn't load this",
+  "errorBody": "Check your connection and try again. If it keeps happening, contact support.",
+  "supportRef": "Reference {ref}",
+  "errors": {
+    "insufficient_funds": "There isn't enough money in that account. Choose another account or a smaller amount.",
+    "invalid_amount": "Enter an amount above zero.",
+    "forbidden": "Your role can't do this. Ask an admin for access.",
+    "not_found": "We couldn't find that. It may have been removed.",
+    "network": "You seem to be offline. Check your connection and try again.",
+    "not_pending": "This was already decided by someone else.",
+    "invalid_code": "That code didn't work. Try again.",
+    "not_cancellable": "This can't be cancelled any more.",
+    "unknown": "Something went wrong on our side. Try again in a moment."
+  },
+  "restrictedTitle": "Not available to your role",
+  "restrictedBody": "Ask an admin if you need access.",
+  "notFoundTitle": "We couldn't find this page",
+  "notFoundBody": "It may have moved, or the link is out of date."
+}

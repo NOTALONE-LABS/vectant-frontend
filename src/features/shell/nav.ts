@@ -39,5 +39,3 @@ export const NAV_GROUPS: { id: "banking" | "capital"; items: NavId[] }[] = [
 
 export const TAB_ITEMS: NavId[] = ["home", "accounts", "cards"];
 export const MORE_ITEMS: NavId[] = ["payments", "earn", "borrow", "trade", "team", "settings", "help"];
-/** Sections that exist as routes but are not built yet. */
-export const PLACEHOLDER_SECTIONS: NavId[] = ["payments", "cards", "earn", "borrow", "trade", "team", "settings", "help"];

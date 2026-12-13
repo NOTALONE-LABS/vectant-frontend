@@ -1,0 +1,9 @@
+{
+  "title": "Accounts",
+  "open": "Open account",
+  "cash": "Cash accounts",
+  "wallets": "Crypto wallets",
+  "openCash": "Open a cash account",
+  "createWallet": "Create a wallet",
+  "assetCount": "{count, plural, one {# asset} other {# assets}}"
+}

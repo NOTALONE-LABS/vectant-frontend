@@ -1,0 +1,22 @@
+{
+  "converted": "Converted {from} to {to}",
+  "moved": "Moved {from} to {to}",
+  "movedSame": "Moved between your accounts",
+  "deposit": "Deposit",
+  "yield": "Yield paid",
+  "loan": "Loan drawn",
+  "repayment": "Loan repayment",
+  "trade": "Trade",
+  "fee": "Fee",
+  "received": "Received",
+  "needsApproval": "Needs approval · {given} of {required}",
+  "cardEnding": "Card ending {last4}",
+  "scheduledFor": "Scheduled for {date}",
+  "statusCompleted": "Completed",
+  "statusPending": "Pending",
+  "statusFailed": "Failed",
+  "statusProcessing": "Processing",
+  "statusScheduled": "Scheduled",
+  "statusRejected": "Rejected",
+  "statusDeclined": "Declined"
+}

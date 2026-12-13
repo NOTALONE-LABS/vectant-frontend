@@ -1,0 +1,16 @@
+{
+  "title": "Preview",
+  "intro": "Sample data for trying the app. Not part of the product.",
+  "viewAs": "View as",
+  "verification": "Verification",
+  "approved": "Approved",
+  "in_review": "In review",
+  "action_required": "Action required",
+  "rejected": "Rejected",
+  "not_started": "Not started",
+  "failNext": "Next payment fails",
+  "empty": "Empty business",
+  "signOut": "Sign out",
+  "reset": "Reset sample data",
+  "resetDone": "Sample data reset"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "账户",
+  "open": "开立账户",
+  "cash": "现金账户",
+  "wallets": "加密钱包",
+  "openCash": "开立现金账户",
+  "createWallet": "创建钱包",
+  "assetCount": "{count} 种资产"
+}

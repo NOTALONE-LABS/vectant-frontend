@@ -106,3 +106,38 @@
     animation: none;
   }
 }
+
+@keyframes vt-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+@keyframes vt-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+@keyframes vt-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+@utility animate-step-in {
+  animation: vt-step-in var(--duration-base) var(--ease-enter);
+}
+@utility animate-step-back {
+  animation: vt-step-back var(--duration-base) var(--ease-enter);
+}
+@utility animate-bar {
+  transform-origin: 50% 27px;
+  animation: vt-bar var(--duration-slow) var(--ease-enter) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-step-in,
+  .animate-step-back,
+  .animate-bar {
+    animation: none;
+  }
+}

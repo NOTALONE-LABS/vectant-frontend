@@ -10,6 +10,12 @@ export class ApiError extends Error {
   }
 }
 
+/** Called when the API says the session has ended. Set by the app shell. */
+let onUnauthenticated: () => void = () => {};
+export const setUnauthenticatedHandler = (fn: () => void) => {
+  onUnauthenticated = fn;
+};
+
 let activeLocale = "en";
 /** Set once by the app providers so every request carries the user's language. */
 export const setApiLocale = (locale: string) => {
@@ -35,6 +41,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   }
   if (!response.ok) {
     const problem = await response.json().catch(() => ({}));
+    if (response.status === 401) onUnauthenticated();
     throw new ApiError(response.status, problem.code ?? "unknown", problem.supportRef);
   }
   return response.status === 204 ? (undefined as T) : response.json();

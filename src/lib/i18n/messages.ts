@@ -1,11 +1,12 @@
 import type { Locale } from "./config";
-import type en from "../../../messages/en.json";
+import { NAMESPACES, type Messages } from "./namespaces";
 
-export type Messages = typeof en;
+export type { Messages };
 
-const loaders: Record<Locale, () => Promise<Messages>> = {
-  en: () => import("../../../messages/en.json").then((m) => m.default),
-  zh: () => import("../../../messages/zh.json").then((m) => m.default as Messages),
-};
-
-export const loadMessages = (locale: Locale) => loaders[locale]();
+/** One JSON file per area and language: messages/{locale}/{namespace}.json */
+export async function loadMessages(locale: Locale): Promise<Messages> {
+  const entries = await Promise.all(
+    NAMESPACES.map(async (ns) => [ns, (await import(`../../../messages/${locale}/${ns}.json`)).default] as const),
+  );
+  return Object.fromEntries(entries) as unknown as Messages;
+}

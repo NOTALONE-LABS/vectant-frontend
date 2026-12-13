@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "use-intl";
 import { Dialog } from "@/components/ui/dialog";
 import { Badge, RowIcon } from "@/components/ui/primitives";
-import { toast } from "@/components/ui/toast";
+import { openMoveFlow } from "@/features/move/store";
 import { useAccess } from "@/lib/access";
 import { useMe } from "@/lib/api/queries";
 import { useLocalePath } from "@/lib/i18n/navigation";
@@ -40,7 +40,7 @@ export function MoveMoneyLauncher() {
             className={rowClass}
             onClick={() => {
               setLauncherOpen(false);
-              toast(t("common.comingSoon"));
+              openMoveFlow({ kind: id });
             }}
           >
             <RowIcon tone={id === "send" ? "accent" : "neutral"}>

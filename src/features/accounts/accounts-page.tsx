@@ -1,7 +1,9 @@
 "use client";
 
 import { Plus } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { useLocalePath } from "@/lib/i18n/navigation";
 import { useTranslations } from "use-intl";
 import { Amount } from "@/components/shared/amount";
 import { ErrorState } from "@/components/shared/states";
@@ -21,6 +23,7 @@ export function AccountsPage() {
   const t = useTranslations();
   const format = useFormat();
   const { can } = useAccess();
+  const href = useLocalePath();
   const cash = useCashAccounts();
   const wallets = useWallets();
   const soon = () => toast(t("common.comingSoon"));
@@ -40,25 +43,25 @@ export function AccountsPage() {
 
       <Group title={t("accounts.cash")} total={cash.data?.total} error={cash.error} onRetry={cash.refetch} loading={!cash.data}>
         {cash.data?.items.map((account) => (
-          <button key={account.id} className={tile} onClick={soon}>
+          <Link key={account.id} className={tile} href={href(`/accounts/cash/${account.id}`)}>
             <TileHead mark={account.jurisdiction.code} title={account.name} detail={`${account.currency} · ${account.jurisdiction.name}`} />
             <Amount value={account.balance} size="md" />
-          </button>
+          </Link>
         ))}
         {manage && <NewTile label={t("accounts.openCash")} onClick={soon} />}
       </Group>
 
       <Group title={t("accounts.wallets")} total={wallets.data?.total} error={wallets.error} onRetry={wallets.refetch} loading={!wallets.data}>
         {wallets.data?.items.map((wallet) => {
-          const held = wallet.holdings.filter((h) => !isZero(h));
+          const held = wallet.holdings.filter((h) => !isZero(h.balance));
           return (
-            <button key={wallet.id} className={tile} onClick={soon}>
+            <Link key={wallet.id} className={tile} href={href(`/accounts/wallets/${wallet.id}`)}>
               <TileHead mark={wallet.symbol} title={wallet.name} detail={`${wallet.chain} · ${t("accounts.assetCount", { count: held.length })}`} />
               <span className="grid">
                 <Amount value={wallet.value} size="md" />
-                <span className="num truncate text-body-small text-text-muted">{held.map((h) => format.money(h)).join(" · ")}</span>
+                <span className="num truncate text-body-small text-text-muted">{held.map((h) => format.money(h.balance)).join(" · ")}</span>
               </span>
-            </button>
+            </Link>
           );
         })}
         {manage && <NewTile label={t("accounts.createWallet")} onClick={soon} />}

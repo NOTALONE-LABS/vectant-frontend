@@ -1,0 +1,19 @@
+{
+  "main": "Main navigation",
+  "banking": "Banking",
+  "capital": "Capital",
+  "home": "Home",
+  "accounts": "Accounts",
+  "payments": "Payments",
+  "cards": "Cards",
+  "earn": "Earn",
+  "borrow": "Borrow",
+  "trade": "Trade",
+  "team": "Team",
+  "settings": "Settings",
+  "help": "Help",
+  "more": "More",
+  "waiting": "{count} waiting",
+  "collapse": "Collapse sidebar",
+  "expand": "Expand sidebar"
+}

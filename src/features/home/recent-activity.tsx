@@ -6,7 +6,6 @@ import { ErrorState } from "@/components/shared/states";
 import { TransactionRow } from "@/components/shared/transaction-row";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, Skeleton } from "@/components/ui/primitives";
-import { toast } from "@/components/ui/toast";
 import { useAccess } from "@/lib/access";
 import { useRecentTransactions } from "@/lib/api/queries";
 import { useLocalePath } from "@/lib/i18n/navigation";
@@ -47,7 +46,7 @@ export function RecentActivity() {
         <ul>
           {data.items.map((tx) => (
             <li key={tx.id} className="border-t border-border first:border-t-0">
-              <TransactionRow tx={tx} onOpen={() => toast(t("common.comingSoon"))} />
+              <TransactionRow tx={tx} />
             </li>
           ))}
         </ul>

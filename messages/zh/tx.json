@@ -1,0 +1,22 @@
+{
+  "converted": "{from} 兑换为 {to}",
+  "moved": "{from} 转入 {to}",
+  "movedSame": "自有账户间转账",
+  "deposit": "存入",
+  "yield": "收益发放",
+  "loan": "贷款放款",
+  "repayment": "贷款还款",
+  "trade": "交易",
+  "fee": "费用",
+  "received": "收款",
+  "needsApproval": "待审批 · 已批准 {given}/{required}",
+  "cardEnding": "卡片尾号 {last4}",
+  "scheduledFor": "计划于 {date}",
+  "statusCompleted": "已完成",
+  "statusPending": "待审批",
+  "statusFailed": "失败",
+  "statusProcessing": "处理中",
+  "statusScheduled": "已排期",
+  "statusRejected": "已拒绝",
+  "statusDeclined": "已拒付"
+}

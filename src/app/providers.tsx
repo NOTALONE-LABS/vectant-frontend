@@ -10,7 +10,7 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
 
 /** Until the real API exists the app talks to a mock backend running in the browser. */
-const MOCKING = process.env.NEXT_PUBLIC_API_MOCKING !== "off";
+import { MOCKING } from "@/lib/api/mocking";
 
 export function Providers({ locale, messages, children }: { locale: Locale; messages: Messages; children: ReactNode }) {
   const [queryClient] = useState(

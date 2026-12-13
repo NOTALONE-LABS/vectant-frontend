@@ -104,7 +104,7 @@ export function Sidebar() {
               <span className={cn("min-w-0 flex-1", whenExpanded)}>
                 <span className="strong block truncate text-body-small">{me.business.name}</span>
                 <span className="block truncate text-caption text-brand-muted">
-                  {me.user.name} · {me.user.role}
+                  {me.user.name} · {me.user.roleLabel}
                 </span>
               </span>
               <ChevronsUpDown className={cn("size-4 shrink-0", whenExpanded)} strokeWidth={1.5} aria-hidden="true" />

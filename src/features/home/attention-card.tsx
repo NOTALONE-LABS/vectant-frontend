@@ -3,7 +3,8 @@
 import { ChevronRight, Clock, FileText, TriangleAlert, X } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { Badge, Card, CardHeader, RowIcon } from "@/components/ui/primitives";
-import { toast } from "@/components/ui/toast";
+import Link from "next/link";
+import { useLocalePath } from "@/lib/i18n/navigation";
 import { useAttention } from "@/lib/api/queries";
 import type { AttentionItem } from "@/lib/api/types";
 import { useFormat } from "@/lib/i18n/format";
@@ -12,6 +13,7 @@ import { useFormat } from "@/lib/i18n/format";
 export function AttentionCard() {
   const t = useTranslations();
   const format = useFormat();
+  const href = useLocalePath();
   const { data } = useAttention();
   const items = data?.items.slice(0, 5) ?? [];
   if (items.length === 0) return null;
@@ -20,6 +22,7 @@ export function AttentionCard() {
     switch (item.type) {
       case "approvals":
         return {
+          to: "/payments/approvals",
           tone: "warning" as const,
           icon: <Clock strokeWidth={1.5} />,
           title: t("home.attentionApprovals", { count: item.count }),
@@ -32,6 +35,7 @@ export function AttentionCard() {
         };
       case "payment_failed":
         return {
+          to: `/transactions/${item.transactionId}`,
           tone: "negative" as const,
           icon: <X strokeWidth={1.5} />,
           title: t("home.attentionFailed", { name: item.counterparty }),
@@ -39,6 +43,7 @@ export function AttentionCard() {
         };
       case "loan_health":
         return {
+          to: `/borrow/${item.loanId}`,
           tone: "warning" as const,
           icon: <TriangleAlert strokeWidth={1.5} />,
           title: t("home.attentionLoan"),
@@ -46,6 +51,7 @@ export function AttentionCard() {
         };
       case "document_needed":
         return {
+          to: "/settings/business",
           tone: "accent" as const,
           icon: <FileText strokeWidth={1.5} />,
           title: t("home.attentionDocument"),
@@ -64,8 +70,8 @@ export function AttentionCard() {
           const d = describe(item);
           return (
             <li key={item.id} className="border-t border-border first:border-t-0">
-              <button
-                onClick={() => toast(t("common.comingSoon"))}
+              <Link
+                href={href(d.to)}
                 className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast ease-standard hover:bg-surface-sunken md:px-6 [li:last-child>&]:rounded-b-xl"
               >
                 <RowIcon tone={d.tone}>{d.icon}</RowIcon>
@@ -74,7 +80,7 @@ export function AttentionCard() {
                   <span className="block text-body-small text-text-muted">{d.detail}</span>
                 </span>
                 <ChevronRight className="size-4 shrink-0 text-text-muted" strokeWidth={1.5} aria-hidden="true" />
-              </button>
+              </Link>
             </li>
           );
         })}
