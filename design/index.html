@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectant brand sheet</title>
+<meta name="claude:search" content="Brand sheet and design foundations for Vectant, a neobank for businesses. Shows three logo directions with a recommendation, the colour system in light and dark, the type scale in English and Simplified Chinese, spacing, motion, voice, and the core money components. A design system reference page with theme and language switches.">
+<link rel="icon" href="brand/logo/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..650&family=Geist+Mono:wght@400..5&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="components/components.css">
+<style>
+  /* Page layout only. Layout idea: one 1120px column, numbered sections, specimens on cards. All colour and type come from tokens.css. */
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 0 24px 96px; }
+  .top { position: sticky; top: 0; z-index: 10; background: var(--color-background); border-bottom: 1px solid var(--color-border); }
+  .top-in { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .top-in .logo { height: 24px; color: var(--color-text); display: block; }
+  .top nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+  .top nav a { padding: 6px 10px; border-radius: var(--radius-sm); color: var(--color-text-muted); text-decoration: none; font-size: 13px; font-weight: 500; }
+  .top nav a:hover { background: var(--color-surface-sunken); color: var(--color-text); }
+  .seg { display: inline-flex; padding: 2px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+  .seg button { height: 28px; padding: 0 10px; border: 0; border-radius: 5px; background: none; font: inherit; font-size: 13px; font-weight: 500; color: var(--color-text-muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--color-surface-sunken); color: var(--color-text); }
+  header.intro { padding: 72px 0 40px; display: grid; gap: 16px; max-width: 720px; }
+  header.intro p { margin: 0; color: var(--color-text-muted); font-size: 17px; line-height: 26px; }
+  h1, h2, h3, p { margin: 0; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  section { padding: 56px 0 0; display: grid; gap: 24px; }
+  .sec-head { display: grid; gap: 8px; max-width: 680px; }
+  .sec-head .n { color: var(--color-accent-text); }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) { .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .grid > *, .stack > * { min-width: 0; }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .stack { display: grid; gap: 12px; align-content: start; }
+  .flex { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .spec { padding: 24px; min-width: 0; }
+  .spec > .t-caption { color: var(--color-text-muted); margin-bottom: 4px; }
+  .dir .stage { display: grid; place-items: center; height: 180px; border-bottom: 1px solid var(--color-border); color: var(--color-accent); }
+  .dir .stage svg { width: 88px; height: 88px; }
+  .dir .body { padding: 20px 24px 24px; display: grid; gap: 8px; }
+  .dir.pick { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-border); }
+  .dir .mini { display: flex; gap: 16px; align-items: center; color: var(--color-text); padding-top: 8px; }
+  .lightbox, .darkbox { display: grid; place-items: center; min-height: 160px; padding: 32px; border-radius: var(--radius-xl); border: 1px solid var(--color-border); }
+  .lightbox { background: #ffffff; } .darkbox { background: #0b0e15; }
+  .lightbox img, .darkbox img { height: 40px; max-width: 100%; }
+  .sizes { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+  .sizes figure { margin: 0; display: grid; gap: 8px; justify-items: center; }
+  .scale { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); }
+  .scale div { height: 56px; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; font-weight: 600; }
+  .sw { display: flex; gap: 12px; align-items: center; min-width: 0; }
+  .sw i { width: 40px; height: 40px; border-radius: var(--radius-md); border: 1px solid var(--color-border); flex: none; }
+  .sw code, code { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); }
+  .type-row { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--color-border); }
+  .type-row:first-child { border-top: 0; }
+  .type-row > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .type-row { grid-template-columns: 1fr; gap: 4px; } header.intro { padding-top: 40px; } }
+  .sp { display: flex; align-items: center; gap: 12px; } .sp i { height: 12px; background: var(--color-accent); border-radius: 2px; }
+  .rad { width: 64px; height: 64px; border: 1px solid var(--color-border-strong); background: var(--color-surface); }
+  .elev { height: 72px; border-radius: var(--radius-lg); background: var(--color-surface-raised); display: grid; place-items: center; }
+  table.plain { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px; }
+  table.plain th, table.plain td { text-align: start; padding: 10px 12px 10px 0; border-top: 1px solid var(--color-border); vertical-align: top; }
+  table.plain th { border-top: 0; color: var(--color-text-muted); font-weight: 500; }
+  .scroll { overflow-x: auto; }
+  .do { border-inline-start: 3px solid var(--color-positive-solid); padding-inline-start: 12px; }
+  .dont { border-inline-start: 3px solid var(--color-negative-solid); padding-inline-start: 12px; color: var(--color-text-muted); }
+  .phone { width: 100%; max-width: 390px; border: 1px solid var(--color-border); border-radius: 32px; background: var(--color-background); overflow: hidden; }
+  .phone-in { padding: 20px 16px 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .empty { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 40px 24px; }
+  .empty svg { width: 120px; height: 80px; }
+  .icons { display: flex; gap: 20px; flex-wrap: wrap; color: var(--color-text); }
+  .icons svg { width: 24px; height: 24px; }
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .motion-demo { height: 6px; border-radius: 3px; background: var(--color-border); position: relative; overflow: hidden; }
+  .motion-demo::after { content: ""; position: absolute; inset: 0 60% 0 0; background: var(--color-accent); border-radius: 3px; animation: slide 2.4s var(--ease-standard) infinite alternate; }
+  @keyframes slide { to { inset: 0 0 0 60%; } }
+  @media (prefers-reduced-motion: reduce) { .motion-demo::after { animation: none; } html { scroll-behavior: auto; } }
+  footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 13px; }
+</style>
+</head>
+<body class="vt">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-up-right" viewBox="0 0 24 24" class="ico"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down-left" viewBox="0 0 24 24" class="ico"><path d="M17 7 7 17M16 17H7V8"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" class="ico"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" class="ico"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" class="ico"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" class="ico"><path d="M12 4 2.8 19.5h18.4L12 4ZM12 10v4.5M12 17.2v.1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" class="ico"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" class="ico"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" class="ico"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" class="ico"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.5Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" class="ico"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.2 3.2-5 6.5-5s5.9 1.8 6.5 5M16 5.200a3.5 3.5 0 0 1 0 6.600M18.5 14.800c1.7.7 2.7 2.3 3 4.7"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24" class="ico"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+</svg>
+
+<div class="top">
+  <div class="top-in">
+    <svg class="logo" viewBox="0 0 131.6 32" aria-label="Vectant"><use href="#lockup"/></svg>
+    <nav aria-label="Sections">
+      <a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#voice">Voice</a>
+    </nav>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-zh" aria-pressed="false">中文</button>
+    </div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" id="theme-light" aria-pressed="false">Light</button><button type="button" id="theme-dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+<header class="intro">
+  <span class="chip chip-accent" style="justify-self:start">Phase 1 of 4 · Brand and foundations</span>
+  <h1 class="t-display">Money that moves with intent.</h1>
+  <p>Vectant is a neobank for businesses. This sheet sets the identity: a mark built from a single vector, a near-neutral interface with one cobalt accent, and numbers set large enough to lead every screen. Switch theme and language in the bar above to check both.</p>
+</header>
+
+<!-- ============ LOGO ============ -->
+<section id="logo">
+  <div class="sec-head"><span class="t-caption n">01 · Logo</span><h2 class="t-h1">Three directions, one recommendation</h2>
+    <p class="t-muted">Each direction reads the name as vector: direction, movement, magnitude. All three are one colour, simple geometry, and avoid coins, chains, shields and columns.</p></div>
+
+  <div class="grid g3">
+    <article class="card dir pick">
+      <div class="stage"><svg viewBox="0 0 32 32"><use href="#sym"/></svg></div>
+      <div class="body">
+        <div class="flex"><h3 class="t-h3">A · Vector V</h3><span class="chip chip-accent">Recommended</span></div>
+        <p class="t-small t-muted">One continuous stroke: it sets off, turns once, and the second arm travels further than the first. It is the initial, a direction and a magnitude in three points. Holds at 16 px and draws itself in one motion for loading and success states.</p>
+        <div class="mini"><svg viewBox="0 0 32 32" width="16" height="16"><use href="#sym"/></svg><svg viewBox="0 0 32 32" width="24" height="24"><use href="#sym"/></svg><svg viewBox="0 0 131.6 32" height="20"><use href="#lockup"/></svg></div>
+      </div>
+    </article>
+    <article class="card dir">
+      <div class="stage"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.6"><path d="M5.5 26.5 9 19.500M12.5 26.500l6.5-13M19.5 26.5 30 5.5"/></svg></div>
+      <div class="body">
+        <h3 class="t-h3">B · Magnitude</h3>
+        <p class="t-small t-muted">Three parallel vectors of growing length. Reads as momentum and scale, and echoes a bar chart without being one. Weaker as a letter: nothing says V, and at 16 px the three bars start to merge.</p>
+      </div>
+    </article>
+    <article class="card dir">
+      <div class="stage"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.2"><circle cx="7.5" cy="24.5" r="3.8" fill="currentColor" stroke="none"/><path d="M14 18 26.5 5.500M16.5 5.500h10v10"/></svg></div>
+      <div class="body">
+        <h3 class="t-h3">C · Origin</h3>
+        <p class="t-small t-muted">A point and the vector leaving it: a payment with a clear origin and destination. The most literal of the three and the friendliest, but an arrow from a dot is common in fintech and harder to own.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="grid g2">
+    <div class="lightbox"><img src="brand/logo/lockup-light.svg" alt="Vectant lock-up on light"></div>
+    <div class="darkbox"><img src="brand/logo/lockup-dark.svg" alt="Vectant lock-up on dark"></div>
+  </div>
+
+  <div class="card spec">
+    <div class="sizes">
+      <figure><img src="brand/logo/app-icon.svg" width="96" height="96" alt=""><figcaption class="t-caption t-muted">App icon</figcaption></figure>
+      <figure><img src="brand/logo/app-icon-dark.svg" width="96" height="96" alt=""><figcaption class="t-caption t-muted">App icon, dark</figcaption></figure>
+      <figure><img src="brand/logo/favicon.svg" width="32" height="32" alt=""><figcaption class="t-caption t-muted">Favicon 32</figcaption></figure>
+      <figure><img src="brand/logo/favicon.svg" width="16" height="16" alt=""><figcaption class="t-caption t-muted">16</figcaption></figure>
+      <figure><svg viewBox="0 0 32 32" width="48" height="48" style="color:var(--color-text)"><use href="#sym"/></svg><figcaption class="t-caption t-muted">One colour</figcaption></figure>
+      <figure><svg viewBox="0 0 7315 1640" width="125" height="28" style="color:var(--color-text)"><use href="#wm"/></svg><figcaption class="t-caption t-muted">Wordmark</figcaption></figure>
+    </div>
+    <p class="t-small t-muted" style="margin-top:20px;max-width:680px">Clear space equals the stroke width of the symbol on every side. Minimum sizes: symbol 16 px, lock-up 20 px tall. The wordmark is Inter SemiBold in lower case, tracked in 2%, outlined so it needs no font. The symbol is accent on neutral backgrounds, or the current text colour when one colour is all there is. Never tilt it, outline it, or put it on a photograph.</p>
+  </div>
+</section>
+
+<!-- ============ COLOUR ============ -->
+<section id="colour">
+  <div class="sec-head"><span class="t-caption n">02 · Colour</span><h2 class="t-h1">Near-neutral, with one cobalt accent</h2>
+    <p class="t-muted">Cobalt sits between bank blue and crypto violet without being either. Neutrals lean a few degrees toward it so greys feel chosen. Green, red and amber only ever mean positive, negative and warning. Every pair used for text passes WCAG AA in both themes.</p></div>
+  <div class="stack">
+    <div class="t-caption t-muted">Accent · cobalt 50–950</div><div class="scale" data-scale="accent"></div>
+    <div class="t-caption t-muted">Neutral 50–950</div><div class="scale" data-scale="neutral"></div>
+  </div>
+  <div class="grid g4" id="semantic"></div>
+  <div class="card spec stack">
+    <div class="t-caption">Semantic status, each with foreground, subtle background and border</div>
+    <div class="flex">
+      <span class="chip chip-positive"><svg><use href="#i-check"/></svg><span data-zh="已完成">Completed</span></span>
+      <span class="chip chip-warning"><svg><use href="#i-clock"/></svg><span data-zh="待审批">Needs approval</span></span>
+      <span class="chip chip-negative"><svg><use href="#i-x"/></svg><span data-zh="失败">Failed</span></span>
+      <span class="chip chip-info"><svg><use href="#i-info"/></svg><span data-zh="处理中">Processing</span></span>
+      <span class="chip"><span data-zh="已排期">Scheduled</span></span>
+    </div>
+    <div class="t-caption" style="margin-top:12px">Chart palette, 8 colours, tuned separately for each theme</div>
+    <svg id="chart" viewBox="0 0 640 120" style="width:100%;max-width:640px;height:auto" role="img" aria-label="Eight chart colours shown as bars"></svg>
+    <p class="t-small t-muted" style="max-width:680px">The series alternate light and dark so they stay apart for colour-blind viewers. Under simulated protanopia, deuteranopia and tritanopia the closest pair stays at ΔE 5 or more. Charts still label series directly and never rely on colour alone.</p>
+  </div>
+</section>
+
+<!-- ============ TYPE ============ -->
+<section id="type">
+  <div class="sec-head"><span class="t-caption n">03 · Typography</span><h2 class="t-h1">Inter, with numerals in charge</h2>
+    <p class="t-muted">Inter has true tabular figures, a weight axis that lets numerals sit at 550, and an x-height that matches PingFang SC and Noto Sans SC closely. Chinese gets taller line-heights and no negative tracking. Geist Mono is used only for addresses, IBANs and codes.</p></div>
+  <div class="card spec">
+    <div class="type-row"><div class="t-caption t-muted">Numeric XL · 48/56 · 550</div><div class="amt-xl">US$1,284,930<span class="amt-minor">.42</span></div></div>
+    <div class="type-row"><div class="t-caption t-muted">Numeric LG · 32/40 · 550</div><div class="amt-lg">HK$97,344<span class="amt-minor">.00</span> &nbsp; 0.8421 <span class="amt-minor">ETH</span></div></div>
+    <div class="type-row"><div class="t-caption t-muted">Display · 40/48 · 600</div><div class="t-display" data-zh="让每一笔资金都有方向">Money that moves with intent</div></div>
+    <div class="type-row"><div class="t-caption t-muted">Heading 1 · 28/36 · 600</div><div class="t-h1" data-zh="上午好，美玲">Good morning, Mei Ling</div></div>
+    <div class="type-row"><div class="t-caption t-muted">Heading 2 · 22/28 · 600</div><div class="t-h2" data-zh="需要您处理">Needs attention</div></div>
+    <div class="type-row"><div class="t-caption t-muted">Heading 3 · 17/24 · 600</div><div class="t-h3" data-zh="现金账户">Cash accounts</div></div>
+    <div class="type-row"><div class="t-caption t-muted">Body · 15/22 · 400</div><div class="t-body" style="max-width:60ch" data-zh="这笔付款需要财务团队的两位成员批准。批准后，款项将在一个工作日内到账。">This payment needs approval from two people in Finance. Once approved, it arrives within one business day.</div></div>
+    <div class="type-row"><div class="t-caption t-muted">Body small · 13/18 · 400</div><div class="t-small t-muted" data-zh="汇率在 24 秒内有效">Rate held for 24 seconds</div></div>
+    <div class="type-row"><div class="t-caption t-muted">Caption · 12/16 · 500</div><div class="t-caption t-muted" data-zh="2026年12月12日 · 参考编号 VT-8842-1907">12 Dec 2026 · Reference VT-8842-1907</div></div>
+    <div class="type-row"><div class="t-caption t-muted">Mono · 13/18 · 450</div><div class="t-mono">GB29 NWBK 6016 1331 9268 19 · 0x71C7…9A3f</div></div>
+  </div>
+</section>
+
+<!-- ============ FOUNDATIONS ============ -->
+<section id="foundations">
+  <div class="sec-head"><span class="t-caption n">04 · Foundations</span><h2 class="t-h1">Spacing, shape, depth, icons, motion</h2></div>
+  <div class="grid g2">
+    <div class="card spec stack">
+      <div class="t-caption">Spacing · 4 px grid</div>
+      <div class="sp"><i style="width:4px"></i><code>1 · 4</code></div><div class="sp"><i style="width:8px"></i><code>2 · 8</code></div><div class="sp"><i style="width:12px"></i><code>3 · 12</code></div>
+      <div class="sp"><i style="width:16px"></i><code>4 · 16</code></div><div class="sp"><i style="width:24px"></i><code>6 · 24</code></div><div class="sp"><i style="width:32px"></i><code>8 · 32</code></div>
+      <div class="sp"><i style="width:48px"></i><code>12 · 48</code></div><div class="sp"><i style="width:64px"></i><code>16 · 64</code></div>
+    </div>
+    <div class="card spec stack">
+      <div class="t-caption">Radius</div>
+      <div class="flex">
+        <div class="stack" style="justify-items:center"><div class="rad" style="border-radius:var(--radius-sm)"></div><code>sm 6 · chips, small buttons</code></div>
+        <div class="stack" style="justify-items:center"><div class="rad" style="border-radius:var(--radius-md)"></div><code>md 8 · buttons, inputs</code></div>
+        <div class="stack" style="justify-items:center"><div class="rad" style="border-radius:var(--radius-xl)"></div><code>xl 16 · cards</code></div>
+        <div class="stack" style="justify-items:center"><div class="rad" style="border-radius:var(--radius-2xl)"></div><code>2xl 24 · sheets</code></div>
+      </div>
+      <div class="t-caption" style="margin-top:12px">Elevation · borders first, shadows only for things that float</div>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="elev" style="border:1px solid var(--color-border)"><code>border · cards</code></div>
+        <div class="elev" style="box-shadow:var(--shadow-md)"><code>md · popovers</code></div>
+        <div class="elev" style="box-shadow:var(--shadow-lg)"><code>lg · dialogs</code></div>
+      </div>
+    </div>
+    <div class="card spec stack">
+      <div class="t-caption">Iconography · Lucide, 1.5 px stroke, 16 / 20 / 24</div>
+      <div class="icons"><svg><use href="#i-home"/></svg><svg><use href="#i-up-right"/></svg><svg><use href="#i-down-left"/></svg><svg><use href="#i-swap"/></svg><svg><use href="#i-card"/></svg><svg><use href="#i-scan"/></svg><svg><use href="#i-users"/></svg><svg><use href="#i-clock"/></svg><svg><use href="#i-copy"/></svg></div>
+      <p class="t-small t-muted">Outline only, round caps and joins. Icons take the text colour; the accent is reserved for the one primary action. Custom icons are drawn only where Lucide has none, on the same 24 px grid.</p>
+    </div>
+    <div class="card spec stack">
+      <div class="t-caption">Motion · 150 to 250 ms, functional</div>
+      <div class="motion-demo"></div>
+      <div class="scroll"><table class="plain">
+        <tr><th>Transition</th><th>Behaviour</th></tr>
+        <tr><td>Sheet open</td><td>Rises 24 px and fades in, 320 ms, enter easing. Overlay fades 200 ms.</td></tr>
+        <tr><td>Step change</td><td>Outgoing step fades and shifts 8 px back, incoming follows, 200 ms total.</td></tr>
+        <tr><td>Success</td><td>The V draws along its path in 250 ms, then the timeline fades in.</td></tr>
+        <tr><td>Reduced motion</td><td>All durations drop to 0. Only opacity changes remain.</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card empty">
+      <svg viewBox="0 0 120 80" fill="none" aria-hidden="true"><path d="M8 64h104" stroke="var(--color-border-strong)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="24" cy="64" r="4" fill="var(--color-surface)" stroke="var(--color-border-strong)" stroke-width="1.5"/><path d="M24 64 52 64 96 20" stroke="var(--color-accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="96" cy="20" r="5" fill="var(--color-accent)"/></svg>
+      <h3 class="t-h3" data-zh="还没有付款记录">No payments yet</h3>
+      <p class="t-small t-muted" style="max-width:36ch" data-zh="向供应商、承包商或员工付款后，记录会显示在这里。">Payments to suppliers, contractors and employees will show up here once you send one.</p>
+      <button class="btn btn-primary" type="button"><span data-zh="付款">Send money</span></button>
+    </div>
+    <div class="card spec stack">
+      <div class="t-caption">Illustration and empty states</div>
+      <p class="t-small t-muted">Every illustration is a small diagram of points and vectors: neutral dashed baselines, one accent path, one filled destination. Maximum 120 × 80 px, 1.5 to 2.5 px strokes, no characters, no gradients. The empty state always pairs one sentence that explains the feature with the first action.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPONENTS ============ -->
+<section id="components">
+  <div class="sec-head"><span class="t-caption n">05 · Core components</span><h2 class="t-h1">The pieces every screen is built from</h2>
+    <p class="t-muted">A first set, enough to judge the visual language. The full library in the brief follows in phase 2 once this direction is approved.</p></div>
+
+  <div class="grid g2">
+    <div class="card spec stack">
+      <div class="t-caption">Button · primary, secondary, ghost, destructive</div>
+      <div class="flex"><button class="btn btn-primary" type="button"><svg><use href="#i-up-right"/></svg><span data-zh="转账付款">Move money</span></button><button class="btn btn-secondary" type="button"><span data-zh="添加收款人">Add recipient</span></button><button class="btn btn-ghost" type="button"><span data-zh="取消">Cancel</span></button><button class="btn btn-destructive" type="button"><span data-zh="冻结卡片">Freeze card</span></button></div>
+      <div class="t-caption">States · hover, focus, loading, disabled</div>
+      <div class="flex"><button class="btn btn-primary is-hover" type="button"><span data-zh="悬停">Hover</span></button><button class="btn btn-primary is-focus" type="button"><span data-zh="聚焦">Focus</span></button><button class="btn btn-primary is-loading" type="button"><span data-zh="发送中">Sending</span></button><button class="btn btn-primary" type="button" disabled><span data-zh="不可用">Disabled</span></button></div>
+      <div class="t-caption">Sizes · 32, 40, 48</div>
+      <div class="flex"><button class="btn btn-secondary btn-sm" type="button"><span data-zh="导出">Export</span></button><button class="btn btn-secondary" type="button"><span data-zh="下载对账单">Download statement</span></button><button class="btn btn-primary btn-lg" type="button"><span data-zh="继续">Continue</span></button></div>
+    </div>
+
+    <div class="card spec stack">
+      <div class="t-caption">Text field · default, focus, error</div>
+      <div class="field"><label for="f1" data-zh="收款人名称">Recipient name</label><input class="input" id="f1" value="Harbourline Logistics (Asia Pacific) Holdings Limited"></div>
+      <div class="field"><label for="f2" data-zh="付款参考">Payment reference</label><input class="input is-focus" id="f2" placeholder="INV-2291"><span class="hint" data-zh="收款人会在对账单上看到">Shown on the recipient's statement</span></div>
+      <div class="field"><label for="f3">IBAN</label><input class="input t-mono" id="f3" value="GB29 NWBK 6016 1331 9268 1" aria-invalid="true" aria-describedby="f3e"><span class="error" id="f3e"><svg><use href="#i-alert"/></svg><span data-zh="此 IBAN 少了一位数字，请检查后重试。">This IBAN is one digit short. Check it and try again.</span></span></div>
+      <div class="flex"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Require approval" id="sw1"></button><span class="t-small" data-zh="超过 US$10,000 需要审批">Require approval above US$10,000</span></div>
+    </div>
+
+    <div class="card spec stack">
+      <div class="t-caption">Amount input with currency selector, and quote summary</div>
+      <div class="amount">
+        <label class="t-small t-muted" for="amt" data-zh="您发送">You send</label>
+        <div class="amount-row"><input id="amt" inputmode="decimal" value="12,480.00"><button class="currency-select" type="button"><span class="asset">$</span>USD<svg><use href="#i-chev"/></svg></button></div>
+        <span class="t-small t-muted num"><span data-zh="可用余额">Available</span> US$284,930.42</span>
+      </div>
+      <dl class="quote" style="margin:0">
+        <div><dt data-zh="汇率">Exchange rate</dt><dd>1 USD = 7.8003 HKD</dd></div>
+        <div><dt data-zh="手续费">Fee</dt><dd>US$6.24</dd></div>
+        <div><dt data-zh="收款人收到">Recipient gets</dt><dd>HK$97,295.33</dd></div>
+        <div><dt data-zh="预计到账">Arrives</dt><dd data-zh="今天 17:00 前">Today by 17:00</dd></div>
+        <div class="quote-expiry"><svg width="14" height="14"><use href="#i-clock"/></svg><span data-zh="汇率锁定 24 秒">Rate held for 24 s</span><i></i></div>
+      </dl>
+    </div>
+
+    <div class="card spec stack">
+      <div class="t-caption">Address display, health meter, alerts, toast</div>
+      <div class="flex"><span class="address"><span class="t-mono">0x71C7…9A3f</span><span class="chip">Ethereum</span><button type="button" aria-label="Copy address"><svg><use href="#i-copy"/></svg></button></span>
+        <span class="address"><span class="t-mono">GB29 NWBK 6016 1331 9268 19</span><button type="button" aria-label="Copy IBAN"><svg><use href="#i-copy"/></svg></button></span></div>
+      <div class="health">
+        <div class="flex" style="justify-content:space-between"><span class="t-small t-strong" data-zh="贷款健康度">Loan health</span><span class="chip chip-warning"><svg><use href="#i-alert"/></svg><span data-zh="需留意 · 贷款价值比 68%">Caution · 68% loan-to-value</span></span></div>
+        <div class="health-track"><div class="health-thumb" style="left:68%"></div></div>
+        <div class="health-scale num"><span>0%</span><span data-zh="清算线 85%">Liquidation at 85%</span></div>
+      </div>
+      <div class="alert alert-warning"><svg><use href="#i-alert"/></svg><div><strong data-zh="此付款无法撤回。">This payment can't be reversed.</strong> <span data-zh="请确认地址属于 Ethereum 网络。">Check the address is on Ethereum before you send.</span></div></div>
+      <div class="alert alert-negative"><svg><use href="#i-x"/></svg><div><span data-zh="向 Nordwind GmbH 支付的 €4,200.00 失败：收款银行拒收。">€4,200.00 to Nordwind GmbH failed: the recipient's bank rejected it.</span> <a class="link" href="#components" data-zh="查看详情">See details</a></div></div>
+      <div><span class="toast"><svg><use href="#i-check"/></svg><span data-zh="账户信息已复制">Account details copied</span></span></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="align-items:start">
+    <div class="phone" aria-label="Sample composition, mobile Home">
+      <div class="phone-in">
+        <div class="stat"><span class="label" data-zh="总余额">Total balance</span><span class="amt-lg">US$1,284,930<span class="amt-minor">.42</span></span>
+          <span class="delta delta-up"><svg><use href="#i-up-right"/></svg>+US$18,204.10 <span class="t-muted" style="font-weight:400" data-zh="本月">this month</span></span></div>
+        <div class="flex" style="flex-wrap:nowrap"><button class="btn btn-primary btn-lg" style="flex:1" type="button"><span data-zh="转账付款">Move money</span></button><button class="btn btn-secondary btn-lg icon-btn" style="width:48px" type="button" aria-label="Scan to pay"><svg><use href="#i-scan"/></svg></button></div>
+        <div class="card">
+          <div class="row"><span class="row-icon"><svg><use href="#i-down-left"/></svg></span><div class="row-main"><div class="t-strong">Kestrel Robotics Pte. Ltd.</div><div class="t-small t-muted" data-zh="收款 · 今天 09:14">Received · Today 09:14</div></div><div class="row-end"><div class="t-strong num amt-in">+US$42,000.00</div></div></div>
+          <div class="row"><span class="row-icon"><svg><use href="#i-up-right"/></svg></span><div class="row-main"><div class="t-strong">Harbourline Logistics (Asia Pacific) Holdings Limited</div><div class="t-small t-muted" data-zh="待审批 · 需 2 人中的 1 人">Needs approval · 1 of 2</div></div><div class="row-end"><div class="t-strong num">−HK$97,344.00</div><span class="chip chip-warning" data-zh="待审批">Pending</span></div></div>
+          <div class="row"><span class="row-icon"><svg><use href="#i-swap"/></svg></span><div class="row-main"><div class="t-strong" data-zh="USD 兑换为 ETH">Converted USD to ETH</div><div class="t-small t-muted" data-zh="昨天 16:40">Yesterday 16:40</div></div><div class="row-end"><div class="t-strong num">0.8421 ETH</div></div></div>
+          <div class="row"><span class="row-icon"><svg><use href="#i-up-right"/></svg></span><div class="row-main"><div class="t-strong">Nordwind GmbH</div><div class="t-small t-muted" data-zh="12月11日">11 Dec</div></div><div class="row-end"><div class="t-strong num">−€4,200.00</div><span class="chip chip-negative"><svg><use href="#i-x"/></svg><span data-zh="失败">Failed</span></span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card spec stack">
+        <div class="t-caption">Stat tiles, tabs, stepper, skeleton</div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+          <div class="stat"><span class="label" data-zh="现金">Cash</span><span class="amt-md">US$284,930<span class="amt-minor">.42</span></span></div>
+          <div class="stat"><span class="label" data-zh="加密资产">Crypto</span><span class="amt-md">US$612,400<span class="amt-minor">.00</span></span></div>
+          <div class="stat"><span class="label" data-zh="已借款">Borrowed</span><span class="amt-md">US$0<span class="amt-minor">.00</span></span></div>
+        </div>
+        <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" type="button" data-zh="全部">All</button><button class="tab" role="tab" aria-selected="false" type="button" data-zh="收入">Money in</button><button class="tab" role="tab" aria-selected="false" type="button" data-zh="支出">Money out</button></div>
+        <div class="stepper" aria-label="Step 2 of 4"><i class="done"></i><i class="done"></i><i></i><i></i></div>
+        <div class="stack"><div class="skeleton" style="height:16px;width:40%"></div><div class="skeleton" style="height:32px;width:70%"></div><div class="skeleton" style="height:16px;width:55%"></div></div>
+      </div>
+      <p class="t-small t-muted">Left: a sample composition, not a finished screen. It shows the hierarchy every screen follows: the number leads, one accent action, status carried by chip, icon and text together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOICE ============ -->
+<section id="voice">
+  <div class="sec-head"><span class="t-caption n">06 · Voice</span><h2 class="t-h1">Plain, direct, human</h2>
+    <p class="t-muted">Say what happens in the words a finance lead would use out loud. Sentence case everywhere. No exclamation marks around money.</p></div>
+  <div class="card spec scroll"><table class="plain">
+    <tr><th style="width:50%">Do</th><th>Don't</th></tr>
+    <tr><td><div class="do">Send money</div></td><td><div class="dont">Initiate transfer</div></td></tr>
+    <tr><td><div class="do">This payment can't be reversed.</div></td><td><div class="dont">Warning: irreversible on-chain transaction!</div></td></tr>
+    <tr><td><div class="do">Needs approval from 2 people in Finance</div></td><td><div class="dont">Pending multi-signatory authorisation</div></td></tr>
+    <tr><td><div class="do">This IBAN is one digit short. Check it and try again.</div></td><td><div class="dont">Invalid input (error 4012)</div></td></tr>
+    <tr><td><div class="do">Variable rate, currently 4.1% a year. It can go down.</div></td><td><div class="dont">Earn 4.1% APY guaranteed</div></td></tr>
+    <tr><td><div class="do">Arrives today by 17:00</div></td><td><div class="dont">Estimated settlement T+0</div></td></tr>
+    <tr><td><div class="do">Your role can't issue cards. Ask an admin for access.</div></td><td><div class="dont">Access denied</div></td></tr>
+  </table></div>
+</section>
+
+<footer>Vectant design system v0.1.0 · Phase 1: brand and foundations · Source of truth for values is <code>tokens/tokens.json</code></footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sym" viewBox="0 0 32 32"><path d="M5.5 9.5 13.6 25.5 26.5 3.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="8"/></symbol>
+  <symbol id="wm" viewBox="-40 -1560 7315 1640"><path fill="currentColor" d="M455 0 39 -1118H317L521 -510Q557 -403 583 -295Q609 -187 636 -76H571Q599 -187 624.5 -295Q650 -403 685 -510L888 -1118H1164L746 0Z M1793 23Q1624 23 1502.5 -48Q1381 -119 1315.5 -248Q1250 -377 1250 -552Q1250 -725 1314.5 -855Q1379 -985 1497.5 -1058.5Q1616 -1132 1776 -1132Q1878 -1132 1970.5 -1099Q2063 -1066 2134.5 -997Q2206 -928 2246.5 -821.5Q2287 -715 2287 -568V-486H1373V-663H2158L2036 -611Q2036 -705 2007 -776.5Q1978 -848 1920.5 -888Q1863 -928 1777 -928Q1691 -928 1631 -887.5Q1571 -847 1539.5 -779.5Q1508 -712 1508 -629V-507Q1508 -401 1544 -328Q1580 -255 1645 -218Q1710 -181 1796 -181Q1853 -181 1899.5 -197.5Q1946 -214 1980 -246.5Q2014 -279 2031 -326L2270 -277Q2243 -187 2178 -119.5Q2113 -52 2015.5 -14.5Q1918 23 1793 23Z M2954.1 23Q2791.1 23 2671.1 -49.5Q2551.1 -122 2485.6 -251.5Q2420.1 -381 2420.1 -553Q2420.1 -727 2485.6 -857.5Q2551.1 -988 2671.1 -1060Q2791.1 -1132 2954.1 -1132Q3047.1 -1132 3127.1 -1108Q3207.1 -1084 3270.1 -1038.5Q3333.1 -993 3375.6 -928Q3418.1 -863 3436.1 -781L3193.1 -730Q3182.1 -773 3161.6 -808.5Q3141.1 -844 3111.1 -869Q3081.1 -894 3042.1 -907.5Q3003.1 -921 2956.1 -921Q2865.1 -921 2805.1 -872.5Q2745.1 -824 2715.1 -741.5Q2685.1 -659 2685.1 -554Q2685.1 -451 2715.1 -368Q2745.1 -285 2805.1 -236.5Q2865.1 -188 2956.1 -188Q3004.1 -188 3043.6 -202Q3083.1 -216 3113.6 -242Q3144.1 -268 3165.1 -305Q3186.1 -342 3196.1 -387L3439.1 -336Q3421.1 -252 3378.6 -186Q3336.1 -120 3272.6 -73.5Q3209.1 -27 3128.6 -2Q3048.1 23 2954.1 23Z M4138.1 -1118V-914H3503.1V-1118ZM3662.1 -1384H3922.1V-315Q3922.1 -254 3948.1 -225.5Q3974.1 -197 4033.1 -197Q4051.1 -197 4080.6 -201.5Q4110.1 -206 4128.1 -210L4169.1 -9Q4126.1 4 4081.1 9.5Q4036.1 15 3995.1 15Q3834.1 15 3748.1 -65Q3662.1 -145 3662.1 -293Z M4615.2 23Q4509.2 23 4424.2 -15.5Q4339.2 -54 4290.2 -129Q4241.2 -204 4241.2 -314Q4241.2 -409 4276.7 -471Q4312.2 -533 4372.7 -570Q4433.2 -607 4509.2 -626Q4585.2 -645 4667.2 -653Q4764.2 -664 4825.2 -672Q4886.2 -680 4914.7 -698Q4943.2 -716 4943.2 -754V-759Q4943.2 -814 4921.2 -852.5Q4899.2 -891 4855.7 -911.5Q4812.2 -932 4748.2 -932Q4683.2 -932 4635.7 -912Q4588.2 -892 4558.2 -860Q4528.2 -828 4514.2 -791L4273.2 -840Q4306.2 -939 4375.2 -1003.5Q4444.2 -1068 4539.7 -1100Q4635.2 -1132 4747.2 -1132Q4826.2 -1132 4906.7 -1113.5Q4987.2 -1095 5054.2 -1051Q5121.2 -1007 5162.2 -933Q5203.2 -859 5203.2 -747V0H4954.2V-154H4944.2Q4919.2 -107 4875.7 -66.5Q4832.2 -26 4767.7 -1.5Q4703.2 23 4615.2 23ZM4682.2 -170Q4763.2 -170 4821.7 -202Q4880.2 -234 4912.7 -286.5Q4945.2 -339 4945.2 -401V-533Q4932.2 -523 4901.7 -514Q4871.2 -505 4833.7 -498Q4796.2 -491 4759.7 -486Q4723.2 -481 4698.2 -478Q4640.2 -470 4593.2 -452Q4546.2 -434 4519.7 -401.5Q4493.2 -369 4493.2 -317Q4493.2 -269 4517.7 -236.5Q4542.2 -204 4584.7 -187Q4627.2 -170 4682.2 -170Z M5698.2 -655V0H5438.2V-1118H5684.2L5688.2 -842H5667.2Q5714.2 -987 5805.2 -1059.5Q5896.2 -1132 6033.2 -1132Q6148.2 -1132 6234.2 -1083Q6320.2 -1034 6367.7 -940Q6415.2 -846 6415.2 -711V0H6155.2V-671Q6155.2 -783 6097.2 -847Q6039.2 -911 5937.2 -911Q5868.2 -911 5814.2 -881Q5760.2 -851 5729.2 -793.5Q5698.2 -736 5698.2 -655Z M7167.2 -1118V-914H6532.2V-1118ZM6691.2 -1384H6951.2V-315Q6951.2 -254 6977.2 -225.5Q7003.2 -197 7062.2 -197Q7080.2 -197 7109.7 -201.5Q7139.2 -206 7157.2 -210L7198.2 -9Q7155.2 4 7110.2 9.5Q7065.2 15 7024.2 15Q6863.2 15 6777.2 -65Q6691.2 -145 6691.2 -293Z"/></symbol>
+  <symbol id="lockup" viewBox="0 0 131.6 32"><path d="M5.5 9.5 13.6 25.5 26.5 3.5" fill="none" stroke="var(--color-accent)" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="8"/><path transform="translate(40 23.5) scale(0.012522)" fill="currentColor" d="M455 0 39 -1118H317L521 -510Q557 -403 583 -295Q609 -187 636 -76H571Q599 -187 624.5 -295Q650 -403 685 -510L888 -1118H1164L746 0Z M1793 23Q1624 23 1502.5 -48Q1381 -119 1315.5 -248Q1250 -377 1250 -552Q1250 -725 1314.5 -855Q1379 -985 1497.5 -1058.5Q1616 -1132 1776 -1132Q1878 -1132 1970.5 -1099Q2063 -1066 2134.5 -997Q2206 -928 2246.5 -821.5Q2287 -715 2287 -568V-486H1373V-663H2158L2036 -611Q2036 -705 2007 -776.5Q1978 -848 1920.5 -888Q1863 -928 1777 -928Q1691 -928 1631 -887.5Q1571 -847 1539.5 -779.5Q1508 -712 1508 -629V-507Q1508 -401 1544 -328Q1580 -255 1645 -218Q1710 -181 1796 -181Q1853 -181 1899.5 -197.5Q1946 -214 1980 -246.5Q2014 -279 2031 -326L2270 -277Q2243 -187 2178 -119.5Q2113 -52 2015.5 -14.5Q1918 23 1793 23Z M2954.1 23Q2791.1 23 2671.1 -49.5Q2551.1 -122 2485.6 -251.5Q2420.1 -381 2420.1 -553Q2420.1 -727 2485.6 -857.5Q2551.1 -988 2671.1 -1060Q2791.1 -1132 2954.1 -1132Q3047.1 -1132 3127.1 -1108Q3207.1 -1084 3270.1 -1038.5Q3333.1 -993 3375.6 -928Q3418.1 -863 3436.1 -781L3193.1 -730Q3182.1 -773 3161.6 -808.5Q3141.1 -844 3111.1 -869Q3081.1 -894 3042.1 -907.5Q3003.1 -921 2956.1 -921Q2865.1 -921 2805.1 -872.5Q2745.1 -824 2715.1 -741.5Q2685.1 -659 2685.1 -554Q2685.1 -451 2715.1 -368Q2745.1 -285 2805.1 -236.5Q2865.1 -188 2956.1 -188Q3004.1 -188 3043.6 -202Q3083.1 -216 3113.6 -242Q3144.1 -268 3165.1 -305Q3186.1 -342 3196.1 -387L3439.1 -336Q3421.1 -252 3378.6 -186Q3336.1 -120 3272.6 -73.5Q3209.1 -27 3128.6 -2Q3048.1 23 2954.1 23Z M4138.1 -1118V-914H3503.1V-1118ZM3662.1 -1384H3922.1V-315Q3922.1 -254 3948.1 -225.5Q3974.1 -197 4033.1 -197Q4051.1 -197 4080.6 -201.5Q4110.1 -206 4128.1 -210L4169.1 -9Q4126.1 4 4081.1 9.5Q4036.1 15 3995.1 15Q3834.1 15 3748.1 -65Q3662.1 -145 3662.1 -293Z M4615.2 23Q4509.2 23 4424.2 -15.5Q4339.2 -54 4290.2 -129Q4241.2 -204 4241.2 -314Q4241.2 -409 4276.7 -471Q4312.2 -533 4372.7 -570Q4433.2 -607 4509.2 -626Q4585.2 -645 4667.2 -653Q4764.2 -664 4825.2 -672Q4886.2 -680 4914.7 -698Q4943.2 -716 4943.2 -754V-759Q4943.2 -814 4921.2 -852.5Q4899.2 -891 4855.7 -911.5Q4812.2 -932 4748.2 -932Q4683.2 -932 4635.7 -912Q4588.2 -892 4558.2 -860Q4528.2 -828 4514.2 -791L4273.2 -840Q4306.2 -939 4375.2 -1003.5Q4444.2 -1068 4539.7 -1100Q4635.2 -1132 4747.2 -1132Q4826.2 -1132 4906.7 -1113.5Q4987.2 -1095 5054.2 -1051Q5121.2 -1007 5162.2 -933Q5203.2 -859 5203.2 -747V0H4954.2V-154H4944.2Q4919.2 -107 4875.7 -66.5Q4832.2 -26 4767.7 -1.5Q4703.2 23 4615.2 23ZM4682.2 -170Q4763.2 -170 4821.7 -202Q4880.2 -234 4912.7 -286.5Q4945.2 -339 4945.2 -401V-533Q4932.2 -523 4901.7 -514Q4871.2 -505 4833.7 -498Q4796.2 -491 4759.7 -486Q4723.2 -481 4698.2 -478Q4640.2 -470 4593.2 -452Q4546.2 -434 4519.7 -401.5Q4493.2 -369 4493.2 -317Q4493.2 -269 4517.7 -236.5Q4542.2 -204 4584.7 -187Q4627.2 -170 4682.2 -170Z M5698.2 -655V0H5438.2V-1118H5684.2L5688.2 -842H5667.2Q5714.2 -987 5805.2 -1059.5Q5896.2 -1132 6033.2 -1132Q6148.2 -1132 6234.2 -1083Q6320.2 -1034 6367.7 -940Q6415.2 -846 6415.2 -711V0H6155.2V-671Q6155.2 -783 6097.2 -847Q6039.2 -911 5937.2 -911Q5868.2 -911 5814.2 -881Q5760.2 -851 5729.2 -793.5Q5698.2 -736 5698.2 -655Z M7167.2 -1118V-914H6532.2V-1118ZM6691.2 -1384H6951.2V-315Q6951.2 -254 6977.2 -225.5Q7003.2 -197 7062.2 -197Q7080.2 -197 7109.7 -201.5Q7139.2 -206 7157.2 -210L7198.2 -9Q7155.2 4 7110.2 9.5Q7065.2 15 7024.2 15Q6863.2 15 6777.2 -65Q6691.2 -145 6691.2 -293Z"/></symbol>
+</svg>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var css = function (n) { return getComputedStyle(root).getPropertyValue(n).trim(); };
+  var steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+
+  function paint() {
+    document.querySelectorAll('[data-scale]').forEach(function (el) {
+      el.innerHTML = steps.map(function (s) {
+        return '<div style="background:var(--' + el.dataset.scale + '-' + s + ');color:' + (s < 500 ? '#0b0e15' : '#fff') + '">' + s + '</div>';
+      }).join('');
+    });
+    var names = ['background', 'surface', 'surface-sunken', 'border', 'border-strong', 'text', 'text-muted', 'accent', 'accent-subtle', 'positive', 'negative', 'warning', 'info'];
+    document.getElementById('semantic').innerHTML = names.map(function (n) {
+      return '<div class="sw"><i style="background:var(--color-' + n + ')"></i><div><div class="t-small t-strong">' + n + '</div><code>' + css('--color-' + n) + '</code></div></div>';
+    }).join('');
+    var vals = [86, 64, 72, 48, 58, 34, 42, 26], bars = '';
+    for (var k = 0; k < 8; k++) {
+      var h = vals[k], x = 8 + k * 78;
+      bars += '<rect x="' + x + '" y="' + (96 - h) + '" width="56" height="' + h + '" rx="4" fill="var(--color-chart-' + (k + 1) + ')"/>' +
+              '<text x="' + (x + 28) + '" y="114" text-anchor="middle" font-size="11" fill="var(--color-text-muted)">chart-' + (k + 1) + '</text>';
+    }
+    document.getElementById('chart').innerHTML = '<line x1="0" y1="96.5" x2="640" y2="96.5" stroke="var(--color-border)"/>' + bars;
+  }
+
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function syncTheme() {
+    document.getElementById('theme-dark').setAttribute('aria-pressed', isDark());
+    document.getElementById('theme-light').setAttribute('aria-pressed', !isDark());
+    paint();
+  }
+  document.getElementById('theme-light').addEventListener('click', function () { root.setAttribute('data-theme', 'light'); syncTheme(); });
+  document.getElementById('theme-dark').addEventListener('click', function () { root.setAttribute('data-theme', 'dark'); syncTheme(); });
+  new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+
+  function setLang(zh) {
+    root.lang = zh ? 'zh-Hans' : 'en';
+    document.querySelectorAll('[data-zh]').forEach(function (el) {
+      if (!el.dataset.en) el.dataset.en = el.textContent;
+      el.textContent = zh ? el.dataset.zh : el.dataset.en;
+    });
+    document.getElementById('lang-zh').setAttribute('aria-pressed', zh);
+    document.getElementById('lang-en').setAttribute('aria-pressed', !zh);
+  }
+  document.getElementById('lang-en').addEventListener('click', function () { setLang(false); });
+  document.getElementById('lang-zh').addEventListener('click', function () { setLang(true); });
+  document.getElementById('sw1').addEventListener('click', function () { this.setAttribute('aria-checked', this.getAttribute('aria-checked') !== 'true'); });
+  syncTheme();
+})();
+</script>
+</body>
+</html>
