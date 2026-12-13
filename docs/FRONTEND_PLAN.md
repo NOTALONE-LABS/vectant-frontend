@@ -1,321 +1,510 @@
-# Vectant — Frontend Plan
+# Vectant — Frontend Build Plan
 
-Business neobank web app: crypto wallets (Aptos, Ethereum), named virtual accounts, payments, cards, yield, credit, QR pay, team access, and trading. One responsive web app for desktop and mobile, in English and Chinese at launch.
+Version 2, 13 Dec 2026. Replaces the first plan now that the design hand-off (`design/`, v0.2.0) exists. This is the working document for building the whole frontend: what is built, in what order, from which design source, and what "done" means for each piece.
 
-This document covers the frontend only. Every backend capability is assumed to arrive through Vectant's own API, which wraps the partner integrations; the frontend never talks to a partner directly except where compliance requires it (card details, KYC capture).
-
----
-
-## 1. Product principles
-
-These decide every trade-off later in the document.
-
-1. **One balance sheet, many rails.** A business thinks "how much do we have and where", not "fiat vs. crypto". Virtual accounts and wallets live side by side under one *Accounts* area, valued in one reporting currency.
-2. **One way to move money.** Send, transfer, convert, receive and scan-to-pay all start from a single **Move money** action that is always visible. The user picks *what* they want to do; the app works out the rail.
-3. **Five destinations, not ten features.** The ten capabilities collapse into a handful of top-level areas. Anything a user touches less than weekly sits one level down.
-4. **Show only what this business can use.** Navigation, actions and form options are driven by a capabilities payload (jurisdiction, KYB tier, enabled products, the member's role). No dead ends, no greyed-out forests.
-5. **Calm by default, dense on demand.** Generous whitespace, one primary action per screen, progressive disclosure. Trading is the one place that gets a dense "pro" layout — and it is opt-in.
-6. **Every money action is reviewable and reversible until it isn't.** Every flow ends with a review step that states amount, fees, FX rate, arrival time and who must approve. Irreversible steps say so.
-7. **Mobile is a first-class surface**, not a shrunken desktop: bottom navigation, sheets instead of modals, thumb-reach primary buttons, camera for QR.
+**Reading guide.** Sections 1–4 are the foundations every feature depends on. Section 5 is the component inventory. Section 6 is every screen in the product. Section 7 is the API the frontend expects. Section 8 is the build order with acceptance criteria. Section 9 lists what is still undecided.
 
 ---
 
-## 2. Information architecture
+## 1. Sources of truth
 
-### 2.1 Top-level navigation
+| Source | Role |
+|---|---|
+| `design/tokens/tokens.json` → `tokens.css`, `tailwind.preset.js` | Every colour, size, radius, shadow and duration. Generated; never edited by hand, never bypassed with literal values |
+| `design/docs/foundations.md`, `components.md`, `screens.md` | Rules, component specs and screen annotations |
+| `design/screens/` prototype | Reference for layout, copy (English and Chinese) and behaviour. Rebuilt in React, not ported |
+| `design/docs/open-questions.md` | Design deviations and founder decisions |
+| This plan | Architecture, scope, order, acceptance |
 
-| Area | Contains | Capabilities covered |
+The `design/` folder is merged into the app branch and stays in the repository. The app imports tokens and logo files directly from it, so a regenerated token file changes the app with no copy step.
+
+### 1.1 Decisions absorbed from the design
+
+These override the first plan where they differ.
+
+- **Deep-cobalt sidebar** on desktop (`sidebar` token); content surfaces stay neutral. The Move money button on the rail is inverted (white with cobalt label).
+- **Help centre and support chat** are new areas, reached from the top bar, workspace menu and More sheet — not main navigation. Chat is a non-modal floating panel on desktop that persists across pages.
+- **Conversion rules:** cash ↔ cash and cash ↔ USDC allowed; crypto ↔ crypto allowed; cash ↔ ETH/APT hidden with a "convert to USDC first" hint. Implemented as one pure function shared by the flow and its tests.
+- **Transfers between own accounts need no approval and no "confirm it's you" step.** Sends to others do.
+- **Outgoing amounts are not red:** text colour with a true minus sign (U+2212). Incoming is green with a plus. Red is for failures and losses only.
+- **Borrowed** is shown as a negative figure and is not a segment of the Home split bar.
+- **Card details** live only inside the secure area, revealed for 30 seconds after confirmation, never held in client state afterwards. Card front is numberless.
+- **Freeze card** is one tap with a toast, no confirmation dialog.
+- **Hidden, not disabled** for anything role or jurisdiction forbids. Disabled means "form not complete yet" only.
+- **Type:** Inter variable (numerals at weight 550, tabular) and Geist Mono for addresses, IBANs, references. No Chinese web fonts.
+- **Icons:** Lucide at stroke 1.5; sizes 16 / 20 / 24.
+- **Drafts persist:** closing a flow before confirming keeps the draft so reopening resumes it.
+
+### 1.2 Design coverage and how gaps are handled
+
+Design is ahead on some areas and not started on others. The build does not wait.
+
+| Status | Areas | How it is built |
 |---|---|---|
-| **Home** | Total balance, cash-flow snapshot, pending approvals, recent activity, setup checklist | — |
-| **Accounts** | Virtual accounts (by currency/jurisdiction), crypto wallets (Ethereum, Aptos), per-account activity, statements | 1, 2 |
-| **Payments** | Send, recipients, batch/payroll payouts, scheduled & recurring, approvals queue, QR pay history | 3, 4, 8 |
-| **Cards** | Card list, issue card, limits and controls, card transactions | 5 |
-| **Earn** | Yield products, positions, accrued returns | 6 |
-| **Borrow** | Credit lines against assets, collateral health, repayments | 7 |
-| **Trade** | Spot and perps across crypto, stocks, bonds, commodities; portfolio, orders | 10 |
-| **Team** *(workspace menu)* | Members, roles, approval policies, audit log | 9 |
-| **Settings** *(workspace menu)* | Business profile, verification, security, notifications, language, API keys/integrations | — |
+| **Designed** | Shell, Home, Accounts overview, Send, Transfer/Convert, Cards (list, detail, issue), Help, Chat | Built to match the prototype and annotations |
+| **Specified in the brief, not drawn** | Sign-in, onboarding, account and wallet detail, Receive, Scan to pay, Add recipient, Payments, Earn, Borrow, Trade, Team, Settings, state patterns, phase-2 components | Built from the established patterns (shared flow panel, list rows, stat tiles, cards) and the brief's descriptions; each is marked **provisional** in a tracking list (`docs/design-review.md`) for design to review and adjust |
 
-**Desktop:** slim left sidebar, three quiet groups — *Banking* (Home, Accounts, Payments, Cards), *Capital* (Earn, Borrow, Trade), and the workspace menu pinned to the bottom (business switcher, Team, Settings, language, sign out). Collapsible to icons. A persistent **Move money** button sits at the top of the sidebar.
-
-**Mobile:** bottom tab bar with five slots — Home · Accounts · **Move money (centre)** · Cards · More. *More* opens a sheet with Payments, Earn, Borrow, Trade, Team, Settings. The top bar holds the business switcher, notifications and search.
-
-**Global elements**
-- **Move money** launcher: Send · Transfer between my accounts · Convert · Receive / add funds · Scan to pay.
-- **Command palette / search** (`⌘K`, search icon on mobile): jump to any page, account, recipient or transaction; start any action.
-- **Notifications inbox**: approvals requested, payments settled or failed, collateral warnings, card declines.
-- **Business switcher**: for users who belong to more than one business.
-
-### 2.2 Route map
-
-```
-/[locale]
-├── (public)
-│   ├── /login                    Google · passkey · email (via Privy)
-│   ├── /invite/[token]           Accept a team invite
-│   └── /legal/*
-├── (onboarding)
-│   ├── /onboarding               Resume-anywhere KYB wizard
-│   └── /onboarding/status        Under review / action required
-└── (app)                         Authenticated shell
-    ├── /home
-    ├── /accounts
-    │   ├── /accounts/[id]              Virtual account: details, activity, statements
-    │   ├── /accounts/wallets/[id]      Wallet: assets, addresses, activity
-    │   └── /accounts/new               Open a virtual account / create a wallet
-    ├── /payments
-    │   ├── /payments/activity
-    │   ├── /payments/recipients(/[id])
-    │   ├── /payments/batch(/[id])      CSV / payroll payouts
-    │   ├── /payments/scheduled
-    │   └── /payments/approvals
-    ├── /cards
-    │   └── /cards/[id]
-    ├── /earn
-    │   └── /earn/[productId]
-    ├── /borrow
-    │   └── /borrow/[loanId]
-    ├── /trade
-    │   ├── /trade/[market]             Simple or pro view of one instrument
-    │   ├── /trade/portfolio
-    │   └── /trade/orders
-    ├── /team
-    │   ├── /team/members
-    │   ├── /team/roles
-    │   ├── /team/policies              Approval rules
-    │   └── /team/audit
-    ├── /settings/*
-    └── /transactions/[id]              Universal transaction detail (deep-linkable)
-```
-
-Money-movement flows (`send`, `transfer`, `convert`, `receive`, `scan`) are **overlay routes** (intercepted routes rendering as a full-height sheet on mobile and a focused panel on desktop). They can be opened from anywhere, keep the page underneath, and remain deep-linkable (`/move/send?from=…`).
+Because every component reads tokens and every screen is composed from the shared library, a later design pass changes look and layout without rewiring logic.
 
 ---
 
-## 3. Screens and flows
+## 2. Stack
 
-### 3.1 Sign-in and onboarding
-
-- **Sign-in:** Google, passkey, email OTP through Privy. Step-up 2FA (passkey or TOTP) is enforced at sensitive actions, not just at login.
-- **KYB wizard:** business details → ownership and directors (UBOs) → documents → identity checks for principals (partner SDK embedded) → product selection → review. Autosave on every step, resumable from any device, clear progress indicator.
-- **Review states:** *in review*, *action required* (with a precise list of what is missing), *approved*, *rejected*. While in review the user lands in the real app in a read-only **preview state** with a setup checklist, rather than being stuck on a waiting page.
-- **Invite acceptance:** invited members skip KYB, complete personal verification only if their role requires it.
-
-### 3.2 Home
-
-- Total balance in reporting currency, split Cash · Crypto · Invested · Borrowed.
-- Money in / money out over a selectable period.
-- **Needs attention**: approvals waiting for me, failed payments, collateral warnings, verification requests.
-- Recent activity (unified across all rails) and quick actions.
-- First-run: setup checklist (fund account, add a teammate, issue a card).
-
-### 3.3 Accounts
-
-- List grouped as **Cash accounts** (per currency, with a jurisdiction flag and account-name) and **Crypto wallets** (per chain). Each row: name, balance, reporting-currency value.
-- **Virtual account detail:** account holder name, local details per rail (IBAN / routing + account number / etc.) with copy and "share details" (PDF/link); activity; statements export.
-- **Wallet detail:** asset list, deposit address with QR and an explicit network warning, activity with explorer links.
-- **Open new:** pick currency/jurisdiction or chain; only eligible options appear, each with expected provisioning time.
-
-### 3.4 Move money (the core flow)
-
-A single four-step pattern shared by every movement type:
-
-1. **From / To** — source account, then destination: my account, saved recipient, new recipient (bank details, wallet address, or a Vectant business by handle).
-2. **Amount** — enter in either currency; live quote with FX rate, fee, and arrival estimate. Quote expiry is shown as a quiet countdown.
-3. **Review** — plain-language summary, who needs to approve, irreversible-warning for on-chain sends.
-4. **Confirm** — step-up authentication, then a result screen with tracking timeline.
-
-Variants reuse the same shell:
-- **Transfer** between own accounts (skips recipient step; becomes *Convert* automatically when currencies differ).
-- **Receive** — shows account details or deposit address; optional payment-request link.
-- **Scan to pay** — camera scanner (mobile-first; desktop shows "open on your phone" handoff QR). Parses the local QR standard for the supported jurisdiction, prefills merchant and amount, then drops into step 3. Hidden where unsupported.
-- **Batch payouts** — CSV upload or pick from recipients, row-level validation with inline fixes, totals by currency, one approval for the batch.
-
-**Recipients:** businesses and individuals (employees, contractors), each with one or more payout methods (bank, wallet). New crypto addresses get a first-use confirmation and optional allow-listing.
-
-**Approvals:** any action that exceeds the member's limits becomes a *request*. Approvers see a queue with full context and approve/reject (with step-up auth); requesters see status on the transaction timeline.
-
-### 3.5 Cards
-
-- Card tiles (virtual / physical) with holder, last four, status, spend vs. limit.
-- Issue a card: holder → type → funding source → limits (per-transaction, daily, monthly, merchant categories).
-- Card detail: freeze/unfreeze, reveal details (rendered inside the card partner's secure iframe — card numbers never touch our JavaScript), add to Apple/Google wallet, replace, transactions.
-
-### 3.6 Earn
-
-- Product cards: asset, indicative rate, term/lock-up, risk note, provider.
-- Product detail: how the yield is generated, rate history, fees, withdrawal terms.
-- Subscribe / redeem using the Move-money shell. Positions view with accrued and paid-out returns.
-- Rates are always labelled variable/fixed and never presented as guaranteed.
-
-### 3.7 Borrow
-
-- Available credit computed from eligible collateral.
-- Borrow flow: collateral → amount (LTV slider with live health indicator) → terms → review.
-- Loan detail: outstanding, interest accrued, **health meter** with liquidation threshold, add collateral / repay shortcuts.
-- Health warnings surface on Home and in notifications well before the threshold.
-
-### 3.8 Trade
-
-- **Markets:** searchable list with tabs — Crypto · Stocks · Bonds · Commodities — and a Spot / Perps filter; watchlist.
-- **Simple view (default):** price chart, Buy/Sell with amount, review. Suitable for treasury conversions.
-- **Pro view (toggle, remembered):** chart, order book, trades, order ticket (market / limit / stop, leverage and margin mode for perps), positions and open orders. Resizable panels on desktop; tabbed panels on mobile.
-- **Portfolio:** holdings, P&L, margin usage, funding payments. **Orders:** open and history.
-- Market-hours state for traditional assets; mandatory risk acknowledgement before a member's first perps trade.
-
-### 3.9 Team
-
-- **Members:** invite by email, assign role, set personal limits, suspend/remove.
-- **Roles:** presets — Owner, Admin, Finance (pay and approve), Trader, Cardholder, Viewer/Accountant — plus custom roles built from a permission matrix (per area: view / initiate / approve / manage).
-- **Approval policies:** rule builder, e.g. "Payments above 10,000 USD need 2 of Finance".
-- **Audit log:** filterable, exportable record of who did what and when.
-
-### 3.10 Settings
-
-Business profile and verification documents · security (passkeys, 2FA, sessions and devices) · notifications · language, reporting currency, time zone, theme · integrations (accounting export, API keys — later).
-
-### 3.11 Cross-cutting states
-
-Every data view ships with four designed states: **loading** (skeletons matching final layout), **empty** (explains the feature and offers the first action), **error** (what happened, retry, support reference), and **restricted** (why it's unavailable: role, jurisdiction, or verification pending — with the next step).
-
----
-
-## 4. Design system
-
-- **Look:** quiet, near-monochrome surfaces, one accent colour, colour reserved for meaning (positive, negative, warning). Large numeric typography for balances; tabular figures everywhere numbers align.
-- **Themes:** light and dark from day one via semantic CSS-variable tokens (`--surface`, `--text-muted`, `--accent`, …); no raw colour values in components.
-- **Type:** Inter (or Geist) for Latin; system CJK stack (PingFang SC, Noto Sans SC, Microsoft YaHei) to avoid shipping multi-megabyte Chinese fonts. Line-height and weight tuned per script.
-- **Layout:** 4 px spacing grid; breakpoints at 640 / 768 / 1024 / 1280; content max-width on wide screens; safe-area insets on mobile.
-- **Core components:** Button, Input, AmountInput (currency-aware), AssetIcon, AccountPicker, RecipientPicker, Sheet/Dialog (adaptive), DataTable (becomes a card list on mobile), Timeline, StatTile, HealthMeter, Stepper, Toast, EmptyState, PermissionGate, Skeleton.
-- **Motion:** short and functional (150–250 ms), honours `prefers-reduced-motion`.
-- **Accessibility:** WCAG 2.2 AA — full keyboard paths, visible focus, screen-reader labels on all money values, 44 px touch targets, colour never the sole signal.
-- **Tooling:** Storybook as the living component catalogue, with visual regression on core components.
-
----
-
-## 5. Internationalisation
-
-- **Launch locales:** `en`, `zh-Hans`. Structure allows `zh-Hant` and others without code changes.
-- **Routing:** locale prefix (`/en/…`, `/zh/…`); first visit resolved from browser language, then stored on the user profile so it follows them across devices.
-- **Messages:** ICU message format, one namespace per feature, keys typed at compile time; no string concatenation, no text baked into images. CI fails on missing keys.
-- **Formatting:** all numbers, currencies, dates and relative times through `Intl` with the active locale; crypto amounts use per-asset precision rules. Dates always show the time zone where money cut-offs matter.
-- **Layout resilience:** components tolerate ±40 % text length; no fixed-width labels.
-- **Content beyond UI strings:** backend error codes mapped to localised messages on the client; legal documents and emails versioned per locale; names and addresses stored and displayed in native order.
-- **Workflow:** English is source of truth; strings flow to a translation platform; pseudo-locale in development to catch hard-coded text.
-
----
-
-## 6. Technical architecture
-
-### 6.1 Stack
-
-| Concern | Choice | Why |
+| Concern | Choice | Note |
 |---|---|---|
-| Framework | **Next.js (App Router) + React + TypeScript (strict)** | Locale routing, nested layouts, intercepted routes for flow overlays, good code-splitting per area |
-| Styling | **Tailwind CSS + Radix primitives (shadcn/ui pattern)** | Owned, themeable components; accessible primitives |
-| Server state | **TanStack Query** | Caching, optimistic updates, polling/invalidation for balances and statuses |
-| Client state | **Zustand** (small, per-feature) + URL state for filters | Keep global state minimal |
-| Forms | **React Hook Form + Zod** | Shared schemas between validation and API types |
-| API client | **Generated from OpenAPI** (typed) | Contract-first; no hand-written fetch calls |
-| Real-time | **WebSocket** for market data and order updates; SSE/polling for payment status | Isolated behind a subscription hook |
-| Auth | **Privy** (Google, passkey, email) + session from Vectant backend | Matches the stated login methods |
-| Chains | **viem** (Ethereum), **Aptos TS SDK** | Address validation, formatting, explorer links, optional external-wallet connect |
-| i18n | **next-intl** | ICU, typed keys, App Router support |
-| Charts | **TradingView Lightweight Charts** (trading), **Recharts/visx** (dashboards) | Performance where it matters |
-| QR | Native `BarcodeDetector` with **zxing-wasm** fallback | Works across iOS Safari and Android Chrome |
-| Mobile | **PWA** (installable, app icon, offline shell) | App-like without a native build; wrap later if needed |
-| Testing | **Vitest + Testing Library**, **Playwright**, **MSW**, Storybook visual tests | See §8 |
-| Observability | Sentry (errors, performance), product analytics with PII scrubbing | — |
+| Framework | Next.js (App Router), React, TypeScript strict | Locale-prefixed routes, nested layouts, per-area code splitting |
+| Styling | Tailwind CSS v4, loading the generated design preset through `@config` | Keeps the generated preset as the single mapping; utilities are named after tokens (`bg-surface`, `text-text-muted`, `rounded-lg`) |
+| Primitives | Radix UI | Mapping per component in `design/docs/components.md` |
+| Server state | TanStack Query | Query-key factory per feature; mutations carry idempotency keys |
+| Client state | Zustand, small per-feature stores; URL for filters, tabs and open flow | Flow drafts in `sessionStorage`; UI preferences in `localStorage` |
+| Forms | React Hook Form + Zod | Schemas shared with API parsing |
+| i18n | next-intl, ICU messages | `en`, `zh-Hans`; typed keys |
+| Auth | Privy SDK behind our own `AuthProvider` interface, with our own sign-in UI | A mock provider drives development and tests until Privy keys exist |
+| API | Typed client generated from OpenAPI once the backend spec exists; hand-written typed client against the same shapes until then | All calls go through `lib/api`; no `fetch` in components |
+| Mocking | MSW (browser and Node) with a seeded in-memory database | The app is fully usable with no backend |
+| Money | `decimal.js` behind a `Money` type | No floating-point amounts anywhere |
+| Chains | `viem` (Ethereum), `@aptos-labs/ts-sdk` (Aptos) behind a `ChainAdapter` | Lazy-loaded; used for address validation, formatting, explorer links |
+| Charts | Hand-built SVG for Home bars, sparklines, donut, meters; TradingView Lightweight Charts for trading | Keeps the shell bundle small |
+| QR | `BarcodeDetector` with a WASM fallback | Lazy-loaded with the scanner |
+| Icons, fonts | `lucide-react`; `@fontsource-variable/inter`, `@fontsource-variable/geist-mono` | Self-hosted, no third-party font requests |
+| Tests | Vitest + Testing Library, Playwright, Storybook | Section 8.10 |
+| Tooling | pnpm or npm, ESLint (with import-boundary rules), Prettier, TypeScript project checks, GitHub Actions | |
 
-### 6.2 Project structure
+---
+
+## 3. Architecture
+
+### 3.1 Folder structure
 
 ```
+design/                         Design hand-off (tokens, logos, docs, prototype)
+messages/{en,zh-Hans}/*.json    One file per feature namespace
 src/
-├── app/[locale]/(public|onboarding|app)/…   Routes and layouts only — thin
-├── features/                                 One folder per product area
-│   ├── accounts/  payments/  cards/  earn/  borrow/  trade/  team/  onboarding/
-│   │   └── components/ · hooks/ · api/ · schemas/ · messages/
-├── components/ui/                            Design-system primitives
-├── components/shared/                        AmountInput, AccountPicker, …
+├── app/[locale]/
+│   ├── (public)/               sign-in, invite, legal
+│   ├── (onboarding)/           verification wizard, status
+│   └── (app)/                  authenticated shell + all product areas
+├── features/
+│   ├── shell/                  sidebar, top bar, tab bar, launcher, palette, notifications
+│   ├── auth/  onboarding/  home/  accounts/  move/  payments/  cards/
+│   ├── earn/  borrow/  trade/  team/  settings/  help/  chat/
+│   │   └── components/ · hooks/ · api/ · model/ · (store.ts)
+├── components/
+│   ├── ui/                     Design-system primitives (Button, Dialog, Tabs …)
+│   └── shared/                 Money-specific and composite (AmountInput, AccountPicker …)
 ├── lib/
-│   ├── api/            Generated client, query keys, error mapping
-│   ├── auth/           Session, step-up auth
-│   ├── permissions/    can(), <PermissionGate>
-│   ├── capabilities/   Jurisdiction / product gating
-│   ├── money/          Decimal maths, formatting, asset registry
-│   ├── chains/         Ethereum and Aptos adapters behind one interface
-│   └── i18n/
-├── mocks/              MSW handlers and fixtures
-└── styles/             Tokens, themes
+│   ├── api/                    client, errors, query keys, idempotency
+│   ├── auth/                   AuthProvider interface, Privy and mock implementations, step-up
+│   ├── access/                 capabilities + permissions: can(), isAvailable(), <Gate>
+│   ├── money/                  Money, asset registry, format, parse, conversion rules
+│   ├── chains/                 ChainAdapter, ethereum, aptos
+│   ├── i18n/                   routing, request config, formatters
+│   └── utils/
+├── mocks/                      MSW handlers, seed data, scenario switches
+└── styles/globals.css          imports design tokens, Tailwind, base rules
 ```
 
-Features may import from `lib` and `components`, never from each other; cross-feature needs are lifted into `shared`. Enforced by lint rules.
+Import rules, enforced by lint: `app` → `features` → `components`/`lib`. Features never import each other; shared needs move to `components/shared` or `lib`. `move` (the money-movement flows) is the one feature other features may *open* — through a typed `openFlow()` call, not by importing its components.
 
-### 6.3 Key technical decisions
+### 3.2 Routing
 
-- **Money is never a float.** Amounts travel as strings in minor units / base units and are handled with a decimal library; one `Money` type and one `<Amount>` component render every value.
-- **Capabilities + permissions as data.** On load the app fetches `{ products, jurisdictions, limits, role permissions }`. Navigation, the Move-money launcher and every action button read from it through `can('payments.initiate')` / `isAvailable('qrPay')`. The server remains the enforcer; the client only avoids offering what will be refused.
-- **Chain abstraction.** A `ChainAdapter` interface (validate address, format amount, explorer URL, estimate fee) with Ethereum and Aptos implementations, so adding a chain is additive.
-- **Unified transaction model.** One `Transaction` shape with a `kind` discriminator and a status timeline powers the activity lists and `/transactions/[id]` for every rail.
-- **Mock-first development.** MSW serves realistic fixtures from the OpenAPI contract, so the frontend can be built and demoed before partner integrations land, and E2E tests stay deterministic.
-- **Feature flags** for staged rollout of each product area and per-jurisdiction availability.
+```
+/[locale]/sign-in · /invite/[token] · /legal/[doc]
+/[locale]/onboarding · /onboarding/status
+/[locale]/home
+/[locale]/accounts · /accounts/cash/[id] · /accounts/wallets/[id]
+/[locale]/payments · /payments/recipients(/[id]) · /payments/batch(/[id])
+                   · /payments/scheduled · /payments/approvals
+/[locale]/transactions/[id]
+/[locale]/cards · /cards/[id]
+/[locale]/earn · /earn/[productId]
+/[locale]/borrow · /borrow/[loanId]
+/[locale]/trade · /trade/[market] · /trade/portfolio · /trade/orders
+/[locale]/team/members · /team/roles · /team/policies · /team/audit
+/[locale]/settings/{business,security,notifications,preferences}
+/[locale]/help · /help/[topic] · /help/articles/[slug]
+```
 
-### 6.4 Security (frontend responsibilities)
+**Flows are overlays, not pages.** Send, Transfer, Convert, Receive, Scan, Add recipient, Issue card, Open account, New loan, Subscribe/redeem all render in one `FlowHost` mounted in the app shell. The open flow and its step live in the URL query (`?flow=send&step=amount`), so flows are deep-linkable, the browser Back button steps backwards, and the page underneath stays put. Desktop renders a 520 px centred panel; mobile a full-height sheet.
 
-- Session in `HttpOnly`, `Secure`, `SameSite` cookies; no tokens in `localStorage`.
-- **Step-up authentication** on: sending money, adding a recipient, revealing card details, changing roles or policies, creating API keys.
-- Strict Content-Security-Policy; card data and KYC capture isolated in partner iframes/SDKs.
-- Idle timeout with warning; device and session list with remote sign-out.
-- Anti-mistake guards: address checksum validation, clipboard-swap warning on pasted addresses, network mismatch warnings, first-time-recipient confirmation.
-- Idempotency keys on every mutating request so retries and double-clicks cannot duplicate a payment.
-- Dependency auditing and locked versions in CI; no third-party scripts on authenticated pages beyond the vetted list.
+**Guards** (in the `(app)` layout): no session → sign-in; session but business not approved → onboarding or preview mode; route not permitted by capabilities or role → the *restricted* state, never a blank page.
 
-### 6.5 Performance targets
+### 3.3 Data layer
 
-- LCP < 2.0 s and INP < 200 ms on a mid-range phone over 4G for Home and Accounts.
-- Initial JS for the app shell ≤ 180 kB gzipped; Trade, charts, QR scanner and chain SDKs are lazy-loaded.
-- Lists virtualised beyond 100 rows; market data updates batched to animation frames.
+- **One client.** `lib/api/client.ts` adds locale, idempotency key (mutations), and handles 401 (session refresh, then sign-out) and step-up challenges (opens the "confirm it's you" sheet, then retries the original request).
+- **Errors** are parsed into `ApiError { code, params, supportRef }`. Codes map to localised messages in `messages/*/errors.json`; unknown codes fall back to a generic message plus the support reference in mono.
+- **Freshness.** Balances and activity: refetch on focus and after any mutation that touches them. Pending transactions: poll with back-off until terminal. Quotes: refetched before expiry; the UI cross-fades changed values. Market data: WebSocket through a `useSubscription` hook that batches updates per animation frame.
+- **Optimistic updates** only where instantly reversible (freeze card, toggles, watchlist). Money movements are never optimistic.
+
+### 3.4 Domain model (shared types)
+
+| Type | Key fields |
+|---|---|
+| `Money` | `amount` (decimal string), `asset` |
+| `Asset` | `code`, `kind` (fiat / stablecoin / crypto / security), `decimals`, `displayDecimals`, `chain?` |
+| `CashAccount` | id, name, currency, jurisdiction, balance, details per rail, status |
+| `Wallet` / `Holding` | id, name, chain, address; holdings with balance and reporting-currency value |
+| `Recipient` / `PayoutMethod` | business or individual; bank details, wallet address, or Vectant handle |
+| `Quote` | from, to, rate, fees, arrival, `expiresAt` |
+| `Transaction` | id, `kind` (send, transfer, convert, card, deposit, yield, loan, trade, fee), amounts, parties, status, `timeline[]`, approvals, references |
+| `ApprovalRequest` | subject, rule that triggered it, required and given approvals |
+| `Card` | type, holder, last four, status, limits, controls, funding source |
+| `YieldProduct` / `Position` | asset, rate and rate type, term, risk; deposited, earned |
+| `Loan` | collateral, principal, interest, LTV, thresholds, health state |
+| `Market` / `Order` / `TradePosition` | instrument, class, spot or perp, hours; order type, side, status; size, entry, P&L, margin |
+| `Member` / `Role` / `Policy` | permissions matrix (area × view / initiate / approve / manage), personal limits, approval rules |
+| `Capabilities` | enabled products, jurisdictions, currencies, chains, QR regions, limits |
+
+One `Transaction` shape with a status timeline drives every activity list and the single transaction-detail page; partner-specific states are absorbed there without new UI.
+
+### 3.5 Access control
+
+`GET /me` returns the user, memberships, the active business's verification state, **capabilities** (what the business can use) and **permissions** (what this member can do).
+
+- `isAvailable('qrPay')`, `can('payments.initiate')` and `<Gate>` are the only ways UI decides what to show.
+- Navigation, launcher rows, action buttons and picker options are filtered through them; empty navigation groups lose their label.
+- The server remains the enforcer. A refused request still renders the restricted state with the reason and next step.
+
+### 3.6 Money and formatting
+
+- Amounts cross the API as decimal strings; arithmetic goes through `Money` only.
+- `formatMoney(money, { locale, style })` wraps `Intl.NumberFormat`: 2 decimals for fiat, USDC and APT, 4 for ETH (up to 8 while typing), 0 for JPY-like currencies; true minus sign; narrow currency symbols with a disambiguating prefix (`US$`, `HK$`, `S$`).
+- Rates always quote the dearer unit first (`1 ETH = US$2,857.21`).
+- `<Amount>` renders every value: tabular figures, optional muted decimals, sign and colour rules, accessible label with the full spoken amount.
+- `canConvert(from, to)` encodes the conversion rules and returns the hint key when a destination is hidden.
+
+### 3.7 Internationalisation
+
+- Locales `en` and `zh-Hans`; URL prefix; first visit negotiated from the browser, then saved to the profile.
+- `<html lang>` is set per locale so the token file's Chinese line-height and tracking rules apply.
+- One message namespace per feature; ICU plurals and selects; no concatenated sentences. Chinese copy is written natively, starting from the copy already in the prototype.
+- Dates, numbers and relative times through next-intl formatters; time zone shown wherever a cut-off matters.
+- CI checks: both locales have identical key sets; a pseudo-locale run catches hard-coded strings.
+
+### 3.8 Theme
+
+Light, dark, system. Choice stored in `localStorage` and the profile; an inline script sets `data-theme` before first paint to avoid a flash. Charts and the trading chart read colours from CSS variables and re-read on theme change.
+
+### 3.9 Authentication and step-up
+
+- `AuthProvider` interface: `signInWithGoogle`, `signInWithPasskey`, `signInWithEmailCode`, `signOut`, `getSession`, `confirmIdentity(reason)`. Two implementations: Privy and mock.
+- The session is a cookie set by the Vectant backend after exchanging the Privy token; nothing sensitive in web storage.
+- **Confirm it's you** is one reusable sheet (passkey first, six-digit code as the alternative). It is invoked either directly by a flow or automatically when the API answers with a step-up challenge.
+- Idle timeout with a warning dialog; sessions and devices list in Settings.
+
+### 3.10 The flow framework
+
+All multi-step flows share one implementation:
+
+- `defineFlow({ id, steps, initialDraft, canEnter })` — each step declares its component, validation schema, and whether Back is allowed.
+- `FlowHost` renders the adaptive panel or sheet, header (Back, title, Close), segmented stepper, the step transition (8 px slide and fade, reversed on Back), and the pinned primary button with safe-area padding.
+- Drafts are kept per flow in a store backed by `sessionStorage`; reopening resumes. Secrets (codes, card data) are never part of a draft.
+- Shared steps: account picker, destination picker, linked amount inputs with quote, review, confirm-identity, result (sent / sent for approval / failed with support reference and "Try again").
+- Focus moves into the panel on open, is trapped, and returns to the trigger on close; Escape closes.
+
+### 3.11 Mock backend
+
+MSW handlers over a seeded in-memory database reproduce the prototype's sample business (accounts, wallets, recipients, cards, activity) plus data for undrawn areas. A developer-only panel switches **scenarios**: role (owner, finance, cardholder, viewer), verification state, empty business, payment failure, approval required, slow network, market closed. The same scenarios drive Storybook and Playwright.
 
 ---
 
-## 7. Delivery phases
+## 4. Cross-cutting behaviour
 
-Each phase ends in something demoable against mocks, then wired to the real API as endpoints become available.
+- **Four states everywhere.** Each data view has loading (skeleton matching the final layout), empty (one sentence and one action, with the points-and-vectors illustration), error (what happened, retry, support reference) and restricted (why, and the next step). Provided by a `<QueryBoundary>` wrapper so no screen hand-rolls them.
+- **Responsive.** Breakpoints 640 / 768 / 1024 / 1280. Sidebar 248 px (64 collapsed, always collapsed on tablet); top bar 56; mobile tab bar 64 plus safe area; content max width 1200; forms 640. Tables become list rows under 768.
+- **Accessibility (WCAG 2.2 AA).** Radix for focus management and keyboard behaviour; `focus-visible` rings from tokens; 44 px touch targets on mobile; colour never the only signal; reduced-motion honoured through the duration tokens; automated axe checks in CI plus a manual keyboard pass per milestone.
+- **Security.** Strict CSP; card and identity capture in partner iframes; idempotency keys on every mutation; address checksum and network checks; first-use confirmation for new recipients; card numbers masked in chat before sending; no third-party scripts on authenticated pages beyond a vetted list.
+- **Performance budgets.** Shell JavaScript ≤ 180 kB gzipped; LCP < 2.0 s and INP < 200 ms on a mid-range phone for Home and Accounts. Trade, charts, QR scanner and chain SDKs load on demand. Long lists virtualised.
+- **Observability.** Error and performance monitoring with amounts, addresses and names scrubbed; product analytics on flow-step events only.
 
-| Phase | Scope | Outcome |
+---
+
+## 5. Component inventory
+
+"Spec" says whether design has drawn it (**D**) or it is built provisionally from the brief (**P**).
+
+### 5.1 Primitives — `components/ui`
+
+| Component | Radix | Spec | Notes |
+|---|---|---|---|
+| Button, IconButton, Link | Slot | D | primary / secondary / ghost / destructive; 32 / 40 / 48; loading keeps width |
+| TextField, Textarea | Label | D | 44 high; hint and error; mono grouping for structured values |
+| Select, Combobox | Select, Popover | P | |
+| Checkbox, RadioGroup, RadioCard, Switch, Slider | same names | Switch D, RadioCard D, rest P | |
+| DatePicker, FileUpload, OneTimeCode, SearchField | Popover | P | OneTimeCode is used in confirm-identity (drawn there) |
+| Dialog (adaptive: modal ↔ bottom sheet), Drawer | Dialog | D | sheet drag-to-dismiss; 24 px radius |
+| Popover, Tooltip, DropdownMenu, Accordion | same names | Menu D, Accordion D, rest P | |
+| Tabs | Tabs | D | sliding underline; horizontal scroll on mobile |
+| Toast, Banner, Alert | Toast | D | inverted toast; info / warning / negative alerts |
+| Card, StatTile, ListRow, Table | — | D (Table P) | Table renders ListRow under 768 |
+| Chip (status), Badge, Avatar, AvatarGroup | — | D | status → variant and icon map |
+| Stepper, Progress, Meter, Skeleton, Spinner, LoadingMark | Progress | D | LoadingMark is the looping three bars |
+| Timeline, Breadcrumbs, Pagination | — | Timeline D, rest P | |
+| EmptyState, ErrorState, RestrictedState | — | P | illustration style is specified |
+
+### 5.2 Shared, money-specific — `components/shared`
+
+| Component | Spec | Notes |
 |---|---|---|
-| **0 · Foundation** | Repo setup, CI, design tokens, core components, app shell (sidebar / bottom nav), i18n plumbing with `en` + `zh-Hans`, MSW, auth skeleton | Navigable empty app in two languages, light/dark |
-| **1 · Identity** | Sign-in, KYB onboarding wizard, review states, business switcher, capabilities and permissions framework | A business can sign up and reach a gated app |
-| **2 · Core banking** | Home, Accounts (virtual accounts + wallets), Move money (send, transfer, convert, receive), recipients, transaction detail, notifications | The neobank MVP |
-| **3 · Team & control** | Members, roles, approval policies, approvals queue, audit log, step-up auth everywhere | Safe for multi-person businesses |
-| **4 · Cards & QR** | Card issuing and controls, card activity, scan-to-pay, PWA install | Spend products live |
-| **5 · Capital** | Earn, Borrow | Treasury products live |
-| **6 · Trade** | Markets, simple view, pro view, portfolio, orders, real-time data | Trading live |
-| **7 · Scale** | Batch/payroll payouts, scheduled payments, statements/exports, accounting integrations, additional locales | Depth and polish |
+| Amount, Delta | D | sign, colour and size rules; step-down for seven figures on mobile |
+| AmountInput, LinkedAmountInputs | D | locale grouping while typing; over-balance state; `inputmode="decimal"` |
+| AssetIcon, CurrencyFlag, ChainMark | D (placeholder art) | flag always paired with the code |
+| AccountPicker, RecipientPicker, AssetPicker | D in flows | radio lists, grouped |
+| QuoteSummary, ExpiryBar | D | cross-fade on refresh; warning in last 5 s |
+| AddressDisplay, CopyButton, MonoValue | D | middle truncation, network tag, copy toast |
+| PayCard (card face) | D | physical / virtual / frozen |
+| SpendMeter, HealthMeter, SplitBar | D | meaning carried by chip and text |
+| TransactionRow, TransactionTimeline, ApprovalNotice | D | one row component for all activity lists |
+| ConfirmIdentity, SuccessMark, FlowResult | D | |
+| Charts: BarPair, Sparkline, Donut, LineArea; TradingChart | BarPair D, rest P | read colours from tokens |
+| PermissionMatrix, RuleBuilder | P | Team |
+| QueryBoundary, Gate, Page, PageHeader, Section | — | structure helpers |
 
-Running through every phase: accessibility checks, translation completeness, performance budgets, and security review of each new money-moving flow.
+Every component gets Storybook stories for each state, in both themes and both locales.
 
 ---
 
-## 8. Quality strategy
+## 6. Screen inventory
 
-- **Unit:** money maths, formatters, permission logic, QR payload parsers, form schemas.
-- **Component:** Storybook stories for every state (loading / empty / error / restricted) in both locales and both themes; visual regression on the design-system layer.
-- **End-to-end (Playwright, against MSW):** sign-in → onboarding; send money with approval; issue and freeze a card; place and cancel an order. Run on desktop and mobile viewports in `en` and `zh-Hans`.
-- **Contract:** generated API types fail the build when the OpenAPI spec changes incompatibly.
-- **CI gates:** type-check, lint, tests, bundle-size budget, missing-translation check, accessibility scan.
+For each screen: what it shows, what it needs, and its special rules. Spec column as above.
+
+### 6.1 Public and onboarding
+
+| Screen | Spec | Content and rules |
+|---|---|---|
+| Sign in | P | Brand panel (`brand` surface) beside the form on desktop; Google, passkey, email code; language switch; our own UI over the Privy SDK |
+| Email code, passkey prompt, errors | P | OneTimeCode; resend timer; clear failure messages |
+| Accept invite | P | Business name, inviter, role; sign in or create; personal verification only when the role needs it |
+| Verification wizard | P | Steps: business details → owners and directors → documents → identity checks (partner SDK embedded) → products → review. Named stepper on desktop; autosave per field group; resume on any device; per-step validation with Zod |
+| Verification status | P | In review · action required (itemised, each item links to its step) · approved · rejected |
+| Preview mode | P | The real app, read-only, with a banner and the setup checklist; money actions explain what is pending |
+
+### 6.2 Shell
+
+| Piece | Spec | Rules |
+|---|---|---|
+| Sidebar | D | Cobalt rail; groups Banking and Capital; inverted Move money button; collapse remembered per user; tooltips when collapsed; approvals badge on Payments |
+| Top bar | D | Expand button when collapsed; search trigger; help; notifications |
+| Mobile top bar and tab bar | D | Business switcher truncates at the end; raised centre Move money; More sheet |
+| Workspace menu | D | Switch business, Team, Settings, language, theme, help, sign out |
+| Move money launcher | D | Five rows, filtered by access; Scan on desktop → phone hand-off |
+| Business switcher | P | List of memberships with verification state |
+| Command palette | P | Pages, accounts, recipients, transactions, actions; keyboard-first; recent items |
+| Notifications panel | P | Grouped by day; unread state; each opens its subject |
+
+### 6.3 Home
+
+| Block | Spec | Rules |
+|---|---|---|
+| Total balance + split | D | Only `numeric-xl` on the page; delta for the month; Cash, Crypto, Invested tiles with proportional bar; Borrowed negative and outside the bar |
+| Money in and out | D | 30 days / 90 days / 12 months; paired bars (`chart-1`, `chart-7`); value on hover and focus |
+| Needs attention | D | ≤ 5 rows; severity by icon colour plus wording; card removed when empty |
+| Recent activity | D | 6 rows; account column on desktop only; chip only when not completed; See all → Payments |
+| First run | P | Setup checklist: fund an account, invite a teammate, issue a card |
+
+Layout: two columns from 1280, single column below, in the documented order.
+
+### 6.4 Accounts
+
+| Screen | Spec | Rules |
+|---|---|---|
+| Overview | D | Cash accounts and Crypto wallets groups with totals; auto-fill grid (min 260); dashed "open / create" tile; zero balances shown |
+| Cash account detail | P | Balance; details per rail with copy and share (PDF / link); activity; statements by month |
+| Wallet detail | P | Holdings; deposit address with QR and network warning; activity with explorer links |
+| Open account / create wallet (flow) | P | Only eligible currencies, jurisdictions and chains; provisioning time; pending state on the overview tile |
+
+### 6.5 Move money
+
+| Flow | Spec | Rules |
+|---|---|---|
+| Send | D | From and to (Recipients / My accounts / Wallet address) → linked amounts with quote → review (sentence first; approval notice; irreversible warning for crypto) → confirm identity → result (sent / for approval / failed) |
+| Send to wallet address | P | Address validation per chain; network selector; first-use confirmation; irreversibility alert |
+| Transfer and Convert | D | Three steps; conversion rules with hint; zero holdings omitted from From; price-moves alert for ETH/APT; "price held" vs "rate held"; no approval, no identity step; result with both new balances and Make another |
+| Receive | P | Pick account or wallet → details or address with QR; optional payment-request link |
+| Scan to pay | P | Mobile camera with framing guide and torch; permission-denied and unsupported-code states; merchant confirmation → review. Desktop: hand-off QR |
+| Add recipient | P | Business or individual; bank details by jurisdiction or wallet address; duplicate detection |
+
+### 6.6 Payments
+
+| Screen | Spec | Rules |
+|---|---|---|
+| Activity | P | Filters (type, account, status, date, amount) in the URL; search; export; table → rows on mobile; infinite scroll, virtualised |
+| Transaction detail | P | Universal: amount, parties, timeline, fees, references in mono, approvals, receipt download, "Get help with this payment" (opens chat with context) |
+| Recipients, recipient detail | P | Payout methods; history with this recipient; Send shortcut |
+| Batch payout | P | CSV upload or pick recipients → validation table with inline fixes → totals by currency → review → one approval for the batch; per-row results |
+| Scheduled and recurring | P | List, create (reuses Send with a schedule step), pause, cancel |
+| Approvals | P | Waiting for me / requested by me; full context; approve or reject with identity confirmation |
+
+### 6.7 Cards
+
+| Screen | Spec | Rules |
+|---|---|---|
+| List | D | Summary row; tabs All / Active / Frozen with counts; tiles with face, holder, spend meter (amber chip from 90%) |
+| Detail | D | Two columns from 1024; freeze one tap; secure area with 30-second reveal after identity confirmation; limits; usage controls with policy-locked reasons; payments with Declined chip and reason |
+| Issue a card (flow) | D | Holder → type (physical reveals delivery address) → funding → limits → result with the new face |
+| Edit limits, replace card, add to phone wallet | P | |
+
+### 6.8 Earn
+
+| Screen | Spec | Rules |
+|---|---|---|
+| Products | P | Cards: asset, indicative rate labelled variable or fixed, term, risk level, provider |
+| Product detail | P | How the yield is generated; rate history; fees; withdrawal terms; risk note; Deposit |
+| Deposit / redeem (flows) | P | Shared flow steps; lock-up and notice periods stated in review |
+| My positions | P | Deposited, earned so far, next payout, Redeem |
+
+### 6.9 Borrow
+
+| Screen | Spec | Rules |
+|---|---|---|
+| Overview | P | Available credit from eligible collateral; active loans with health chips |
+| New loan (flow) | P | Collateral → amount with LTV slider and live HealthMeter → terms → review → identity |
+| Loan detail | P | Outstanding, interest, HealthMeter with liquidation point, add collateral, repay, history |
+| Warnings | P | Caution and at-risk states surface on Home and notifications |
+
+### 6.10 Trade
+
+| Screen | Spec | Rules |
+|---|---|---|
+| Markets | P | Tabs Crypto / Stocks / Bonds / Commodities; Spot / Perps filter; search; watchlist; sparkline and change |
+| Simple view | P | Chart; Buy / Sell with amount; review; result. As easy as Convert |
+| Pro view | P | Desktop: resizable panels (chart, order book, trades, ticket, positions and orders). Mobile: tabs with sticky Buy / Sell bar. Order types market / limit / stop; leverage and margin mode for perps |
+| Portfolio, Orders | P | Holdings, P&L, margin usage, funding; open orders and history; cancel |
+| Gates | P | Market-closed state; first-time perps risk acknowledgement |
+
+### 6.11 Team
+
+| Screen | Spec | Rules |
+|---|---|---|
+| Members, invite, member detail | P | Role, personal limits, cards held, suspend / remove |
+| Roles | P | Presets and custom roles with PermissionMatrix |
+| Approval policies | P | RuleBuilder producing readable sentences |
+| Audit log | P | Filterable, exportable table |
+
+### 6.12 Settings, Help, Chat
+
+| Screen | Spec | Rules |
+|---|---|---|
+| Business profile, security, notifications, preferences | P | Passkeys, two-step, sessions; language, reporting currency, time zone, theme |
+| Help centre | D | Search with live results; topic grid; FAQ accordion; side column with Chat, email, guides, status |
+| Help topic and article | P (template described) | Reading width 640; "Was this helpful?" |
+| Support chat | D | Floating 384 px panel on desktop, sheet on mobile; speaker always labelled; suggestion chips; pinned context card; safety line; card-number masking |
+
+---
+
+## 7. API surface the frontend expects
+
+The mock backend implements this; the real API should converge on it (or the generated client adapts).
+
+| Group | Endpoints |
+|---|---|
+| Session | `GET /me` · `POST /session` · `DELETE /session` · `POST /step-up` |
+| Onboarding | `GET/PATCH /onboarding` · `POST /onboarding/documents` · `POST /onboarding/submit` |
+| Accounts | `GET /accounts` · `GET /accounts/{id}` · `POST /accounts` · `GET /accounts/{id}/statements` |
+| Wallets | `GET /wallets` · `GET /wallets/{id}` · `POST /wallets` |
+| Balances | `GET /balances/summary` · `GET /cashflow?period=` |
+| Quotes | `POST /quotes` |
+| Movements | `POST /payments` · `POST /transfers` · `POST /payments/batch` · `POST /payments/scheduled` |
+| Transactions | `GET /transactions` (filters, cursor) · `GET /transactions/{id}` |
+| Recipients | `GET/POST /recipients` · `GET/PATCH/DELETE /recipients/{id}` |
+| Approvals | `GET /approvals` · `POST /approvals/{id}/approve` · `/reject` |
+| QR | `POST /qr/parse` |
+| Cards | `GET/POST /cards` · `GET/PATCH /cards/{id}` · `POST /cards/{id}/freeze` · `/unfreeze` · `POST /cards/{id}/reveal-token` |
+| Earn | `GET /earn/products` · `GET /earn/positions` · `POST /earn/deposits` · `POST /earn/redemptions` |
+| Borrow | `GET /loans` · `POST /loans/quote` · `POST /loans` · `POST /loans/{id}/repay` · `/collateral` |
+| Trade | `GET /markets` · `GET /markets/{id}` · `POST /orders` · `DELETE /orders/{id}` · `GET /orders` · `GET /positions` · `WS /stream` |
+| Team | `GET/POST /members` · `PATCH/DELETE /members/{id}` · `GET/POST /roles` · `GET/PUT /policies` · `GET /audit` |
+| Other | `GET /notifications` · `GET /search?q=` · `GET /help/*` · chat transport (WebSocket) |
+
+Conventions: decimal-string amounts; cursor pagination; `Idempotency-Key` on mutations; errors as `{ code, params, supportRef }`; step-up as `403` with a challenge the client can satisfy and retry.
+
+---
+
+## 8. Build order
+
+Each milestone ends with a working, demoable app against the mock backend, in both languages and both themes, on desktop and mobile widths. "Accept" lists what must be true to call it done.
+
+### M0 — Foundation
+- Merge `design/`; scaffold Next.js, TypeScript strict, Tailwind with the design preset, fonts, lint and format, CI.
+- Locale routing with `en` and `zh-Hans`; theme switching without flash.
+- `lib/money`, `lib/access`, `lib/api` skeletons; MSW with the seed business; scenario panel.
+- First primitives: Button, IconButton, Card, Chip, Badge, Avatar, Tooltip, DropdownMenu, adaptive Dialog, Toast, Skeleton, Amount.
+- **Accept:** `/en/home` and `/zh/home` render inside the real shell; utilities resolve to token variables only; CI green.
+
+### M1 — App shell
+- Sidebar (expanded, collapsed, tablet rail), top bar, mobile top bar and tab bar, More sheet, workspace menu, Move money launcher, access-filtered navigation, approvals badge.
+- `FlowHost` and the flow framework with a stub flow.
+- **Accept:** matches the prototype at 1440, 900 and 390 in both themes; keyboard-only navigation works; hidden items disappear when the scenario role changes.
+
+### M2 — Home and Accounts overview
+- Balance and split, money in and out chart, needs attention, recent activity; `QueryBoundary` states.
+- Accounts overview with both groups and create tiles.
+- **Accept:** matches the prototype; all four states visible through scenarios; Chinese layout holds.
+
+### M3 — Move money, designed flows
+- AmountInput, LinkedAmountInputs, QuoteSummary with expiry, pickers, ConfirmIdentity, FlowResult, SuccessMark.
+- Send (recipient and own-account destinations), Transfer, Convert with conversion rules; drafts; approval path; failure path.
+- **Accept:** every path in `screens.md` reproducible; `canConvert` fully unit-tested; Playwright covers send → approval and convert.
+
+### M4 — Cards
+- List, detail, freeze, secure reveal with timer, limits, controls, payments; Issue a card flow; PayCard.
+- **Accept:** matches the prototype in both themes; revealed details leave memory when hidden.
+
+### M5 — Help and Chat
+- Help centre with search and accordion; article template; chat panel with scripted mock transport, context cards and masking.
+- **Accept:** chat persists across navigation on desktop; opens with context from a failed payment.
+
+### M6 — Sign-in and onboarding *(provisional design)*
+- Sign-in over the mock `AuthProvider`, then Privy; invite acceptance; verification wizard; status pages; preview mode; route guards.
+- **Accept:** a new user can go from sign-in to a gated app; wizard resumes after reload at the same step.
+
+### M7 — Accounts depth and remaining Move money *(provisional)*
+- Cash account detail, wallet detail, open account / create wallet; Receive; Add recipient; Send to wallet address; Scan to pay with phone hand-off.
+- **Accept:** scanner works on iOS Safari and Android Chrome; address validation for both chains.
+
+### M8 — Payments *(provisional)*
+- Activity with filters and export; transaction detail; recipients; approvals queue; batch payouts; scheduled and recurring; notifications panel; command palette; business switcher.
+- **Accept:** an approval requested in M3 can be approved from the queue under another role scenario.
+
+### M9 — Team and Settings *(provisional)*
+- Members, invites, roles with PermissionMatrix, policies with RuleBuilder, audit log; all settings pages.
+- **Accept:** changing a role in the mock changes what that member sees without reload.
+
+### M10 — Earn and Borrow *(provisional)*
+- Products, detail, deposit and redeem, positions; borrow overview, new loan with HealthMeter, loan detail, warnings on Home.
+- **Accept:** rates always carry their type and risk note; health states reachable through scenarios.
+
+### M11 — Trade *(provisional)*
+- Markets, simple view, pro view, portfolio, orders; streaming mock; market-hours and perps gates.
+- **Accept:** pro view stays responsive under a 20-updates-per-second mock stream on a mid-range phone.
+
+### M12 — Hardening and launch readiness
+- Real API integration area by area (swap mock for generated client), Privy production configuration, PWA install and offline shell, CSP, performance pass against budgets, accessibility audit, translation review by a native speaker, error monitoring, design-review fixes from `docs/design-review.md`.
+
+M0–M5 follow the finished design and can proceed without waiting. M6–M11 are built provisionally and can be reordered to follow design's own roadmap (sign-in and onboarding next, then the P2 areas) or business priority.
+
+### 8.10 Quality gates (every milestone)
+
+- **Unit:** money maths and formatting, conversion rules, access logic, parsers, schemas.
+- **Component:** stories for every state × theme × locale; visual regression on `components/ui` and `components/shared`.
+- **End-to-end:** Playwright on desktop and mobile viewports in both locales, against MSW scenarios.
+- **CI:** type-check, lint with import boundaries, tests, bundle budget, translation key parity, axe scan.
 
 ---
 
 ## 9. Open questions
 
-These change frontend scope and should be settled before the phase noted.
+**Blocking soon**
+1. **Wallet custody** — partner-operated through our API (assumed) or client-side signing? Changes Send, Receive and security. Needed before M7.
+2. **Privy** — app credentials, and whether Privy also provisions wallets (Aptos support to confirm). Needed for M6; the mock provider covers development until then.
+3. **Launch jurisdictions and currencies** — account-detail formats and flags. Needed for M7.
+4. **API contract** — is there an OpenAPI spec, or should section 7 be proposed to the backend team as the starting contract?
 
-1. **Wallet custody model** (before Phase 1): are wallets custodial/MPC through a partner and operated purely through our API, or embedded self-custody wallets with client-side signing? This plan assumes API-operated wallets with team approvals; client-side signing adds signing UX, recovery flows and a different security model. Privy's Aptos support also needs confirming if it is to provision wallets rather than only authenticate.
-2. **Launch jurisdictions and currencies** (Phase 2): determines virtual-account detail formats and which QR standards to parse.
-3. **Simplified vs. Traditional Chinese** (Phase 0): plan assumes Simplified first.
-4. **Reporting currency** default and whether a business can change it (Phase 2).
-5. **Trading scope at launch** (Phase 6): which asset classes are genuinely available per jurisdiction, and whether perps need a separate suitability check.
-6. **Card programme** (Phase 4): virtual only or physical too; per-member or per-business cards; wallet tokenisation support.
-7. **Brand:** name, accent colour, logo — needed to finalise tokens in Phase 0.
-8. **Native apps:** is a PWA sufficient for year one, or is an app-store presence required?
+**Can wait**
+5. Scan-to-pay countries and QR standards (M7).
+6. ETH/APT → cash in one step or two (design question 7; one extra quote line if changed).
+7. Chat: assistant first with hand-over, or staff only; real support hours (M5 uses the designed assistant-first model).
+8. Card scheme and issuer; numberless card approval; phone-wallet support (M4 uses placeholders).
+9. Reporting currency: USD default or chosen at onboarding.
+10. Trading scope per jurisdiction at launch; perps suitability checks (M11).
+11. Hosting and environments (affects CSP, PWA and CI deployment steps).
