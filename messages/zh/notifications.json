@@ -1,1 +1,8 @@
-{}
+{
+  "title": "通知",
+  "markAll": "全部标为已读",
+  "unread": "未读：",
+  "emptyTitle": "暂无新通知",
+  "emptyBody": "审批、付款和提醒会显示在这里。",
+  "settings": "通知设置"
+}
