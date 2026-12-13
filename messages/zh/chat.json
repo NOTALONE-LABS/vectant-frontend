@@ -1,0 +1,27 @@
+{
+  "label": "在线客服",
+  "title": "Vectant 客服",
+  "close": "关闭对话",
+  "statusAssistant": "智能助手在线，人工 2 分钟内接入",
+  "statusAgent": "正在与 {name} 对话",
+  "fromAssistant": "Vectant 智能助手 · 自动回复",
+  "fromAgent": "{name} · Vectant 客服",
+  "greeting": "{name}，您好。您可以询问账户、付款或卡片相关的问题，或从下方选择一个问题。",
+  "greetingContext": "{name}，您好。我能看到您是从哪里打开对话的，无需提供编号。您可以直接询问相关问题，或转接人工客服。",
+  "about": "关于：{title}",
+  "typing": "正在输入",
+  "message": "消息",
+  "placeholder": "输入消息",
+  "send": "发送",
+  "safety": "我们绝不会索要您的密码、验证码或完整卡号。",
+  "masked": "我们已隐藏您消息中的卡号或账号，仅保留后四位。",
+  "failed": "消息未发送成功。",
+  "retry": "重试",
+  "newMessages": "新消息",
+  "chips": {
+    "where": "我的付款到哪了？",
+    "failed": "付款为什么失败？",
+    "limit": "调整卡片限额",
+    "person": "转人工客服"
+  }
+}

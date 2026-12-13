@@ -1,0 +1,22 @@
+{
+  "errorTitle": "内容加载失败",
+  "errorBody": "请检查网络连接后重试。如果问题持续出现，请联系客服。",
+  "supportRef": "参考编号 {ref}",
+  "errors": {
+    "insufficient_funds": "该账户余额不足。请选择其他账户或减少金额。",
+    "invalid_amount": "请输入大于零的金额。",
+    "forbidden": "您的角色无法执行此操作。请联系管理员开通权限。",
+    "not_found": "未找到相关内容，可能已被删除。",
+    "network": "您似乎已离线。请检查网络连接后重试。",
+    "not_pending": "此事项已由他人处理。",
+    "invalid_code": "验证码无效，请重试。",
+    "not_cancellable": "此操作已无法取消。",
+    "unknown": "系统出现问题，请稍后重试。",
+    "invalid_currency": "暂不支持该币种。",
+    "already_open": "你已开通该币种账户。"
+  },
+  "restrictedTitle": "您的角色无法使用此功能",
+  "restrictedBody": "如需访问权限，请联系管理员。",
+  "notFoundTitle": "找不到此页面",
+  "notFoundBody": "页面可能已移动，或链接已过期。"
+}

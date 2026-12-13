@@ -1,0 +1,192 @@
+{
+  "title": "Settings",
+  "sections": {
+    "business": {
+      "title": "Business profile",
+      "body": "Company details and verification documents"
+    },
+    "security": {
+      "title": "Security",
+      "body": "Passkeys, two-step verification, wallets and devices"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "body": "What we tell you about, and where"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "body": "Language, theme, currency and time zone"
+    }
+  },
+  "business": {
+    "details": "Company details",
+    "edit": "Edit details",
+    "verified": "Verified",
+    "verification": {
+      "approved": "Verified",
+      "in_review": "Being reviewed",
+      "action_required": "Action needed",
+      "rejected": "Not approved",
+      "not_started": "Not verified"
+    },
+    "legalName": "Legal name",
+    "tradingName": "Trading name",
+    "registrationNumber": "Registration number",
+    "country": "Country of incorporation",
+    "incorporatedOn": "Incorporated",
+    "industry": "Industry",
+    "address": "Registered address",
+    "addressHint": "Changing the address may mean sending us a new proof of address.",
+    "website": "Website",
+    "email": "Contact email",
+    "emailError": "Enter an email address like name@company.com.",
+    "phone": "Phone",
+    "lockedNote": "The legal name, registration number and country come from your company registry. To change them, contact support.",
+    "saved": "Company details saved",
+    "documents": "Documents",
+    "neededTitle": "{count, plural, one {We need one document from you} other {We need # documents from you}}",
+    "neededBody": "Upload it below. Until then some limits stay lower. Reviews usually take one working day.",
+    "status": {
+      "verified": "Verified",
+      "in_review": "Being reviewed",
+      "needed": "Needed"
+    },
+    "upload": "Upload",
+    "uploaded": "{name} uploaded. We'll review it within one working day.",
+    "uploadedOn": "{file} · uploaded {date}",
+    "tooBig": "That file is over 10 MB. Upload a smaller PDF, JPG or PNG."
+  },
+  "security": {
+    "passkeys": "Passkeys",
+    "passkeysBody": "Sign in and confirm payments with your fingerprint, face or device PIN. Nothing to remember, nothing to phish.",
+    "addPasskey": "Add a passkey",
+    "addPasskeyBody": "Your device will ask you to confirm with your fingerprint, face or PIN.",
+    "passkeyName": "Name",
+    "passkeyNameHint": "So you can tell your passkeys apart, like “Work laptop”.",
+    "createPasskey": "Create passkey",
+    "passkeyAdded": "Passkey {name} added",
+    "added": "Added {date}",
+    "lastUsed": "last used {when}",
+    "remove": "Remove",
+    "removePasskey": "Remove passkey",
+    "removePasskeyBody": "You won't be able to sign in with {name} any more.",
+    "passkeyRemoved": "Passkey {name} removed",
+    "lastMethod": "Keep at least one way to sign in. Add another passkey or turn on an authenticator app first.",
+    "twoStep": "Two-step verification",
+    "twoStepBody": "A second check when you sign in somewhere new or confirm a sensitive action without a passkey.",
+    "methods": {
+      "app": "Authenticator app",
+      "sms": "Text message"
+    },
+    "appHint": "A 6-digit code from Google Authenticator, 1Password or similar.",
+    "smsHint": "A code sent to {phone}. Less secure than an app.",
+    "twoStepOn": "{method} turned on",
+    "twoStepOff": "{method} turned off",
+    "turnOff": "Turn off {method}",
+    "turnOffBody": "Your account will be easier to get into if someone learns your password or email.",
+    "turnOffAction": "Turn off",
+    "wallets": "Wallets",
+    "walletsBody": "Your crypto wallets were created for you when you signed up. Only your business holds the keys, so back each one up somewhere safe.",
+    "backUp": "Back up wallet",
+    "backedUpOn": "Backed up {date}",
+    "notBackedUp": "Not backed up",
+    "backupTitle": "Back up {chain} wallet",
+    "backupWarningTitle": "Vectant can't recover this wallet for you.",
+    "backupWarningBody": "If you lose every device and the backup, the money in this wallet can't be reached by anyone, including us.",
+    "backupPoint1": "The backup is encrypted on this device with your passkey before it's stored.",
+    "backupPoint2": "Nobody at Vectant will ever ask you for it.",
+    "backupPoint3": "Back up again after you add or replace a passkey.",
+    "backupSave": "Save encrypted backup",
+    "backupDone": "Backup saved",
+    "backupDoneBody": "Your {chain} wallet can be restored on a new device with your passkey.",
+    "sessions": "Where you're signed in",
+    "thisDevice": "This device",
+    "current": "Current",
+    "active": "active {when}",
+    "signOut": "Sign out",
+    "signedOut": "Signed out of {device}",
+    "signOutOthers": "Sign out everywhere else",
+    "signOutOthersBody": "{count, plural, one {The other device will need to sign in again.} other {# other devices will need to sign in again.}}",
+    "signedOutOthers": "Signed out of every other device"
+  },
+  "notifications": {
+    "intro": "Choose what we tell you about and where. Changes save straight away.",
+    "event": "When",
+    "saved": "Notification settings saved",
+    "locked": "Always on",
+    "lockedBody": "Always on, so you hear about new sign-ins and security changes straight away.",
+    "channels": {
+      "app": "In app",
+      "email": "Email",
+      "push": "Phone"
+    },
+    "events": {
+      "approvals": {
+        "title": "Approvals",
+        "body": "A payment is waiting for you to approve it"
+      },
+      "payments_sent": {
+        "title": "Payments sent",
+        "body": "Money you sent has arrived"
+      },
+      "payments_received": {
+        "title": "Money received",
+        "body": "Money arrived in one of your accounts"
+      },
+      "payments_failed": {
+        "title": "Failed payments",
+        "body": "A payment couldn't be completed"
+      },
+      "card_spend": {
+        "title": "Card payments",
+        "body": "Every payment on cards you hold"
+      },
+      "card_declined": {
+        "title": "Declined card payments",
+        "body": "A card payment was declined, and why"
+      },
+      "loan_health": {
+        "title": "Loan health",
+        "body": "A loan gets close to its limit"
+      },
+      "team": {
+        "title": "Team changes",
+        "body": "Someone joins, leaves or changes role"
+      },
+      "security": {
+        "title": "Security alerts",
+        "body": "New sign-ins and security changes"
+      }
+    }
+  },
+  "preferences": {
+    "language": "Language",
+    "languageHint": "For the app and the emails we send you.",
+    "theme": "Theme",
+    "themeHint": "System follows your device.",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "currency": "Reporting currency",
+    "currencyHint": "Totals across currencies and statements are shown in this currency.",
+    "timeZone": "Time zone",
+    "timeZoneHint": "For statements, cut-off times and scheduled payments.",
+    "saved": "Preferences saved",
+    "zones": {
+      "Asia_Hong_Kong": "Hong Kong (GMT+8)",
+      "Asia_Singapore": "Singapore (GMT+8)",
+      "Asia_Shanghai": "Shanghai (GMT+8)",
+      "Europe_London": "London (GMT+0)",
+      "Europe_Berlin": "Berlin (GMT+1)",
+      "America_New_York": "New York (GMT−5)",
+      "UTC": "Coordinated Universal Time (UTC)"
+    }
+  },
+  "workspace": {
+    "switched": "Switched to {name}",
+    "businesses": "Your businesses",
+    "current": "Current business"
+  }
+}

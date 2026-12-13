@@ -1,0 +1,27 @@
+{
+  "label": "Support chat",
+  "title": "Vectant support",
+  "close": "Close chat",
+  "statusAssistant": "Assistant now, people within 2 minutes",
+  "statusAgent": "You're chatting with {name}",
+  "fromAssistant": "Vectant assistant · automated",
+  "fromAgent": "{name} · Vectant support",
+  "greeting": "Hi {name}. Ask me anything about your accounts, payments or cards, or pick a question below.",
+  "greetingContext": "Hi {name}. I can see what you opened this from, so you don't need to give me a reference. Ask me about it, or talk to a person.",
+  "about": "About: {title}",
+  "typing": "Typing",
+  "message": "Message",
+  "placeholder": "Write a message",
+  "send": "Send",
+  "safety": "We'll never ask for your password, codes or full card number.",
+  "masked": "We hid a card or account number in your message, apart from its last four digits.",
+  "failed": "Your message didn't send.",
+  "retry": "Try again",
+  "newMessages": "New messages",
+  "chips": {
+    "where": "Where is my payment?",
+    "failed": "Why did a payment fail?",
+    "limit": "Change a card limit",
+    "person": "Talk to a person"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "greeting": "{part, select, morning {Good morning} afternoon {Good afternoon} other {Good evening}}, {name}",
+  "totalBalance": "Total balance",
+  "totalBalanceIn": "Total balance · {currency}",
+  "thisMonth": "this month",
+  "cash": "Cash",
+  "crypto": "Crypto",
+  "invested": "Invested",
+  "borrowed": "Borrowed",
+  "inOut": "Money in and out",
+  "period": "Period",
+  "period30d": "30 days",
+  "period90d": "90 days",
+  "period12m": "12 months",
+  "moneyIn": "Money in",
+  "moneyOut": "Money out",
+  "chartLabel": "Money in and money out by period, in thousands of {currency}",
+  "attention": "Needs attention",
+  "attentionApprovals": "{count, plural, one {# payment needs your approval} other {# payments need your approval}}",
+  "attentionApprovalsDetail": "{count, plural, one {{amount} to {name}} other {{amount} to {name} and {more} more}}",
+  "attentionFailed": "Payment to {name} failed",
+  "attentionFailedDetail": "{amount} · {reason}",
+  "attentionLoan": "Loan health needs attention",
+  "attentionLoanDetail": "{asset}-backed loan is at {ltv} loan-to-value. Liquidation at {limit}.",
+  "attentionDocument": "One document is needed",
+  "attentionDocumentDetail": "{document} for director {person}",
+  "recent": "Recent activity",
+  "noActivity": "No activity yet. Payments, conversions and card spending will appear here.",
+  "setup": {
+    "title": "Get set up",
+    "progress": "{done} of {total} done",
+    "done": "Done",
+    "items": {
+      "verify": {
+        "title": "Verify your business",
+        "detail": "Needed before money can move"
+      },
+      "fund": {
+        "title": "Add money to an account",
+        "detail": "Share your account details or deposit to a wallet"
+      },
+      "invite": {
+        "title": "Invite your team",
+        "detail": "Give finance, admins and cardholders their own sign-in"
+      },
+      "card": {
+        "title": "Issue a card",
+        "detail": "Prepaid cards for team spending"
+      }
+    }
+  },
+  "noFlow": "No money in or out yet. Totals appear here once your accounts are funded."
+}

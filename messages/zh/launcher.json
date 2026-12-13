@@ -1,0 +1,12 @@
+{
+  "send": "付款",
+  "sendHint": "向企业或个人付款",
+  "transfer": "账户间转账",
+  "transferHint": "在自有账户之间调拨资金",
+  "convert": "兑换",
+  "convertHint": "在币种或资产之间兑换",
+  "receive": "收款",
+  "receiveHint": "分享账户信息或充值地址",
+  "scan": "扫码支付",
+  "scanHint": "扫描商户二维码付款"
+}

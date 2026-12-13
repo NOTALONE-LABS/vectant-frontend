@@ -1,0 +1,53 @@
+{
+  "greeting": "{part, select, morning {上午好} afternoon {下午好} other {晚上好}}，{name}",
+  "totalBalance": "总余额",
+  "totalBalanceIn": "总余额 · {currency}",
+  "thisMonth": "本月",
+  "cash": "现金",
+  "crypto": "加密资产",
+  "invested": "已投资",
+  "borrowed": "已借款",
+  "inOut": "收入与支出",
+  "period": "期间",
+  "period30d": "30 天",
+  "period90d": "90 天",
+  "period12m": "12 个月",
+  "moneyIn": "收入",
+  "moneyOut": "支出",
+  "chartLabel": "各期间收入与支出，单位：千 {currency}",
+  "attention": "需要您处理",
+  "attentionApprovals": "{count} 笔付款待您审批",
+  "attentionApprovalsDetail": "{count, plural, =1 {向 {name} 支付 {amount}} other {向 {name} 支付 {amount} 等 {count} 笔}}",
+  "attentionFailed": "向 {name} 的付款失败",
+  "attentionFailedDetail": "{amount} · {reason}",
+  "attentionLoan": "贷款健康度需留意",
+  "attentionLoanDetail": "{asset} 抵押贷款的贷款价值比为 {ltv}，清算线为 {limit}。",
+  "attentionDocument": "需补充一份文件",
+  "attentionDocumentDetail": "董事 {person} 的{document}",
+  "recent": "最近动态",
+  "noActivity": "暂无动态。付款、兑换和卡片消费记录将显示在这里。",
+  "setup": {
+    "title": "开始设置",
+    "progress": "已完成 {done}/{total}",
+    "done": "已完成",
+    "items": {
+      "verify": {
+        "title": "验证您的企业",
+        "detail": "验证后才能转账"
+      },
+      "fund": {
+        "title": "为账户充值",
+        "detail": "分享账户信息，或向钱包充值"
+      },
+      "invite": {
+        "title": "邀请团队成员",
+        "detail": "为财务、管理员和持卡人分别开设登录"
+      },
+      "card": {
+        "title": "发卡",
+        "detail": "用于团队消费的预付卡"
+      }
+    }
+  },
+  "noFlow": "暂无资金进出。账户充值后，这里会显示汇总。"
+}

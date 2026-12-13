@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "../../design/tokens/tokens.css";
+@config "../../design/tokens/tailwind.preset.js";
+
+@import "@fontsource-variable/inter";
+/* The token stack names "Geist Mono"; register the self-hosted variable file under that name. */
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    overflow: hidden;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss03";
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility strong {
+  font-weight: var(--text-body-strong-weight);
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11";
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+@keyframes vt-sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes vt-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes vt-shimmer {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes vt-grow {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+}
+
+@utility animate-fade {
+  animation: vt-fade var(--duration-base) var(--ease-enter);
+}
+@utility animate-rise {
+  animation: vt-rise var(--duration-slow) var(--ease-enter);
+}
+@utility animate-sheet {
+  animation: vt-sheet var(--duration-sheet) var(--ease-enter);
+}
+@utility animate-pop {
+  animation: vt-pop var(--duration-fast) var(--ease-enter);
+}
+@utility animate-shimmer {
+  animation: vt-shimmer 1.4s var(--ease-standard) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade,
+  .animate-rise,
+  .animate-sheet,
+  .animate-pop,
+  .animate-shimmer {
+    animation: none;
+  }
+}
+
+@keyframes vt-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+@keyframes vt-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+@keyframes vt-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+@utility animate-step-in {
+  animation: vt-step-in var(--duration-base) var(--ease-enter);
+}
+@utility animate-step-back {
+  animation: vt-step-back var(--duration-base) var(--ease-enter);
+}
+@utility animate-bar {
+  transform-origin: 50% 27px;
+  animation: vt-bar var(--duration-slow) var(--ease-enter) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-step-in,
+  .animate-step-back,
+  .animate-bar {
+    animation: none;
+  }
+}

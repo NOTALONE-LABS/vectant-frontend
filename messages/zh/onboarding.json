@@ -1,0 +1,203 @@
+{
+  "stepsLabel": "申请步骤",
+  "steps": {
+    "business": "企业信息",
+    "people": "股东和董事",
+    "documents": "文件",
+    "identity": "身份验证",
+    "wallets": "您的钱包",
+    "products": "产品",
+    "review": "核对并提交"
+  },
+  "stepOf": "第 {step} 步，共 {total} 步",
+  "saving": "正在保存…",
+  "saved": "已于 {time} 保存",
+  "intro": {
+    "business": "请填写企业信息，与注册文件上的内容保持一致。",
+    "people": "请添加所有董事，以及持股 25% 或以上的所有人员。",
+    "documents": "请上传清晰的副本。支持 PDF、JPG 或 PNG，每个文件不超过 10 MB。",
+    "identity": "每位人员需扫描身份证件并自拍，用手机约需 3 分钟。",
+    "wallets": "我们正在为企业创建一个 Ethereum 钱包和一个 Aptos 钱包，您无需任何操作。",
+    "products": "选择您想使用的产品，之后可随时添加。",
+    "review": "提交前请核对所有信息。我们通常在 2 个工作日内回复。"
+  },
+  "saveExit": "保存并退出",
+  "back": "返回",
+  "continue": "继续",
+  "required": "请填写此项后继续。",
+  "optional": "选填",
+  "invalidEmail": "请输入有效的邮箱地址，例如 name@company.com。",
+  "cancel": "取消",
+  "edit": "编辑",
+  "editSection": "编辑{section}",
+  "fields": {
+    "legalName": "注册名称",
+    "legalNameHint": "与公司注册证书上的名称完全一致。",
+    "tradingName": "经营名称",
+    "country": "注册国家或地区",
+    "registrationNumber": "注册编号",
+    "incorporatedOn": "成立日期",
+    "industry": "行业",
+    "website": "网站",
+    "address": "注册地址"
+  },
+  "countries": {
+    "HK": "中国香港",
+    "SG": "新加坡",
+    "GB": "英国",
+    "US": "美国",
+    "AE": "阿联酋"
+  },
+  "industries": {
+    "logistics": "物流和货运",
+    "trade": "进出口贸易",
+    "software": "软件和信息技术服务",
+    "manufacturing": "制造业",
+    "professional": "专业服务",
+    "other": "其他"
+  },
+  "people": {
+    "you": "您",
+    "roles": {
+      "director": "董事",
+      "owner": "股东",
+      "both": "董事兼股东"
+    },
+    "owns": "持股 {percent}%",
+    "remove": "移除 {name}",
+    "addTitle": "添加人员",
+    "name": "法定全名",
+    "email": "邮箱",
+    "emailHint": "我们会将身份验证链接发送到此邮箱。",
+    "role": "角色",
+    "ownership": "持股比例",
+    "ownershipRange": "股东持股比例应在 25% 至 100% 之间。",
+    "add": "添加人员",
+    "note": "如果有公司持有本企业的股份，请列出持有该公司的个人。"
+  },
+  "documents": {
+    "kinds": {
+      "incorporation": "公司注册证书",
+      "register": "董事名册",
+      "address": "企业地址证明",
+      "ownership": "股权结构图"
+    },
+    "hints": {
+      "incorporation": "由公司注册处签发。",
+      "register": "日期在最近 12 个月内。",
+      "address": "近 3 个月内的水电费账单、租约或银行对账单。",
+      "ownership": "如有其他公司持有本企业股份，建议提供。"
+    },
+    "upload": "上传",
+    "replace": "替换",
+    "remove": "移除 {name}",
+    "drop": "也可以将文件拖到此处。",
+    "wrongType": "请上传 PDF、JPG 或 PNG 文件。",
+    "tooLarge": "文件超过 10 MB，请上传较小的副本。",
+    "added": "已添加",
+    "notAdded": "未添加"
+  },
+  "identity": {
+    "yoursHint": "现在就在浏览器中完成您的验证。",
+    "status": {
+      "not_started": "未开始",
+      "sent": "已发送链接",
+      "verified": "已验证"
+    },
+    "startYours": "开始我的验证",
+    "sendLink": "发送邮件链接",
+    "resend": "重新发送"
+  },
+  "wallets": {
+    "name": "{chain} 钱包",
+    "address": "{chain} 地址",
+    "creating": "正在创建…",
+    "failed": "未能创建此钱包。",
+    "ready": "已就绪",
+    "retry": "重试",
+    "notYet": "尚未创建。",
+    "custodyTitle": "只有您的企业可以转出这些钱包中的资金",
+    "custodyBody": "密钥保存在您自己的安全钱包中，而不是由 Vectant 保管。您可以在每个钱包页面备份密钥。如果密钥丢失，Vectant 无法帮您找回。"
+  },
+  "products": {
+    "accounts": {
+      "title": "账户和付款",
+      "detail": "15 种货币的实名账户、付款和钱包。"
+    },
+    "cards": {
+      "title": "卡片",
+      "detail": "团队预付卡，由您的账户充值。"
+    },
+    "earn": {
+      "title": "理财",
+      "detail": "闲置现金和稳定币的收益。"
+    },
+    "borrow": {
+      "title": "借款",
+      "detail": "以加密资产为抵押的信贷额度。"
+    },
+    "trade": {
+      "title": "交易",
+      "detail": "加密资产、股票、债券和大宗商品的现货与永续合约。"
+    },
+    "note": "部分产品需要额外审核，如有需要我们会通知您。"
+  },
+  "missingCount": "还需完成 {count} 项",
+  "missingBusiness": "企业信息不完整",
+  "missingDirector": "请至少添加一位董事",
+  "missingDocument": "请上传{document}",
+  "missingIdentity": "{name} 的身份验证",
+  "missingWallets": "您的钱包尚未就绪",
+  "missingProducts": "请至少选择一项产品",
+  "confirm": "我确认所填信息准确无误，且我有权代表本企业行事。",
+  "confirmNeeded": "提交前请勾选确认。",
+  "submit": "提交审核",
+  "submitNote": "审核期间您可以先浏览应用。验证通过后即可付款。",
+  "submitFailed": "未能提交申请，请重试。",
+  "status": {
+    "title": {
+      "not_started": "开始验证您的企业",
+      "in_review": "我们正在审核您的企业",
+      "action_required": "我们还需要一些材料",
+      "approved": "您的企业已通过验证",
+      "rejected": "未能验证您的企业"
+    },
+    "body": {
+      "not_started": "大约需要 10 分钟，请准备好企业注册文件。",
+      "in_review": "已于 {date} 提交。我们通常在 2 个工作日内回复，并会发邮件通知您。",
+      "action_required": "提交以下材料后，我们会从中断处继续审核。",
+      "approved": "所有功能均已开放。您可以付款、发卡并邀请团队成员。",
+      "rejected": "我们无法根据所提供的文件确认该企业。"
+    },
+    "timeline": {
+      "submitted": "已提交",
+      "review": "审核",
+      "reviewDetail": "通常在 2 个工作日内",
+      "moreNeeded": "需要更多信息",
+      "decision": "结果"
+    },
+    "actions": {
+      "start": "开始",
+      "home": "前往首页",
+      "lookAround": "等待期间先看看",
+      "talk": "联系我们",
+      "upload": "上传",
+      "startCheck": "开始验证"
+    },
+    "sent": "已提交"
+  },
+  "banner": {
+    "text": {
+      "not_started": "验证您的企业后即可开始转账。",
+      "in_review": "我们正在审核您的企业。您可以先浏览应用，验证通过后即可付款。",
+      "action_required": "我们还需要一些材料来验证您的企业。",
+      "rejected": "未能验证您的企业。"
+    },
+    "action": {
+      "not_started": "开始",
+      "in_review": "查看进度",
+      "action_required": "查看所需材料",
+      "rejected": "查看原因"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "moveMoney": "Move money",
+  "search": "Search",
+  "searchPrompt": "Search or jump to",
+  "notifications": "{count, plural, =0 {Notifications} other {Notifications, # new}}",
+  "switchBusiness": "Switch business",
+  "language": "Language",
+  "languageName": "English",
+  "theme": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "signOut": "Sign out",
+  "placeholderBody": "This area is being built. Home and Accounts are ready to use.",
+  "backHome": "Back to Home"
+}

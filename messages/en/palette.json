@@ -1,0 +1,26 @@
+{
+  "title": "Search or jump to",
+  "placeholder": "Search, jump to a page or start an action",
+  "empty": "Nothing matches “{query}”. Try a page name, an action or a recipient.",
+  "groups": {
+    "actions": "Actions",
+    "recipients": "Pay a recipient",
+    "goTo": "Go to",
+    "preferences": "Preferences"
+  },
+  "addRecipient": "Add a recipient",
+  "invite": "Invite someone to the team",
+  "chat": "Chat with support",
+  "approvals": "Approvals",
+  "language": "Switch language",
+  "theme": "Switch theme",
+  "sendTo": "Send to {name}",
+  "keywords": {
+    "send": "pay payment transfer wire 付款 转账 汇款",
+    "convert": "exchange fx swap 兑换 换汇",
+    "receive": "deposit account details address 收款 存款 地址",
+    "help": "support question problem 客服 帮助"
+  },
+  "footerMove": "↑ ↓ to move",
+  "footerRun": "Enter to open"
+}

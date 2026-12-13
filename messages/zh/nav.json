@@ -1,0 +1,19 @@
+{
+  "main": "主导航",
+  "banking": "银行",
+  "capital": "资本",
+  "home": "首页",
+  "accounts": "账户",
+  "payments": "付款",
+  "cards": "卡片",
+  "earn": "理财",
+  "borrow": "借贷",
+  "trade": "交易",
+  "team": "团队",
+  "settings": "设置",
+  "help": "帮助",
+  "more": "更多",
+  "waiting": "{count} 项待处理",
+  "collapse": "收起侧边栏",
+  "expand": "展开侧边栏"
+}

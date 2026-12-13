@@ -1,0 +1,16 @@
+{
+  "title": "预览",
+  "intro": "用于试用的示例数据，不属于正式产品。",
+  "viewAs": "查看身份",
+  "verification": "认证状态",
+  "approved": "已通过",
+  "in_review": "审核中",
+  "action_required": "需补充材料",
+  "rejected": "未通过",
+  "not_started": "未开始",
+  "failNext": "下一笔付款失败",
+  "empty": "空白企业",
+  "signOut": "退出登录",
+  "reset": "重置示例数据",
+  "resetDone": "示例数据已重置"
+}

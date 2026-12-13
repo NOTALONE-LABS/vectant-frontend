@@ -1,0 +1,12 @@
+{
+  "send": "Send",
+  "sendHint": "Pay a business or a person",
+  "transfer": "Transfer between my accounts",
+  "transferHint": "Move funds you already hold",
+  "convert": "Convert",
+  "convertHint": "Change one currency or asset into another",
+  "receive": "Receive",
+  "receiveHint": "Share account details or a deposit address",
+  "scan": "Scan to pay",
+  "scanHint": "Pay a merchant QR code"
+}
