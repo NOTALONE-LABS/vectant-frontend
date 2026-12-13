@@ -1,1 +1,203 @@
-{}
+{
+  "stepsLabel": "Application steps",
+  "steps": {
+    "business": "Business details",
+    "people": "Owners and directors",
+    "documents": "Documents",
+    "identity": "Identity checks",
+    "wallets": "Your wallets",
+    "products": "Products",
+    "review": "Review and submit"
+  },
+  "stepOf": "Step {step} of {total}",
+  "saving": "Saving…",
+  "saved": "Saved {time}",
+  "intro": {
+    "business": "Tell us about the business. Use the details on your registration documents.",
+    "people": "Add every director, and everyone who owns 25% or more of the business.",
+    "documents": "Upload clear copies. PDF, JPG or PNG, up to 10 MB each.",
+    "identity": "Each person scans an ID and takes a selfie. It takes about 3 minutes on a phone.",
+    "wallets": "We're making an Ethereum wallet and an Aptos wallet for the business. You don't need to do anything.",
+    "products": "Choose what you'd like to use. You can add more later.",
+    "review": "Check everything before you send it. We usually reply within 2 business days."
+  },
+  "saveExit": "Save and exit",
+  "back": "Back",
+  "continue": "Continue",
+  "required": "Fill this in to continue.",
+  "optional": "Optional",
+  "invalidEmail": "Enter an email address like name@company.com.",
+  "cancel": "Cancel",
+  "edit": "Edit",
+  "editSection": "Edit {section}",
+  "fields": {
+    "legalName": "Registered name",
+    "legalNameHint": "Exactly as it appears on the certificate of incorporation.",
+    "tradingName": "Trading name",
+    "country": "Country of registration",
+    "registrationNumber": "Registration number",
+    "incorporatedOn": "Date of incorporation",
+    "industry": "Industry",
+    "website": "Website",
+    "address": "Registered address"
+  },
+  "countries": {
+    "HK": "Hong Kong",
+    "SG": "Singapore",
+    "GB": "United Kingdom",
+    "US": "United States",
+    "AE": "United Arab Emirates"
+  },
+  "industries": {
+    "logistics": "Logistics and freight",
+    "trade": "Import and export",
+    "software": "Software and IT services",
+    "manufacturing": "Manufacturing",
+    "professional": "Professional services",
+    "other": "Something else"
+  },
+  "people": {
+    "you": "You",
+    "roles": {
+      "director": "Director",
+      "owner": "Owner",
+      "both": "Director and owner"
+    },
+    "owns": "Owns {percent}%",
+    "remove": "Remove {name}",
+    "addTitle": "Add a person",
+    "name": "Full legal name",
+    "email": "Email",
+    "emailHint": "We'll send their identity check here.",
+    "role": "Role",
+    "ownership": "Ownership",
+    "ownershipRange": "Owners hold between 25% and 100%.",
+    "add": "Add person",
+    "note": "If a company owns part of the business, list the people who own that company."
+  },
+  "documents": {
+    "kinds": {
+      "incorporation": "Certificate of incorporation",
+      "register": "Register of directors",
+      "address": "Proof of business address",
+      "ownership": "Ownership chart"
+    },
+    "hints": {
+      "incorporation": "Issued by the company registry.",
+      "register": "Dated within the last 12 months.",
+      "address": "A utility bill, lease or bank statement from the last 3 months.",
+      "ownership": "Helpful when other companies own part of the business."
+    },
+    "upload": "Upload",
+    "replace": "Replace",
+    "remove": "Remove {name}",
+    "drop": "Or drag a file onto this box.",
+    "wrongType": "Upload a PDF, JPG or PNG.",
+    "tooLarge": "That file is over 10 MB. Try a smaller copy.",
+    "added": "Added",
+    "notAdded": "Not added"
+  },
+  "identity": {
+    "yoursHint": "Do yours now, here in the browser.",
+    "status": {
+      "not_started": "Not started",
+      "sent": "Link sent",
+      "verified": "Verified"
+    },
+    "startYours": "Start my check",
+    "sendLink": "Email a link",
+    "resend": "Send again"
+  },
+  "wallets": {
+    "name": "{chain} wallet",
+    "address": "{chain} address",
+    "creating": "Creating…",
+    "failed": "We couldn't create this wallet.",
+    "ready": "Ready",
+    "retry": "Try again",
+    "notYet": "Not created yet.",
+    "custodyTitle": "Only your business can move funds from these wallets",
+    "custodyBody": "The keys are held in your own secure wallet, not by Vectant. You can back them up from each wallet's page. If they're lost, Vectant can't recover them."
+  },
+  "products": {
+    "accounts": {
+      "title": "Accounts and payments",
+      "detail": "Named accounts in 15 currencies, payments and wallets."
+    },
+    "cards": {
+      "title": "Cards",
+      "detail": "Prepaid cards for the team, funded from your accounts."
+    },
+    "earn": {
+      "title": "Earn",
+      "detail": "Yield on idle cash and stablecoins."
+    },
+    "borrow": {
+      "title": "Borrow",
+      "detail": "Credit lines backed by your crypto."
+    },
+    "trade": {
+      "title": "Trade",
+      "detail": "Spot and perpetuals across crypto, stocks, bonds and commodities."
+    },
+    "note": "Some products need extra checks. We'll tell you if they do."
+  },
+  "missingCount": "{count, plural, one {# thing is still needed} other {# things are still needed}}",
+  "missingBusiness": "Business details are incomplete",
+  "missingDirector": "Add at least one director",
+  "missingDocument": "Upload the {document}",
+  "missingIdentity": "Identity check for {name}",
+  "missingWallets": "Your wallets aren't ready yet",
+  "missingProducts": "Choose at least one product",
+  "confirm": "I confirm the information is accurate and I'm allowed to act for this business.",
+  "confirmNeeded": "Tick the box to confirm before you submit.",
+  "submit": "Submit for review",
+  "submitNote": "You can look around the app while we review. Payments unlock once you're verified.",
+  "submitFailed": "We couldn't submit your application. Try again.",
+  "status": {
+    "title": {
+      "not_started": "Let's verify your business",
+      "in_review": "We're reviewing your business",
+      "action_required": "We need a few more things",
+      "approved": "Your business is verified",
+      "rejected": "We couldn't verify your business"
+    },
+    "body": {
+      "not_started": "It takes about 10 minutes. Have your registration documents ready.",
+      "in_review": "Submitted {date}. We usually reply within 2 business days and we'll email you.",
+      "action_required": "Send these and we'll carry on from where we stopped.",
+      "approved": "Everything is unlocked. You can send money, issue cards and invite your team.",
+      "rejected": "We couldn't confirm the business from the documents provided."
+    },
+    "timeline": {
+      "submitted": "Submitted",
+      "review": "Review",
+      "reviewDetail": "Usually within 2 business days",
+      "moreNeeded": "More information needed",
+      "decision": "Decision"
+    },
+    "actions": {
+      "start": "Start",
+      "home": "Go to Home",
+      "lookAround": "Look around while you wait",
+      "talk": "Talk to us",
+      "upload": "Upload",
+      "startCheck": "Start check"
+    },
+    "sent": "Sent"
+  },
+  "banner": {
+    "text": {
+      "not_started": "Verify your business to start moving money.",
+      "in_review": "We're reviewing your business. You can look around; payments unlock once you're verified.",
+      "action_required": "We need a few more things to verify your business.",
+      "rejected": "We couldn't verify your business."
+    },
+    "action": {
+      "not_started": "Start",
+      "in_review": "See status",
+      "action_required": "See what's needed",
+      "rejected": "See why"
+    }
+  }
+}

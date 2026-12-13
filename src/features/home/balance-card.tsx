@@ -8,7 +8,7 @@ import { ErrorState } from "@/components/shared/states";
 import { Card, Skeleton } from "@/components/ui/primitives";
 import { useBalanceSummary } from "@/lib/api/queries";
 import { useFormat } from "@/lib/i18n/format";
-import { isNegative } from "@/lib/money";
+import { isNegative, isZero } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 const SEGMENTS = [
@@ -57,17 +57,20 @@ export function BalanceCard() {
       <div className="grid gap-1">
         <span className="text-body-small text-text-muted">{t("totalBalanceIn", { currency: data.reportingCurrency })}</span>
         <Amount value={data.total} size="xl" />
-        <span className={cn("strong num inline-flex items-center gap-0.5 text-body-small", down ? "text-negative" : "text-positive")}>
-          <DeltaIcon className="size-[14px]" strokeWidth={1.5} aria-hidden="true" />
-          {format.money(data.monthChange, "always")}
-          <span className="ms-1 font-normal text-text-muted">{t("thisMonth")}</span>
-        </span>
+        {/* A new business has no change to report yet. */}
+        {!isZero(data.monthChange) && (
+          <span className={cn("strong num inline-flex items-center gap-0.5 text-body-small", down ? "text-negative" : "text-positive")}>
+            <DeltaIcon className="size-[14px]" strokeWidth={1.5} aria-hidden="true" />
+            {format.money(data.monthChange, "always")}
+            <span className="ms-1 font-normal text-text-muted">{t("thisMonth")}</span>
+          </span>
+        )}
       </div>
 
       {/* Borrowed is a liability, so it is not a segment of the bar. */}
-      <div className="flex h-2 gap-0.5" aria-hidden="true">
-        {SEGMENTS.map((s, i) => (
-          <i key={s.key} className={cn("min-w-1 rounded-[2px]", s.color)} style={{ flex: assetTotal.isZero() ? 1 : assets[i].div(assetTotal).toNumber() }} />
+      <div className="flex h-2 gap-0.5 rounded-[2px] bg-surface-sunken" aria-hidden="true">
+        {!assetTotal.isZero() && SEGMENTS.map((s, i) => (
+          <i key={s.key} className={cn("min-w-1 rounded-[2px]", s.color)} style={{ flex: assets[i].div(assetTotal).toNumber() }} />
         ))}
       </div>
 

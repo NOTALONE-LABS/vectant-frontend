@@ -2,19 +2,19 @@
 
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocalePath } from "@/lib/i18n/navigation";
 import { useTranslations } from "use-intl";
 import { Amount } from "@/components/shared/amount";
 import { ErrorState } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
 import { Card, CodeMark, interactiveCard, Skeleton } from "@/components/ui/primitives";
-import { toast } from "@/components/ui/toast";
 import { useAccess } from "@/lib/access";
 import { useCashAccounts, useWallets } from "@/lib/api/queries";
 import { useFormat } from "@/lib/i18n/format";
 import { isZero, type Money } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { AddWalletFlow, OpenAccountFlow } from "./open-flows";
 
 const grid = "grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-4";
 const tile = cn(interactiveCard, "grid w-full gap-5 p-5");
@@ -26,7 +26,8 @@ export function AccountsPage() {
   const href = useLocalePath();
   const cash = useCashAccounts();
   const wallets = useWallets();
-  const soon = () => toast(t("common.comingSoon"));
+  const [flow, setFlow] = useState<"account" | "wallet" | null>(null);
+  const openAccount = () => setFlow("account");
   const manage = can("accounts.manage");
 
   return (
@@ -34,7 +35,7 @@ export function AccountsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-h1">{t("accounts.title")}</h1>
         {manage && (
-          <Button onClick={soon}>
+          <Button onClick={openAccount}>
             <Plus strokeWidth={1.5} />
             {t("accounts.open")}
           </Button>
@@ -48,7 +49,8 @@ export function AccountsPage() {
             <Amount value={account.balance} size="md" />
           </Link>
         ))}
-        {manage && <NewTile label={t("accounts.openCash")} onClick={soon} />}
+        {cash.data?.items.length === 0 && !manage && <p className="text-body-small text-text-muted">{t("accounts.emptyCash")}</p>}
+        {manage && <NewTile label={t("accounts.openCash")} onClick={openAccount} />}
       </Group>
 
       <Group title={t("accounts.wallets")} total={wallets.data?.total} error={wallets.error} onRetry={wallets.refetch} loading={!wallets.data}>
@@ -64,8 +66,11 @@ export function AccountsPage() {
             </Link>
           );
         })}
-        {manage && <NewTile label={t("accounts.createWallet")} onClick={soon} />}
+        {manage && <NewTile label={t("accounts.createWallet")} onClick={() => setFlow("wallet")} />}
       </Group>
+
+      <OpenAccountFlow open={flow === "account"} onOpenChange={(o) => setFlow(o ? "account" : null)} />
+      <AddWalletFlow open={flow === "wallet"} onOpenChange={(o) => setFlow(o ? "wallet" : null)} />
     </>
   );
 }

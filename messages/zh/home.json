@@ -25,5 +25,29 @@
   "attentionDocument": "需补充一份文件",
   "attentionDocumentDetail": "董事 {person} 的{document}",
   "recent": "最近动态",
-  "noActivity": "暂无动态。付款、兑换和卡片消费记录将显示在这里。"
+  "noActivity": "暂无动态。付款、兑换和卡片消费记录将显示在这里。",
+  "setup": {
+    "title": "开始设置",
+    "progress": "已完成 {done}/{total}",
+    "done": "已完成",
+    "items": {
+      "verify": {
+        "title": "验证您的企业",
+        "detail": "验证后才能转账"
+      },
+      "fund": {
+        "title": "为账户充值",
+        "detail": "分享账户信息，或向钱包充值"
+      },
+      "invite": {
+        "title": "邀请团队成员",
+        "detail": "为财务、管理员和持卡人分别开设登录"
+      },
+      "card": {
+        "title": "发卡",
+        "detail": "用于团队消费的预付卡"
+      }
+    }
+  },
+  "noFlow": "暂无资金进出。账户充值后，这里会显示汇总。"
 }

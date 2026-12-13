@@ -52,7 +52,7 @@ export function CashflowCard() {
               <Amount value={data.totalOut} size="md" />
             </Total>
           </div>
-          <BarPairChart data={data} />
+          {data.points.length ? <BarPairChart data={data} /> : <p className="px-4 pb-6 text-body-small text-text-muted md:px-6">{t("noFlow")}</p>}
         </>
       )}
     </Card>
