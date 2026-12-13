@@ -122,7 +122,7 @@ export const coreHandlers = [
         if (!hay.includes(q)) return false;
       }
       return true;
-    });
+    }).sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
     const items = all.slice(offset, offset + limit).map((tx) => db.viewTransaction(tx, lang));
     return { items, total: all.length, nextCursor: offset + limit < all.length ? String(offset + limit) : undefined };
   })),
