@@ -14,7 +14,7 @@ export function useFormat() {
     const time = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
     const day = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" });
     const month = new Intl.DateTimeFormat(locale, { month: "short" });
-    const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
+    const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 });
     const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 0 });
     const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 

@@ -77,7 +77,7 @@ function CashDetails({ holding }: { holding: Holding }) {
   const t = useTranslations("move");
   const { data: account, isPending } = useCashAccount(holding.accountId ?? holding.id);
   const { data: me } = useMe();
-  if (isPending) return <Skeleton className="h-64" />;
+  if (isPending) return <Skeleton className="h-[256px]" />;
   if (!account || account.status === "pending" || account.rails.length === 0) return <Alert tone="info" title={t("receive.pending")} />;
 
   const text = (rail: (typeof account.rails)[number]) =>
@@ -105,7 +105,7 @@ function CashDetails({ holding }: { holding: Holding }) {
 function WalletDetails({ holding }: { holding: Holding }) {
   const t = useTranslations("move");
   const { data: wallet, isPending } = useWallet(holding.walletId ?? "");
-  if (isPending || !wallet) return <Skeleton className="h-64" />;
+  if (isPending || !wallet) return <Skeleton className="h-[256px]" />;
   const chain = wallet.chain;
   return (
     <>
