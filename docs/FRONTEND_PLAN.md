@@ -494,11 +494,11 @@ M0–M5 follow the finished design and can proceed without waiting. M6–M11 are
 
 ## 9. Open questions
 
-**Blocking soon**
-1. **Wallet custody** — partner-operated through our API (assumed) or client-side signing? Changes Send, Receive and security. Needed before M7.
-2. **Privy** — app credentials, and whether Privy also provisions wallets (Aptos support to confirm). Needed for M6; the mock provider covers development until then.
-3. **Launch jurisdictions and currencies** — account-detail formats and flags. Needed for M7.
-4. **API contract** — is there an OpenAPI spec, or should section 7 be proposed to the backend team as the starting contract?
+**Answered**
+1. **Wallet custody — non-custodial.** Embedded wallets (keys stay with the user), one Ethereum and one Aptos wallet created automatically during onboarding; users can add more. Money leaving a wallet goes through a "Sign with your wallet" step instead of "Confirm it's you"; approvals still come first. Backups are made from Settings → Security and the wallet page. See `docs/API_PROPOSAL.md` §3.
+2. **Privy — credentials to follow.** All sign-in calls go through `src/features/auth/provider.ts`, the one place the Privy SDK plugs in; a mock stands in until then.
+3. **Launch currencies:** USD, HKD, SGD, EUR, GBP, AED, JPY, PHP, NGN, KES, GHS, THB, MYR, IDR, VND. Formats in `src/lib/money/assets.ts`; the account catalogue with each country's rails in `src/mocks/db/account-products.ts`. The jurisdiction for each currency still needs confirming with the banking partner.
+4. **API contract — proposed** to the backend team in `docs/API_PROPOSAL.md`.
 
 **Can wait**
 5. Scan-to-pay countries and QR standards (M7).

@@ -18,6 +18,8 @@ import { notificationsHandlers } from "./notifications";
  * Area handlers come first so an area can refine a core endpoint.
  */
 export const handlers = [
+  // First: answers as a brand-new business when that preview is on, otherwise passes through.
+  ...onboardingHandlers,
   ...cardsHandlers,
   ...paymentsHandlers,
   ...earnHandlers,
@@ -27,7 +29,6 @@ export const handlers = [
   ...settingsHandlers,
   ...helpHandlers,
   ...authHandlers,
-  ...onboardingHandlers,
   ...accountsHandlers,
   ...moveHandlers,
   ...notificationsHandlers,

@@ -48,4 +48,16 @@ Open http://localhost:3000. There is no backend yet: the app talks to a mock API
 
 ## Status
 
-Built: foundation, navigation shell (sidebar, top bar, mobile tab bar, workspace menu, Move money launcher), Home, Accounts overview. Other areas show a placeholder page. See the build order in the plan for what comes next.
+Every area is built against the mock backend (`src/mocks`), in English and Simplified Chinese, light and dark, desktop and mobile:
+
+- Sign-in, invites, onboarding (with automatic wallet creation) and verification status
+- Home, Accounts (cash account and wallet detail, open an account, add a wallet)
+- Move money: Send, Transfer, Convert, Receive, Scan to pay, Add recipient, with wallet signing for self-custody wallets
+- Payments: activity and export, transaction page, recipients, approvals, batch payouts, scheduled payments
+- Cards, Earn, Borrow, Trade
+- Team, Settings, command palette (⌘K), notifications, business switcher
+- Help centre and support chat
+
+Use the flask button (bottom right) to view the app as another team member, change the verification state, make the next payment fail, or start as an empty business.
+
+Screens the design has not drawn yet are listed in `docs/design-review.md`. The proposed backend contract is `docs/API_PROPOSAL.md`.
