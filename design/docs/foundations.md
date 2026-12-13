@@ -4,7 +4,7 @@ Values live in `tokens/tokens.json`. This file holds the rules for using them.
 
 ## Colour
 
-- The interface is near-neutral. `accent` appears on the one primary action per screen, on selected states, on links and on focus rings. If two accent-filled buttons are visible at once, one of them is wrong.
+- Content surfaces are near-neutral. Cobalt appears in two ways: as the brand surface (the navigation rail, the card, the app icon) and as `accent`. `accent` appears on the one primary action per screen, on selected states, on links and on focus rings. If two accent-filled buttons are visible at once, one of them is wrong.
 - `positive`, `negative` and `warning` mean money in or success, money failed or destructive, and needs care. They are never decorative. `info` is for neutral system status such as "Processing".
 - Colour is never the only signal. A gain shows `+` and an up arrow as well as green. A status chip always has text, and an icon when the status is not neutral.
 - Outgoing amounts are shown in the normal text colour with a minus sign (U+2212), not in red. Red is kept for failure, so a list of ordinary payments does not look like a list of errors.
@@ -24,6 +24,9 @@ Values live in `tokens/tokens.json`. This file holds the rules for using them.
 | `{status}` | Status text and icons |
 | `{status}-solid` | Filled status shapes: meter segments, destructive button |
 | `{status}-subtle`, `{status}-border` | Chip and alert backgrounds and outlines |
+| `brand`, `brand-deep` | Brand surfaces, the same in both themes: card face, app icon, sign-in panel. Deep cobalt and midnight cobalt |
+| `brand-foreground`, `brand-muted` | Text and icons on brand surfaces and on the sidebar |
+| `sidebar` | The desktop navigation rail: cobalt 800 in light, cobalt 950 in dark |
 | `chart-1` to `chart-8` | Categorical series, in order. `chart-1` is the accent |
 
 Dark theme is not an inversion. In dark, the accent becomes lighter (`accent-400`) and takes dark text, surfaces step up in lightness as they rise (`background` < `surface` < `surface-raised`), and shadows are heavier because borders do most of the work.

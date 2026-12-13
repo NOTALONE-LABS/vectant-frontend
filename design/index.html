@@ -47,7 +47,7 @@
   .dir.pick { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-border); }
   .dir .mini { display: flex; gap: 16px; align-items: center; color: var(--color-text); padding-top: 8px; }
   .lightbox, .darkbox { display: grid; place-items: center; min-height: 160px; padding: 32px; border-radius: var(--radius-xl); border: 1px solid var(--color-border); }
-  .lightbox { background: #ffffff; } .darkbox { background: #0b0e15; }
+  .lightbox { background: #ffffff; } .darkbox { background: #0b0f14; }
   .lightbox img, .darkbox img { height: 40px; max-width: 100%; }
   .sizes { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
   .sizes figure { margin: 0; display: grid; gap: 8px; justify-items: center; }
@@ -106,7 +106,7 @@
   <div class="top-in">
     <svg class="logo" viewBox="0 0 131.6 32" aria-label="Vectant"><use href="#lockup"/></svg>
     <nav aria-label="Sections">
-      <a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#voice">Voice</a>
+      <a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#card">Card</a><a href="#type">Type</a><a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#voice">Voice</a>
     </nav>
     <div class="seg" role="group" aria-label="Language">
       <button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-zh" aria-pressed="false">中文</button>
@@ -122,7 +122,7 @@
 <header class="intro">
   <span class="chip chip-accent" style="justify-self:start">Phase 1 of 4 · Brand and foundations</span>
   <h1 class="t-display">Money that moves with intent.</h1>
-  <p>Vectant is a neobank for businesses. This sheet sets the identity: a mark built from three rising vectors, a near-neutral interface with one cobalt accent, and numbers set large enough to lead every screen. Switch theme and language in the bar above to check both.</p>
+  <p>Vectant is a neobank for businesses. This sheet sets the identity: a mark built from three rising vectors, a deep cobalt that runs from the navigation to the physical card, and numbers set large enough to lead every screen. Switch theme and language in the bar above to check both.</p>
 </header>
 
 <!-- ============ LOGO ============ -->
@@ -175,8 +175,8 @@
 
 <!-- ============ COLOUR ============ -->
 <section id="colour">
-  <div class="sec-head"><span class="t-caption n">02 · Colour</span><h2 class="t-h1">Near-neutral, with one cobalt accent</h2>
-    <p class="t-muted">Cobalt sits between bank blue and crypto violet without being either. Neutrals lean a few degrees toward it so greys feel chosen. Green, red and amber only ever mean positive, negative and warning. Every pair used for text passes WCAG AA in both themes.</p></div>
+  <div class="sec-head"><span class="t-caption n">02 · Colour</span><h2 class="t-h1">Deep cobalt on calm neutrals</h2>
+    <p class="t-muted">The accent is a true cobalt, the deep blue of the pigment: dense enough to carry a metal card and the navigation rail, bright enough in its lighter steps for dark mode. Content surfaces stay neutral, tinted a few degrees toward it. Green, red and amber only ever mean positive, negative and warning. Every pair used for text passes WCAG AA in both themes.</p></div>
   <div class="stack">
     <div class="t-caption t-muted">Accent · cobalt 50–950</div><div class="scale" data-scale="accent"></div>
     <div class="t-caption t-muted">Neutral 50–950</div><div class="scale" data-scale="neutral"></div>
@@ -197,9 +197,40 @@
   </div>
 </section>
 
+<!-- ============ CARD ============ -->
+<section id="card">
+  <div class="sec-head"><span class="t-caption n">03 · Card</span><h2 class="t-h1">A card that looks like the brand</h2>
+    <p class="t-muted">The card is one field of deep cobalt with the three bars running off the edge, tone on tone. The front carries a name and nothing else to read: no number, no expiry. Quiet is what makes it look expensive.</p></div>
+  <div class="grid g3">
+    <div class="stack"><div class="pay-card">
+      <svg class="pay-card-art" viewBox="0 0 32 32" aria-hidden="true"><use href="#sym"/></svg>
+      <div class="pay-card-top"><svg class="pay-card-logo" viewBox="0 0 131.6 32" aria-label="Vectant"><use href="#lockup"/></svg><span class="pay-card-chip" aria-hidden="true"></span></div>
+      <div class="pay-card-bottom"><div style="min-width:0"><div class="pay-card-name">Mei Ling Chen</div><div class="pay-card-meta">Harbourline Logistics (Asia Pacific) Holdings Ltd</div></div><span class="pay-card-scheme">Scheme mark</span></div>
+    </div><div class="t-caption t-muted">Physical · deep cobalt, numberless front</div></div>
+    <div class="stack"><div class="pay-card pay-card-virtual">
+      <svg class="pay-card-art" viewBox="0 0 32 32" aria-hidden="true"><use href="#sym"/></svg>
+      <div class="pay-card-top"><svg class="pay-card-logo" viewBox="0 0 131.6 32" aria-label="Vectant"><use href="#lockup"/></svg><span class="chip" data-zh="虚拟卡">Virtual</span></div>
+      <div class="pay-card-bottom"><div style="min-width:0"><div class="pay-card-name">Amara Okafor</div><div class="pay-card-meta">•••• 4821 · 09/29</div></div><span class="pay-card-scheme">Scheme mark</span></div>
+    </div><div class="t-caption t-muted">Virtual · midnight cobalt, last four shown</div></div>
+    <div class="stack"><div class="pay-card pay-card-frozen">
+      <svg class="pay-card-art" viewBox="0 0 32 32" aria-hidden="true"><use href="#sym"/></svg>
+      <div class="pay-card-top"><svg class="pay-card-logo" viewBox="0 0 131.6 32" aria-label="Vectant"><use href="#lockup"/></svg><span class="chip" data-zh="已冻结">Frozen</span></div>
+      <div class="pay-card-bottom"><div style="min-width:0"><div class="pay-card-name">Daniel Wong</div><div class="pay-card-meta">•••• 0937 · 02/28</div></div><span class="pay-card-scheme">Scheme mark</span></div>
+    </div><div class="t-caption t-muted">Frozen · desaturated, labelled</div></div>
+  </div>
+  <div class="card spec scroll"><table class="plain">
+    <tr><th style="width:28%">Physical card</th><th>Recommendation for production</th></tr>
+    <tr><td>Body</td><td>Brushed stainless steel core with a matte cobalt coating, about 16 g. If metal is out of budget for launch, a matte soft-touch PVC with a cobalt core so the edge shows blue, never white.</td></tr>
+    <tr><td>Colour</td><td>Deep cobalt, sRGB <code>#034297</code>. The printer should match to a Pantone reference from a physical swatch; screen values are not enough for metal.</td></tr>
+    <tr><td>Artwork</td><td>The three bars, enlarged and cropped at the lower right, as a spot-gloss or laser-etched tone on the matte field. No second ink colour.</td></tr>
+    <tr><td>Front</td><td>Lock-up top left, chip top right, cardholder and business name bottom left, scheme mark bottom right. Name is laser-engraved, not embossed.</td></tr>
+    <tr><td>Back</td><td>Card number, expiry, security code, contactless mark and legal lines, all in one small block in the lighter cobalt.</td></tr>
+  </table></div>
+</section>
+
 <!-- ============ TYPE ============ -->
 <section id="type">
-  <div class="sec-head"><span class="t-caption n">03 · Typography</span><h2 class="t-h1">Inter, with numerals in charge</h2>
+  <div class="sec-head"><span class="t-caption n">04 · Typography</span><h2 class="t-h1">Inter, with numerals in charge</h2>
     <p class="t-muted">Inter has true tabular figures, a weight axis that lets numerals sit at 550, and an x-height that matches PingFang SC and Noto Sans SC closely. Chinese gets taller line-heights and no negative tracking. Geist Mono is used only for addresses, IBANs and codes.</p></div>
   <div class="card spec">
     <div class="type-row"><div class="t-caption t-muted">Numeric XL · 48/56 · 550</div><div class="amt-xl">US$1,284,930<span class="amt-minor">.42</span></div></div>
@@ -217,7 +248,7 @@
 
 <!-- ============ FOUNDATIONS ============ -->
 <section id="foundations">
-  <div class="sec-head"><span class="t-caption n">04 · Foundations</span><h2 class="t-h1">Spacing, shape, depth, icons, motion</h2></div>
+  <div class="sec-head"><span class="t-caption n">05 · Foundations</span><h2 class="t-h1">Spacing, shape, depth, icons, motion</h2></div>
   <div class="grid g2">
     <div class="card spec stack">
       <div class="t-caption">Spacing · 4 px grid</div>
@@ -273,7 +304,7 @@
 
 <!-- ============ COMPONENTS ============ -->
 <section id="components">
-  <div class="sec-head"><span class="t-caption n">05 · Core components</span><h2 class="t-h1">The pieces every screen is built from</h2>
+  <div class="sec-head"><span class="t-caption n">06 · Core components</span><h2 class="t-h1">The pieces every screen is built from</h2>
     <p class="t-muted">A first set, enough to judge the visual language. The full library in the brief follows in phase 2 once this direction is approved.</p></div>
 
   <div class="grid g2">
@@ -358,7 +389,7 @@
 
 <!-- ============ VOICE ============ -->
 <section id="voice">
-  <div class="sec-head"><span class="t-caption n">06 · Voice</span><h2 class="t-h1">Plain, direct, human</h2>
+  <div class="sec-head"><span class="t-caption n">07 · Voice</span><h2 class="t-h1">Plain, direct, human</h2>
     <p class="t-muted">Say what happens in the words a finance lead would use out loud. Sentence case everywhere. No exclamation marks around money.</p></div>
   <div class="card spec scroll"><table class="plain">
     <tr><th style="width:50%">Do</th><th>Don't</th></tr>
@@ -372,13 +403,13 @@
   </table></div>
 </section>
 
-<footer>Vectant design system v0.1.0 · Phase 1: brand and foundations · Source of truth for values is <code>tokens/tokens.json</code></footer>
+<footer>Vectant design system v0.2.0 · Phase 1: brand and foundations · Source of truth for values is <code>tokens/tokens.json</code></footer>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="sym" viewBox="0 0 32 32"><path d="M2 27h5l3.2 -8h-5zM9.5 27h5l6 -15h-5zM17 27h5l8.8 -22h-5z" fill="currentColor"/></symbol>
   <symbol id="wm" viewBox="-40 -1560 7315 1640"><path fill="currentColor" d="M455 0 39 -1118H317L521 -510Q557 -403 583 -295Q609 -187 636 -76H571Q599 -187 624.5 -295Q650 -403 685 -510L888 -1118H1164L746 0Z M1793 23Q1624 23 1502.5 -48Q1381 -119 1315.5 -248Q1250 -377 1250 -552Q1250 -725 1314.5 -855Q1379 -985 1497.5 -1058.5Q1616 -1132 1776 -1132Q1878 -1132 1970.5 -1099Q2063 -1066 2134.5 -997Q2206 -928 2246.5 -821.5Q2287 -715 2287 -568V-486H1373V-663H2158L2036 -611Q2036 -705 2007 -776.5Q1978 -848 1920.5 -888Q1863 -928 1777 -928Q1691 -928 1631 -887.5Q1571 -847 1539.5 -779.5Q1508 -712 1508 -629V-507Q1508 -401 1544 -328Q1580 -255 1645 -218Q1710 -181 1796 -181Q1853 -181 1899.5 -197.5Q1946 -214 1980 -246.5Q2014 -279 2031 -326L2270 -277Q2243 -187 2178 -119.5Q2113 -52 2015.5 -14.5Q1918 23 1793 23Z M2954.1 23Q2791.1 23 2671.1 -49.5Q2551.1 -122 2485.6 -251.5Q2420.1 -381 2420.1 -553Q2420.1 -727 2485.6 -857.5Q2551.1 -988 2671.1 -1060Q2791.1 -1132 2954.1 -1132Q3047.1 -1132 3127.1 -1108Q3207.1 -1084 3270.1 -1038.5Q3333.1 -993 3375.6 -928Q3418.1 -863 3436.1 -781L3193.1 -730Q3182.1 -773 3161.6 -808.5Q3141.1 -844 3111.1 -869Q3081.1 -894 3042.1 -907.5Q3003.1 -921 2956.1 -921Q2865.1 -921 2805.1 -872.5Q2745.1 -824 2715.1 -741.5Q2685.1 -659 2685.1 -554Q2685.1 -451 2715.1 -368Q2745.1 -285 2805.1 -236.5Q2865.1 -188 2956.1 -188Q3004.1 -188 3043.6 -202Q3083.1 -216 3113.6 -242Q3144.1 -268 3165.1 -305Q3186.1 -342 3196.1 -387L3439.1 -336Q3421.1 -252 3378.6 -186Q3336.1 -120 3272.6 -73.5Q3209.1 -27 3128.6 -2Q3048.1 23 2954.1 23Z M4138.1 -1118V-914H3503.1V-1118ZM3662.1 -1384H3922.1V-315Q3922.1 -254 3948.1 -225.5Q3974.1 -197 4033.1 -197Q4051.1 -197 4080.6 -201.5Q4110.1 -206 4128.1 -210L4169.1 -9Q4126.1 4 4081.1 9.5Q4036.1 15 3995.1 15Q3834.1 15 3748.1 -65Q3662.1 -145 3662.1 -293Z M4615.2 23Q4509.2 23 4424.2 -15.5Q4339.2 -54 4290.2 -129Q4241.2 -204 4241.2 -314Q4241.2 -409 4276.7 -471Q4312.2 -533 4372.7 -570Q4433.2 -607 4509.2 -626Q4585.2 -645 4667.2 -653Q4764.2 -664 4825.2 -672Q4886.2 -680 4914.7 -698Q4943.2 -716 4943.2 -754V-759Q4943.2 -814 4921.2 -852.5Q4899.2 -891 4855.7 -911.5Q4812.2 -932 4748.2 -932Q4683.2 -932 4635.7 -912Q4588.2 -892 4558.2 -860Q4528.2 -828 4514.2 -791L4273.2 -840Q4306.2 -939 4375.2 -1003.5Q4444.2 -1068 4539.7 -1100Q4635.2 -1132 4747.2 -1132Q4826.2 -1132 4906.7 -1113.5Q4987.2 -1095 5054.2 -1051Q5121.2 -1007 5162.2 -933Q5203.2 -859 5203.2 -747V0H4954.2V-154H4944.2Q4919.2 -107 4875.7 -66.5Q4832.2 -26 4767.7 -1.5Q4703.2 23 4615.2 23ZM4682.2 -170Q4763.2 -170 4821.7 -202Q4880.2 -234 4912.7 -286.5Q4945.2 -339 4945.2 -401V-533Q4932.2 -523 4901.7 -514Q4871.2 -505 4833.7 -498Q4796.2 -491 4759.7 -486Q4723.2 -481 4698.2 -478Q4640.2 -470 4593.2 -452Q4546.2 -434 4519.7 -401.5Q4493.2 -369 4493.2 -317Q4493.2 -269 4517.7 -236.5Q4542.2 -204 4584.7 -187Q4627.2 -170 4682.2 -170Z M5698.2 -655V0H5438.2V-1118H5684.2L5688.2 -842H5667.2Q5714.2 -987 5805.2 -1059.5Q5896.2 -1132 6033.2 -1132Q6148.2 -1132 6234.2 -1083Q6320.2 -1034 6367.7 -940Q6415.2 -846 6415.2 -711V0H6155.2V-671Q6155.2 -783 6097.2 -847Q6039.2 -911 5937.2 -911Q5868.2 -911 5814.2 -881Q5760.2 -851 5729.2 -793.5Q5698.2 -736 5698.2 -655Z M7167.2 -1118V-914H6532.2V-1118ZM6691.2 -1384H6951.2V-315Q6951.2 -254 6977.2 -225.5Q7003.2 -197 7062.2 -197Q7080.2 -197 7109.7 -201.5Q7139.2 -206 7157.2 -210L7198.2 -9Q7155.2 4 7110.2 9.5Q7065.2 15 7024.2 15Q6863.2 15 6777.2 -65Q6691.2 -145 6691.2 -293Z"/></symbol>
-  <symbol id="lockup" viewBox="0 0 131.6 32"><path d="M2 27h5l3.2 -8h-5zM9.5 27h5l6 -15h-5zM17 27h5l8.8 -22h-5z" fill="var(--color-accent)"/><path transform="translate(40 23.5) scale(0.012522)" fill="currentColor" d="M455 0 39 -1118H317L521 -510Q557 -403 583 -295Q609 -187 636 -76H571Q599 -187 624.5 -295Q650 -403 685 -510L888 -1118H1164L746 0Z M1793 23Q1624 23 1502.5 -48Q1381 -119 1315.5 -248Q1250 -377 1250 -552Q1250 -725 1314.5 -855Q1379 -985 1497.5 -1058.5Q1616 -1132 1776 -1132Q1878 -1132 1970.5 -1099Q2063 -1066 2134.5 -997Q2206 -928 2246.5 -821.5Q2287 -715 2287 -568V-486H1373V-663H2158L2036 -611Q2036 -705 2007 -776.5Q1978 -848 1920.5 -888Q1863 -928 1777 -928Q1691 -928 1631 -887.5Q1571 -847 1539.5 -779.5Q1508 -712 1508 -629V-507Q1508 -401 1544 -328Q1580 -255 1645 -218Q1710 -181 1796 -181Q1853 -181 1899.5 -197.5Q1946 -214 1980 -246.5Q2014 -279 2031 -326L2270 -277Q2243 -187 2178 -119.5Q2113 -52 2015.5 -14.5Q1918 23 1793 23Z M2954.1 23Q2791.1 23 2671.1 -49.5Q2551.1 -122 2485.6 -251.5Q2420.1 -381 2420.1 -553Q2420.1 -727 2485.6 -857.5Q2551.1 -988 2671.1 -1060Q2791.1 -1132 2954.1 -1132Q3047.1 -1132 3127.1 -1108Q3207.1 -1084 3270.1 -1038.5Q3333.1 -993 3375.6 -928Q3418.1 -863 3436.1 -781L3193.1 -730Q3182.1 -773 3161.6 -808.5Q3141.1 -844 3111.1 -869Q3081.1 -894 3042.1 -907.5Q3003.1 -921 2956.1 -921Q2865.1 -921 2805.1 -872.5Q2745.1 -824 2715.1 -741.5Q2685.1 -659 2685.1 -554Q2685.1 -451 2715.1 -368Q2745.1 -285 2805.1 -236.5Q2865.1 -188 2956.1 -188Q3004.1 -188 3043.6 -202Q3083.1 -216 3113.6 -242Q3144.1 -268 3165.1 -305Q3186.1 -342 3196.1 -387L3439.1 -336Q3421.1 -252 3378.6 -186Q3336.1 -120 3272.6 -73.5Q3209.1 -27 3128.6 -2Q3048.1 23 2954.1 23Z M4138.1 -1118V-914H3503.1V-1118ZM3662.1 -1384H3922.1V-315Q3922.1 -254 3948.1 -225.5Q3974.1 -197 4033.1 -197Q4051.1 -197 4080.6 -201.5Q4110.1 -206 4128.1 -210L4169.1 -9Q4126.1 4 4081.1 9.5Q4036.1 15 3995.1 15Q3834.1 15 3748.1 -65Q3662.1 -145 3662.1 -293Z M4615.2 23Q4509.2 23 4424.2 -15.5Q4339.2 -54 4290.2 -129Q4241.2 -204 4241.2 -314Q4241.2 -409 4276.7 -471Q4312.2 -533 4372.7 -570Q4433.2 -607 4509.2 -626Q4585.2 -645 4667.2 -653Q4764.2 -664 4825.2 -672Q4886.2 -680 4914.7 -698Q4943.2 -716 4943.2 -754V-759Q4943.2 -814 4921.2 -852.5Q4899.2 -891 4855.7 -911.5Q4812.2 -932 4748.2 -932Q4683.2 -932 4635.7 -912Q4588.2 -892 4558.2 -860Q4528.2 -828 4514.2 -791L4273.2 -840Q4306.2 -939 4375.2 -1003.5Q4444.2 -1068 4539.7 -1100Q4635.2 -1132 4747.2 -1132Q4826.2 -1132 4906.7 -1113.5Q4987.2 -1095 5054.2 -1051Q5121.2 -1007 5162.2 -933Q5203.2 -859 5203.2 -747V0H4954.2V-154H4944.2Q4919.2 -107 4875.7 -66.5Q4832.2 -26 4767.7 -1.5Q4703.2 23 4615.2 23ZM4682.2 -170Q4763.2 -170 4821.7 -202Q4880.2 -234 4912.7 -286.5Q4945.2 -339 4945.2 -401V-533Q4932.2 -523 4901.7 -514Q4871.2 -505 4833.7 -498Q4796.2 -491 4759.7 -486Q4723.2 -481 4698.2 -478Q4640.2 -470 4593.2 -452Q4546.2 -434 4519.7 -401.5Q4493.2 -369 4493.2 -317Q4493.2 -269 4517.7 -236.5Q4542.2 -204 4584.7 -187Q4627.2 -170 4682.2 -170Z M5698.2 -655V0H5438.2V-1118H5684.2L5688.2 -842H5667.2Q5714.2 -987 5805.2 -1059.5Q5896.2 -1132 6033.2 -1132Q6148.2 -1132 6234.2 -1083Q6320.2 -1034 6367.7 -940Q6415.2 -846 6415.2 -711V0H6155.2V-671Q6155.2 -783 6097.2 -847Q6039.2 -911 5937.2 -911Q5868.2 -911 5814.2 -881Q5760.2 -851 5729.2 -793.5Q5698.2 -736 5698.2 -655Z M7167.2 -1118V-914H6532.2V-1118ZM6691.2 -1384H6951.2V-315Q6951.2 -254 6977.2 -225.5Q7003.2 -197 7062.2 -197Q7080.2 -197 7109.7 -201.5Q7139.2 -206 7157.2 -210L7198.2 -9Q7155.2 4 7110.2 9.5Q7065.2 15 7024.2 15Q6863.2 15 6777.2 -65Q6691.2 -145 6691.2 -293Z"/></symbol>
+  <symbol id="lockup" viewBox="0 0 131.6 32"><path d="M2 27h5l3.2 -8h-5zM9.5 27h5l6 -15h-5zM17 27h5l8.8 -22h-5z" fill="var(--logo-sym, var(--color-accent))"/><path transform="translate(40 23.5) scale(0.012522)" fill="currentColor" d="M455 0 39 -1118H317L521 -510Q557 -403 583 -295Q609 -187 636 -76H571Q599 -187 624.5 -295Q650 -403 685 -510L888 -1118H1164L746 0Z M1793 23Q1624 23 1502.5 -48Q1381 -119 1315.5 -248Q1250 -377 1250 -552Q1250 -725 1314.5 -855Q1379 -985 1497.5 -1058.5Q1616 -1132 1776 -1132Q1878 -1132 1970.5 -1099Q2063 -1066 2134.5 -997Q2206 -928 2246.5 -821.5Q2287 -715 2287 -568V-486H1373V-663H2158L2036 -611Q2036 -705 2007 -776.5Q1978 -848 1920.5 -888Q1863 -928 1777 -928Q1691 -928 1631 -887.5Q1571 -847 1539.5 -779.5Q1508 -712 1508 -629V-507Q1508 -401 1544 -328Q1580 -255 1645 -218Q1710 -181 1796 -181Q1853 -181 1899.5 -197.5Q1946 -214 1980 -246.5Q2014 -279 2031 -326L2270 -277Q2243 -187 2178 -119.5Q2113 -52 2015.5 -14.5Q1918 23 1793 23Z M2954.1 23Q2791.1 23 2671.1 -49.5Q2551.1 -122 2485.6 -251.5Q2420.1 -381 2420.1 -553Q2420.1 -727 2485.6 -857.5Q2551.1 -988 2671.1 -1060Q2791.1 -1132 2954.1 -1132Q3047.1 -1132 3127.1 -1108Q3207.1 -1084 3270.1 -1038.5Q3333.1 -993 3375.6 -928Q3418.1 -863 3436.1 -781L3193.1 -730Q3182.1 -773 3161.6 -808.5Q3141.1 -844 3111.1 -869Q3081.1 -894 3042.1 -907.5Q3003.1 -921 2956.1 -921Q2865.1 -921 2805.1 -872.5Q2745.1 -824 2715.1 -741.5Q2685.1 -659 2685.1 -554Q2685.1 -451 2715.1 -368Q2745.1 -285 2805.1 -236.5Q2865.1 -188 2956.1 -188Q3004.1 -188 3043.6 -202Q3083.1 -216 3113.6 -242Q3144.1 -268 3165.1 -305Q3186.1 -342 3196.1 -387L3439.1 -336Q3421.1 -252 3378.6 -186Q3336.1 -120 3272.6 -73.5Q3209.1 -27 3128.6 -2Q3048.1 23 2954.1 23Z M4138.1 -1118V-914H3503.1V-1118ZM3662.1 -1384H3922.1V-315Q3922.1 -254 3948.1 -225.5Q3974.1 -197 4033.1 -197Q4051.1 -197 4080.6 -201.5Q4110.1 -206 4128.1 -210L4169.1 -9Q4126.1 4 4081.1 9.5Q4036.1 15 3995.1 15Q3834.1 15 3748.1 -65Q3662.1 -145 3662.1 -293Z M4615.2 23Q4509.2 23 4424.2 -15.5Q4339.2 -54 4290.2 -129Q4241.2 -204 4241.2 -314Q4241.2 -409 4276.7 -471Q4312.2 -533 4372.7 -570Q4433.2 -607 4509.2 -626Q4585.2 -645 4667.2 -653Q4764.2 -664 4825.2 -672Q4886.2 -680 4914.7 -698Q4943.2 -716 4943.2 -754V-759Q4943.2 -814 4921.2 -852.5Q4899.2 -891 4855.7 -911.5Q4812.2 -932 4748.2 -932Q4683.2 -932 4635.7 -912Q4588.2 -892 4558.2 -860Q4528.2 -828 4514.2 -791L4273.2 -840Q4306.2 -939 4375.2 -1003.5Q4444.2 -1068 4539.7 -1100Q4635.2 -1132 4747.2 -1132Q4826.2 -1132 4906.7 -1113.5Q4987.2 -1095 5054.2 -1051Q5121.2 -1007 5162.2 -933Q5203.2 -859 5203.2 -747V0H4954.2V-154H4944.2Q4919.2 -107 4875.7 -66.5Q4832.2 -26 4767.7 -1.5Q4703.2 23 4615.2 23ZM4682.2 -170Q4763.2 -170 4821.7 -202Q4880.2 -234 4912.7 -286.5Q4945.2 -339 4945.2 -401V-533Q4932.2 -523 4901.7 -514Q4871.2 -505 4833.7 -498Q4796.2 -491 4759.7 -486Q4723.2 -481 4698.2 -478Q4640.2 -470 4593.2 -452Q4546.2 -434 4519.7 -401.5Q4493.2 -369 4493.2 -317Q4493.2 -269 4517.7 -236.5Q4542.2 -204 4584.7 -187Q4627.2 -170 4682.2 -170Z M5698.2 -655V0H5438.2V-1118H5684.2L5688.2 -842H5667.2Q5714.2 -987 5805.2 -1059.5Q5896.2 -1132 6033.2 -1132Q6148.2 -1132 6234.2 -1083Q6320.2 -1034 6367.7 -940Q6415.2 -846 6415.2 -711V0H6155.2V-671Q6155.2 -783 6097.2 -847Q6039.2 -911 5937.2 -911Q5868.2 -911 5814.2 -881Q5760.2 -851 5729.2 -793.5Q5698.2 -736 5698.2 -655Z M7167.2 -1118V-914H6532.2V-1118ZM6691.2 -1384H6951.2V-315Q6951.2 -254 6977.2 -225.5Q7003.2 -197 7062.2 -197Q7080.2 -197 7109.7 -201.5Q7139.2 -206 7157.2 -210L7198.2 -9Q7155.2 4 7110.2 9.5Q7065.2 15 7024.2 15Q6863.2 15 6777.2 -65Q6691.2 -145 6691.2 -293Z"/></symbol>
 </svg>
 
 <script>
@@ -390,10 +421,10 @@
   function paint() {
     document.querySelectorAll('[data-scale]').forEach(function (el) {
       el.innerHTML = steps.map(function (s) {
-        return '<div style="background:var(--' + el.dataset.scale + '-' + s + ');color:' + (s < 500 ? '#0b0e15' : '#fff') + '">' + s + '</div>';
+        return '<div style="background:var(--' + el.dataset.scale + '-' + s + ');color:' + (s < 500 ? '#0b0f14' : '#fff') + '">' + s + '</div>';
       }).join('');
     });
-    var names = ['background', 'surface', 'surface-sunken', 'border', 'border-strong', 'text', 'text-muted', 'accent', 'accent-subtle', 'positive', 'negative', 'warning', 'info'];
+    var names = ['background', 'surface', 'surface-sunken', 'border', 'border-strong', 'text', 'text-muted', 'accent', 'accent-subtle', 'brand', 'brand-deep', 'sidebar', 'positive', 'negative', 'warning', 'info'];
     document.getElementById('semantic').innerHTML = names.map(function (n) {
       return '<div class="sw"><i style="background:var(--color-' + n + ')"></i><div><div class="t-small t-strong">' + n + '</div><code>' + css('--color-' + n) + '</code></div></div>';
     }).join('');

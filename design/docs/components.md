@@ -95,6 +95,18 @@ Alert variants: info, warning, negative. Icon, a bold first sentence, optional l
 
 Toast: Radix `Toast`. Inverted surface (`text` as background), one line, optional action. Bottom centre on mobile above the tab bar, bottom end on desktop. Auto-dismiss after 5 s, or stays until dismissed if it has an action.
 
+## Payment card face
+
+`.pay-card` in `components/components.css`. ID-1 proportions (ratio 1.586), 14 px radius at 340 px wide. Variants:
+
+| Variant | Look | Shows |
+|---|---|---|
+| Physical | `brand` field, bars in `brand-deep` tone on tone, chip outline | Lock-up, cardholder name, business name, scheme mark. No number |
+| Virtual | `brand-deep` field with a `brand` hairline, bars in `brand` | Lock-up, "Virtual" chip, name, last four and expiry, scheme mark |
+| Frozen | Either variant, desaturated | Adds a "Frozen" chip. The chip, not the colour, carries the state |
+
+The card looks the same in light and dark themes. Long names truncate with an ellipsis on one line. The scheme mark area is a placeholder until the card scheme is chosen. In lists, the tile sits above holder, status and a spend-against-limit bar (Cards area, phase 4).
+
 ## Tabs, stepper, skeleton
 
 Tabs: Radix `Tabs`. Underline style, 2 px accent indicator that slides between tabs over `duration-base`. On mobile the list scrolls horizontally.

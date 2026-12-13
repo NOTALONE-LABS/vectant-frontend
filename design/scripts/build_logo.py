@@ -4,7 +4,8 @@ import pathlib
 root = pathlib.Path(__file__).resolve().parent
 out = root.parent / "brand" / "logo"
 WM = (root / "wordmark-path.txt").read_text().strip()   # 'vectant', Inter SemiBold, -2% tracking, outlined
-ACCENT, ACCENT_DK, INK, PAPER = "#3662ed", "#78a2ff", "#0b0e15", "#f8fafe"
+ACCENT, ACCENT_DK, INK, PAPER = "#0c56bc", "#66a7ff", "#0b0f14", "#f8fafe"
+BRAND = "#034297"   # deep cobalt: app icon and card face
 
 # Symbol "Magnitude": three parallel vectors of growing length on a shared baseline.
 # Each bar is a parallelogram: 5 wide, leaning 0.4 units right per unit of height, 2.5 apart.
@@ -32,10 +33,10 @@ files = {
  "lockup-light.svg": svg(f"0 0 {W} 32", lockup(ACCENT, INK), "Vectant"),
  "lockup-dark.svg": svg(f"0 0 {W} 32", lockup(ACCENT_DK, PAPER), "Vectant"),
  # App icon: 1024 canvas, symbol kept inside the central 62% safe area.
- "app-icon.svg": svg("0 0 1024 1024", f'<rect width="1024" height="1024" rx="228" fill="{ACCENT}"/><g transform="translate(192 200) scale(20)">{symbol("#fff", 5)}</g>', "Vectant app icon"),
+ "app-icon.svg": svg("0 0 1024 1024", f'<rect width="1024" height="1024" rx="228" fill="{BRAND}"/><g transform="translate(192 200) scale(20)">{symbol("#fff", 5)}</g>', "Vectant app icon"),
  "app-icon-dark.svg": svg("0 0 1024 1024", f'<rect width="1024" height="1024" rx="228" fill="{INK}"/><g transform="translate(192 200) scale(20)">{symbol(ACCENT_DK, 5)}</g>', "Vectant app icon"),
  # Favicon: symbol enlarged inside the square so the three bars stay apart at 16 px.
- "favicon.svg": svg("0 0 32 32", f'<rect width="32" height="32" rx="7" fill="{ACCENT}"/><g transform="translate(3.9 3.6) scale(0.76)">{symbol("#fff")}</g>', "Vectant"),
+ "favicon.svg": svg("0 0 32 32", f'<rect width="32" height="32" rx="7" fill="{BRAND}"/><g transform="translate(3.9 3.6) scale(0.76)">{symbol("#fff")}</g>', "Vectant"),
 }
 for n, s in files.items(): (out / n).write_text(s)
 print("wrote", len(files), "files; lockup width", W)
