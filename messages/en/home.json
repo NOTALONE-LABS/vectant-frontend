@@ -25,5 +25,29 @@
   "attentionDocument": "One document is needed",
   "attentionDocumentDetail": "{document} for director {person}",
   "recent": "Recent activity",
-  "noActivity": "No activity yet. Payments, conversions and card spending will appear here."
+  "noActivity": "No activity yet. Payments, conversions and card spending will appear here.",
+  "setup": {
+    "title": "Get set up",
+    "progress": "{done} of {total} done",
+    "done": "Done",
+    "items": {
+      "verify": {
+        "title": "Verify your business",
+        "detail": "Needed before money can move"
+      },
+      "fund": {
+        "title": "Add money to an account",
+        "detail": "Share your account details or deposit to a wallet"
+      },
+      "invite": {
+        "title": "Invite your team",
+        "detail": "Give finance, admins and cardholders their own sign-in"
+      },
+      "card": {
+        "title": "Issue a card",
+        "detail": "Prepaid cards for team spending"
+      }
+    }
+  },
+  "noFlow": "No money in or out yet. Totals appear here once your accounts are funded."
 }

@@ -6,6 +6,7 @@ import { AttentionCard } from "./attention-card";
 import { BalanceCard } from "./balance-card";
 import { CashflowCard } from "./cashflow-card";
 import { RecentActivity } from "./recent-activity";
+import { SetupChecklist } from "./setup-checklist";
 
 function partOfDay() {
   const hour = new Date().getHours();
@@ -26,6 +27,7 @@ export function HomePage() {
           <CashflowCard />
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-5 md:gap-6 empty:hidden">
+          <SetupChecklist />
           <AttentionCard />
         </div>
       </div>
