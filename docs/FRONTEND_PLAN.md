@@ -58,7 +58,7 @@ Because every component reads tokens and every screen is composed from the share
 | Server state | TanStack Query | Query-key factory per feature; mutations carry idempotency keys |
 | Client state | Zustand, small per-feature stores; URL for filters, tabs and open flow | Flow drafts in `sessionStorage`; UI preferences in `localStorage` |
 | Forms | React Hook Form + Zod | Schemas shared with API parsing |
-| i18n | next-intl, ICU messages | `en`, `zh-Hans`; typed keys |
+| i18n | `use-intl` (the core of next-intl) with our own locale routing, ICU messages | URL prefixes `/en` and `/zh` (`<html lang="zh-Hans">`); typed keys. Chosen over the full next-intl package to stay independent of framework internals |
 | Auth | Privy SDK behind our own `AuthProvider` interface, with our own sign-in UI | A mock provider drives development and tests until Privy keys exist |
 | API | Typed client generated from OpenAPI once the backend spec exists; hand-written typed client against the same shapes until then | All calls go through `lib/api`; no `fetch` in components |
 | Mocking | MSW (browser and Node) with a seeded in-memory database | The app is fully usable with no backend |
@@ -68,7 +68,7 @@ Because every component reads tokens and every screen is composed from the share
 | QR | `BarcodeDetector` with a WASM fallback | Lazy-loaded with the scanner |
 | Icons, fonts | `lucide-react`; `@fontsource-variable/inter`, `@fontsource-variable/geist-mono` | Self-hosted, no third-party font requests |
 | Tests | Vitest + Testing Library, Playwright, Storybook | Section 8.10 |
-| Tooling | pnpm or npm, ESLint (with import-boundary rules), Prettier, TypeScript project checks, GitHub Actions | |
+| Tooling | npm, ESLint (with import-boundary rules), Prettier, TypeScript project checks, GitHub Actions | |
 
 ---
 
@@ -78,7 +78,7 @@ Because every component reads tokens and every screen is composed from the share
 
 ```
 design/                         Design hand-off (tokens, logos, docs, prototype)
-messages/{en,zh-Hans}/*.json    One file per feature namespace
+messages/{en,zh}.json           One namespace per feature; split into files per feature when they grow
 src/
 ├── app/[locale]/
 │   ├── (public)/               sign-in, invite, legal
