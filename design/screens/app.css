@@ -126,6 +126,30 @@ button { font: inherit; color: inherit; }
 .acct-new:hover { color: var(--color-text); background: var(--color-surface-sunken); }
 .placeholder { display: grid; justify-items: center; text-align: center; gap: var(--space-3); padding: var(--space-16) var(--space-6); }
 
+/* ---------- cards ---------- */
+.card-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.card-tile { display: grid; gap: var(--space-4); padding: var(--space-4); text-align: start; width: 100%; align-content: start; }
+.card-tile .pay-card { max-width: none; box-shadow: none; }
+.card-tile-info { display: grid; gap: var(--space-4); padding: 0 var(--space-1) var(--space-1); min-width: 0; }
+.spend { display: grid; gap: var(--space-2); }
+.spend-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.meter { height: 6px; border-radius: var(--radius-full); background: var(--color-surface-sunken); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: var(--radius-full); background: var(--color-accent); }
+.meter i.near { background: var(--color-warning-solid); }
+.crumbs { margin-bottom: calc(var(--space-3) * -1); }
+.link-btn { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 32px; padding: 0 var(--space-2) 0 0; border: 0; background: none; color: var(--color-text-muted); font-weight: 500; cursor: pointer; border-radius: var(--radius-sm); }
+.link-btn:hover { color: var(--color-text); }
+.cols-card { align-items: start; }
+@media (min-width: 1024px) { .cols-card { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); } }
+.actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.actions .btn { flex: 1; }
+/* Secure area: the only place card details appear. A strong outline and a lock set it apart from ordinary cards. */
+.secure { display: grid; gap: var(--space-4); padding: var(--space-5); border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-xl); background: var(--color-surface-sunken); }
+.secure-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 32px; }
+.secure-head > span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.secure .kv dd { font-size: var(--text-body-size); letter-spacing: 0.04em; }
+.result .pay-card { text-align: start; max-width: 300px; }
+
 /* ---------- overlays ---------- */
 .overlay { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: var(--space-6); background: var(--color-overlay); animation: fade var(--duration-base) var(--ease-enter); }
 .dialog { display: flex; flex-direction: column; width: 100%; max-width: var(--layout-flow-panel); max-height: 100%; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); box-shadow: var(--shadow-lg); animation: rise var(--duration-slow) var(--ease-enter); overflow: hidden; }
@@ -210,6 +234,7 @@ button { font: inherit; color: inherit; }
   .card .row, .card-head, .flow-totals, .chart { padding-inline: var(--space-4); }
   .card-pad { padding: var(--space-4); }
   .col-account { display: none; }
+  .card-grid { grid-template-columns: minmax(0, 1fr); }
   .amt-xl { font-size: var(--text-numeric-lg-size); line-height: var(--text-numeric-lg-line); letter-spacing: var(--text-numeric-lg-tracking); }
   .tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-sticky); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; height: calc(var(--layout-tabbar) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--color-surface); border-top: 1px solid var(--color-border); }
   .tab-item { display: grid; justify-items: center; gap: 2px; min-height: 44px; padding: 6px 2px; border: 0; background: none; color: var(--color-text-muted); font-size: 11px; line-height: 14px; font-weight: 500; cursor: pointer; }

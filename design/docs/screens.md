@@ -1,6 +1,6 @@
 # Screens and flows
 
-Open `screens/index.html`. It is one responsive, clickable prototype, not a set of static pictures: resize the window to see desktop (1440), tablet and mobile (390). The Preview control switches language (English, Simplified Chinese), theme (light, dark) and whether the Send flow succeeds or fails. Deep links: `#home`, `#accounts`, `#send`.
+Open `screens/index.html`. It is one responsive, clickable prototype, not a set of static pictures: resize the window to see desktop (1440), tablet and mobile (390). The Preview control switches language (English, Simplified Chinese), theme (light, dark) and whether the Send flow succeeds or fails. Deep links: `#home`, `#accounts`, `#cards`, `#send`, `#transfer`, `#issue-card`.
 
 All data is sample data. `screens/app.js` is plain JavaScript written to show layout, copy and behaviour. Do not port it; rebuild each piece in React on Radix using the notes below.
 
@@ -14,7 +14,9 @@ All data is sample data. `screens/app.js` is plain JavaScript written to show la
 | 5.4 | Accounts overview | Designed |
 | 5.4 | Virtual account detail, wallet detail, open account or create wallet | To do |
 | 5.5 | Send: from and to, amount, review, confirm it's you, results (sent, sent for approval, failed) | Designed |
-| 5.5 | Transfer and Convert, Receive, Scan to pay, Add recipient | To do |
+| 5.5 | Transfer and Convert between own cash accounts | Designed. Crypto conversion still to do |
+| 5.5 | Receive, Scan to pay, Add recipient | To do |
+| 5.7 | Cards: list, card detail, issue a card | Designed (light and dark) |
 | 5.1, 5.13 | Sign-in and onboarding, state patterns | To do |
 
 Anything marked "to do" shows a toast in the prototype that says so.
@@ -63,6 +65,33 @@ Desktop: a 520 px panel centred over the current page with a dimmed overlay. Mob
    - **Payment sent:** the three bars of the symbol rise in sequence, then a timeline (created, sent, on its way, arrives).
    - **Sent for approval:** amber clock, the same timeline with "Waiting for approval" as the current step and the approvers named.
    - **Payment failed:** red mark, what happened, confirmation that no money left the account, what to do, and a support reference in mono. Buttons: Close and Try again (returns to Review with everything kept).
+
+## Transfer and Convert
+
+Both launcher entries open the same three-step flow; only the title and the button verb differ. Convert opens with a destination already chosen.
+
+1. **From and to.** Two radio lists of the business's own accounts. Accounts with a zero balance are left out of From. The account chosen in From is removed from To.
+2. **Amount.** The same linked amount inputs and quote as Send. The fee line names the percentage. Arrival is "In a few seconds".
+3. **Review.** One sentence, then rate, fee and both balances after the move. An info alert states that moving money between own accounts needs no approval, so there is no "confirm it's you" step and no approval path.
+
+Result: the rising-bars success mark, the amount that arrived, both new balances, and "Make another" beside Done.
+
+## Cards
+
+- **List.** Header with the one primary action, Issue a card. A summary row: spent this month, active cards, funding balance. Tabs: All, Active, Frozen, each with a count. Tiles flow in an auto-fill grid (minimum 300 px, one column on mobile).
+- **Tile.** The card face, then holder with avatar, a line with label, type and last four, and spend against the monthly limit as figures plus a 6 px meter. From 90% the meter turns amber and a chip states the percentage; the chip carries the meaning, not the colour. Frozen cards are desaturated and carry a Frozen chip on the face. The whole tile opens the detail page.
+- **Detail, layout.** A back link to Cards, the card label as the title, a status chip. From 1024 px: two columns, the card and its actions on the left (400 px), limits and controls on the right. Below that everything stacks: card, actions, card details, limits, controls, payments.
+- **Freeze.** One tap, no confirmation, because it is instantly reversible. A toast confirms it. The button becomes a primary Unfreeze. While frozen, Show details is disabled and the helper text says why.
+- **Secure area.** Card number, expiry and security code appear only inside this box, which has a stronger outline, a sunken fill and a lock, so it reads as a different kind of surface. Details are masked by default. Show details triggers the "confirm it's you" sheet, then reveals them in mono for 30 seconds, with a Hide button and a line saying they will hide again. Never render these values anywhere else, and never keep them in client state after they hide.
+- **Limits.** Spend meter, monthly limit, per-payment limit, reset date, funding source. Edit opens the same amount input used in the issue flow.
+- **Where it can be used.** Switch rows with a one-line explanation each. A control locked by company policy is shown off with the reason.
+- **Card payments.** The standard activity rows. A declined payment keeps its amount in the text colour with no sign, and a red Declined chip with the reason in the second line.
+
+### Issue a card
+
+The shared four-step panel. Holder (team members as radio cards, with a link to invite someone new), type (Virtual or Physical; choosing Physical reveals the delivery address, prefilled with the business address), funding source (wallet balances), limits (monthly limit as the large amount input, per-payment limit, and a summary of the choices). The result shows the new card face. For a physical card the copy says the virtual copy works now and when the physical one arrives.
+
+## Prototype notes
 
 In the prototype, amounts above US$10,000 take the approval path; lower amounts are sent directly. Use the Preview control to see the failed result.
 

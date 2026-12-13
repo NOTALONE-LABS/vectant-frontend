@@ -66,7 +66,7 @@
 .switch[aria-checked="true"]::after { transform: translateX(16px); }
 
 /* ---------- Amount input ---------- */
-.amount { display: grid; gap: var(--space-2); padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); }
+.amount { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); }
 .amount:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-border); }
 .amount-row { display: flex; align-items: center; gap: var(--space-3); }
 .amount-row input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--color-text); font-family: inherit;

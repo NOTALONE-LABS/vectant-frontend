@@ -38,6 +38,10 @@
     globe: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.700 2.500 14.300 0 17M12 3.500c-2.500 2.700-2.500 14.300 0 17"/>',
     moon: '<path d="M19.500 14A8 8 0 0 1 10 4.500a8 8 0 1 0 9.500 9.500Z"/>',
     logout: '<path d="M14 4.500h3.500a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14M10 8l-4 4 4 4M6 12h9"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    eye: '<path d="M2.500 12s3.500-6.500 9.500-6.500 9.500 6.500 9.500 6.500-3.500 6.500-9.500 6.500S2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.500"/>',
+    snow: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/>',
+    phone: '<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 17.500h2"/>',
     file: '<path d="M7 3.500h7l4 4V19a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 19V5A1.500 1.500 0 0 1 7 3.500ZM14 3.500v4h4"/>'
   };
   var ic = function (n, cls) { return '<svg class="ico ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + I[n].replace(/(\.\d)00\b/g, '$1') + '</svg>'; };
@@ -63,6 +67,16 @@
     { id: 'amara', name: 'Amara Okafor', sub: function () { return T('Contractor · USD account ending 0142', '承包商 · USD 账户，尾号 0142'); }, ini: 'AO' }
   ];
   var RATE = 7.8003, LIMIT = 10000;
+  var NUM = { usd: 284930.42, hkd: 1204880, eur: 86410.55, sgd: 0 }, PRE = { usd: 'US$', hkd: 'HK$', eur: '€', sgd: 'S$' }, PER_USD = { usd: 1, hkd: 7.8003, eur: 0.9512, sgd: 1.3421 };
+  var acct = function (id) { return ACCOUNTS.filter(function (a) { return a.id === id; })[0]; };
+  var CARDS = [
+    { id: 'c1', holder: 'Mei Ling Chen', ini: 'MC', label: function () { return T('Company card', '公司卡'); }, type: 'physical', last4: '7716', exp: '11/29', frozen: false, spent: 18240.50, limit: 50000 },
+    { id: 'c2', holder: 'Amara Okafor', ini: 'AO', label: function () { return T('Cloud and software', '云服务与软件'); }, type: 'virtual', last4: '4821', exp: '09/29', frozen: false, spent: 3912.77, limit: 5000 },
+    { id: 'c3', holder: 'Priya Raman', ini: 'PR', label: function () { return T('Marketing', '市场推广'); }, type: 'virtual', last4: '2250', exp: '03/30', frozen: false, spent: 9870.00, limit: 10000 },
+    { id: 'c4', holder: 'Daniel Wong', ini: 'DW', label: function () { return T('Travel', '差旅'); }, type: 'physical', last4: '0937', exp: '02/28', frozen: true, spent: 0, limit: 20000 }
+  ];
+  var MEMBERS = [['Mei Ling Chen', 'MC', function () { return T('Finance', '财务'); }], ['Daniel Wong', 'DW', function () { return T('Owner', '所有者'); }], ['Priya Raman', 'PR', function () { return T('Finance', '财务'); }], ['Amara Okafor', 'AO', function () { return T('Cardholder', '持卡人'); }], ['Tomás Herrera', 'TH', function () { return T('Trader', '交易员'); }]];
+  var FUNDS = [['usdc', 'USDC', function () { return T('Treasury wallet · Ethereum', '资金库钱包 · Ethereum'); }, '250,000.00 USDC'], ['eth', 'ETH', function () { return T('Treasury wallet · Ethereum', '资金库钱包 · Ethereum'); }, '112.4000 ETH'], ['apt', 'APT', function () { return T('Aptos wallet', 'Aptos 钱包'); }, '1,250.00 APT']];
   var fmt = function (n, d) { return n.toLocaleString('en-US', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); };
   var amtHtml = function (s) { var m = s.match(/^(.*)(\.\d+)$/); return m ? m[1] + '<span class="amt-minor">' + m[2] + '</span>' : s; };
 
@@ -124,6 +138,7 @@
   function page() {
     if (S.route === 'home') return home();
     if (S.route === 'accounts') return accounts();
+    if (S.route === 'cards') return S.card ? cardDetail() : cards();
     return '<div class="card placeholder"><div class="row-icon acc" style="width:56px;height:56px">' + ic('clock', 'ico-24') + '</div><h1 class="t-h2">' + navLabel(S.route) + '</h1><p class="t-muted" style="max-width:44ch">' +
       T('This area is designed in a later phase. Home, Accounts and Move money are ready to review.', '此模块将在后续阶段设计。首页、账户和转账付款已可预览。') + '</p><button class="btn btn-secondary" data-go="home">' + T('Back to Home', '返回首页') + '</button></div>';
   }
@@ -209,11 +224,11 @@
   function launcher() {
     var items = [
       ['send', 'send', T('Send', '付款'), T('Pay a business or a person', '向企业或个人付款')],
-      ['soon', 'swap', T('Transfer between my accounts', '账户间转账'), T('Move funds you already hold', '在自有账户之间调拨资金')],
-      ['soon', 'convert', T('Convert', '兑换'), T('Change one currency or asset into another', '在币种或资产之间兑换')],
+      ['xfer', 'swap', T('Transfer between my accounts', '账户间转账'), T('Move funds you already hold', '在自有账户之间调拨资金')],
+      ['conv', 'convert', T('Convert', '兑换'), T('Change one currency or asset into another', '在币种或资产之间兑换')],
       ['soon', 'receive', T('Receive', '收款'), T('Share account details or a deposit address', '分享账户信息或充值地址')],
       ['soon', 'scan', T('Scan to pay', '扫码支付'), T('Pay a merchant QR code', '扫描商户二维码付款')]
-    ].map(function (i) { return '<button class="row row-btn" data-act="' + (i[0] === 'send' ? 'flow' : 'toast') + '" data-msg="' + T('This variant is designed in the next round', '此流程将在下一轮设计') + '"><span class="row-icon' + (i[0] === 'send' ? ' acc' : '') + '">' + ic(i[1]) + '</span><span class="row-main"><span class="t-strong" style="display:block">' + i[2] + '</span><span class="t-small t-muted" style="display:block">' + i[3] + '</span></span>' + ic('right', 'ico-16') + '</button>'; }).join('');
+    ].map(function (i) { return '<button class="row row-btn" data-act="' + ({ send: 'flow', xfer: 'xfer', conv: 'conv' }[i[0]] || 'toast') + '" data-msg="' + T('This variant is designed in the next round', '此流程将在下一轮设计') + '"><span class="row-icon' + (i[0] === 'send' ? ' acc' : '') + '">' + ic(i[1]) + '</span><span class="row-main"><span class="t-strong" style="display:block">' + i[2] + '</span><span class="t-small t-muted" style="display:block">' + i[3] + '</span></span>' + ic('right', 'ico-16') + '</button>'; }).join('');
     return dialog(T('Move money', '转账付款'), '<div class="launch">' + items + '</div>', '', 'dialog-sm');
   }
   function moreSheet() {
@@ -226,7 +241,7 @@
     opts = opts || {};
     return '<div class="overlay' + (S.still ? ' still' : '') + '" data-act="close-bg"><div class="dialog ' + (cls || '') + '" role="dialog" aria-modal="true" aria-label="' + title + '"><span class="grabber"></span>' +
       '<div class="dialog-head"><button class="ibtn" data-act="back" aria-label="' + T('Back', '返回') + '"' + (opts.back ? '' : ' hidden') + '>' + ic('left') + '</button><h2>' + title + '</h2><button class="ibtn" data-act="close" aria-label="' + T('Close', '关闭') + '">' + ic('x') + '</button></div>' +
-      (opts.step ? '<div class="stepper" role="img" aria-label="' + T('Step ' + opts.step + ' of 4', '第 ' + opts.step + ' 步，共 4 步') + '">' + [1, 2, 3, 4].map(function (n) { return '<i class="' + (n <= opts.step ? 'done' : '') + '"></i>'; }).join('') + '</div>' : '') +
+      (opts.step ? '<div class="stepper" role="img" aria-label="' + T('Step ' + opts.step + ' of ' + (opts.of || 4), '第 ' + opts.step + ' 步，共 ' + (opts.of || 4) + ' 步') + '">' + [1, 2, 3, 4].slice(0, opts.of || 4).map(function (n) { return '<i class="' + (n <= opts.step ? 'done' : '') + '"></i>'; }).join('') + '</div>' : '') +
       body + foot + '</div></div>';
   }
 
@@ -288,14 +303,133 @@
     document.getElementById('amt-next').disabled = over || a <= 0;
   }
 
+  // ---------- Cards ----------
+  function cardFace(c, big) {
+    return '<div class="pay-card' + (c.type === 'virtual' ? ' pay-card-virtual' : '') + (c.frozen ? ' pay-card-frozen' : '') + '"' + (big ? ' style="max-width:380px"' : '') + '>' + sym('pay-card-art') +
+      '<div class="pay-card-top"><svg class="pay-card-logo" viewBox="0 0 131.6 32" aria-label="Vectant"><use href="#lockup"/></svg>' +
+      (c.frozen ? '<span class="chip">' + ic('snow') + T('Frozen', '已冻结') + '</span>' : c.type === 'virtual' ? '<span class="chip">' + T('Virtual', '虚拟卡') + '</span>' : '<span class="pay-card-chip" aria-hidden="true"></span>') + '</div>' +
+      '<div class="pay-card-bottom"><div style="min-width:0"><div class="pay-card-name">' + c.holder + '</div><div class="pay-card-meta">' + (c.type === 'virtual' ? '•••• ' + c.last4 + ' · ' + c.exp : BIZ) + '</div></div><span class="pay-card-scheme">' + T('Scheme mark', '卡组织标识') + '</span></div></div>';
+  }
+  function spend(c) {
+    var pct = Math.min(100, Math.round(c.spent / c.limit * 100)), near = pct >= 90;
+    return '<div class="spend"><div class="spend-row"><span class="t-small"><span class="t-strong num">US$' + fmt(c.spent) + '</span> <span class="t-muted num">' + T('of US$' + fmt(c.limit, 0), '/ US$' + fmt(c.limit, 0)) + '</span></span>' +
+      (near ? '<span class="chip chip-warning">' + ic('alert') + T(pct + '% used', '已用 ' + pct + '%') + '</span>' : '<span class="t-small t-muted num">' + pct + '%</span>') + '</div>' +
+      '<div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + T('Spent this month', '本月已消费') + '"><i style="width:' + pct + '%"' + (near ? ' class="near"' : '') + '></i></div></div>';
+  }
+  function cards() {
+    var tiles = CARDS.map(function (c) {
+      return '<button class="card card-interactive card-tile" data-card="' + c.id + '">' + cardFace(c) +
+        '<span class="card-tile-info"><span class="acct-top"><span class="avatar">' + c.ini + '</span><span><span class="t-strong" style="display:block">' + c.holder + '</span><span class="t-small t-muted" style="display:block">' + c.label() + ' · ' + (c.type === 'virtual' ? T('Virtual', '虚拟卡') : T('Physical', '实体卡')) + ' · •••• ' + c.last4 + '</span></span></span>' + spend(c) + '</span></button>';
+    }).join('');
+    return '<div class="page-head"><h1 class="t-h1">' + T('Cards', '卡片') + '</h1><button class="btn btn-primary" data-act="issue">' + ic('plus', 'ico-16') + T('Issue a card', '发卡') + '</button></div>' +
+      '<section class="card card-pad split"><div class="stat"><span class="label">' + T('Spent this month', '本月消费') + '</span><span class="amt-md">' + amtHtml('US$32,023.27') + '</span></div><div class="stat"><span class="label">' + T('Active cards', '有效卡片') + '</span><span class="amt-md">3 <span class="amt-minor">' + T('of 4', '/ 4') + '</span></span></div><div class="stat"><span class="label">' + T('Funded from', '资金来源') + '</span><span class="amt-md">250,000<span class="amt-minor">.00 USDC</span></span></div></section>' +
+      '<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">' + T('All', '全部') + ' · 4</button><button class="tab" role="tab" aria-selected="false">' + T('Active', '有效') + ' · 3</button><button class="tab" role="tab" aria-selected="false">' + T('Frozen', '已冻结') + ' · 1</button></div>' +
+      '<div class="card-grid">' + tiles + '</div>';
+  }
+  function cardDetail() {
+    var c = CARDS.filter(function (x) { return x.id === S.card; })[0], rev = S.reveal;
+    var act = function (a, icon, label, cls) { return '<button class="btn ' + (cls || 'btn-secondary') + '" data-act="' + a + '">' + ic(icon, 'ico-16') + label + '</button>'; };
+    var sw = function (label, hint, on) { return '<div class="row" style="padding-inline:0"><span class="row-main" style="white-space:normal"><span class="t-strong" style="display:block;white-space:normal">' + label + '</span><span class="t-small t-muted" style="display:block;white-space:normal">' + hint + '</span></span><button class="switch" role="switch" data-act="switch" aria-checked="' + on + '" aria-label="' + label + '"></button></div>'; };
+    var tx = [
+      { icon: 'card', title: 'Amazon Web Services', sub: T('Cloud services · Yesterday 03:02', '云服务 · 昨天 03:02'), acct: '', amt: '−US$3,912.77' },
+      { icon: 'card', title: 'Cathay Pacific', sub: T('Airlines · 9 Dec', '航空 · 12月9日'), acct: '', amt: '−US$1,284.00' },
+      { icon: 'card', title: 'Figma', sub: T('Software · 7 Dec', '软件 · 12月7日'), acct: '', amt: '−US$540.00' },
+      { icon: 'card', title: 'Grand Hyatt Singapore', sub: T('Declined · Over the per-payment limit · 5 Dec', '已拒绝 · 超出单笔限额 · 12月5日'), acct: '', amt: 'US$6,120.00', chip: '<span class="chip chip-negative">' + ic('x') + T('Declined', '已拒绝') + '</span>' }
+    ].map(activityRow).join('');
+    return '<nav class="crumbs" aria-label="' + T('Breadcrumb', '路径') + '"><button class="link-btn" data-act="cards-back">' + ic('left', 'ico-16') + T('Cards', '卡片') + '</button></nav>' +
+      '<div class="page-head"><div><h1 class="t-h1">' + c.label() + '</h1><p class="t-muted">' + c.holder + ' · ' + (c.type === 'virtual' ? T('Virtual', '虚拟卡') : T('Physical', '实体卡')) + ' · •••• ' + c.last4 + '</p></div>' +
+        (c.frozen ? '<span class="chip chip-info">' + ic('snow') + T('Frozen', '已冻结') + '</span>' : '<span class="chip chip-positive">' + ic('check') + T('Active', '有效') + '</span>') + '</div>' +
+      '<div class="cols cols-card"><div class="stack" style="gap:var(--space-5)">' + cardFace(c, true) +
+        '<div class="actions">' + (c.frozen ? act('freeze', 'snow', T('Unfreeze', '解冻'), 'btn-primary') : act('freeze', 'snow', T('Freeze', '冻结'))) + act('toast-wallet', 'phone', T('Add to phone wallet', '添加到手机钱包')) + '</div>' +
+        '<section class="secure" aria-label="' + T('Card details, secure area', '卡片信息，安全区域') + '"><div class="secure-head"><span class="t-small t-strong">' + ic('lock', 'ico-16') + T('Card details', '卡片信息') + '</span>' +
+          (rev ? '<button class="btn btn-ghost btn-sm" data-act="reveal">' + T('Hide', '隐藏') + '</button>' : '<button class="btn btn-secondary btn-sm" data-act="reveal"' + (c.frozen ? ' disabled' : '') + '>' + ic('eye', 'ico-16') + T('Show details', '显示信息') + '</button>') + '</div>' +
+          '<dl class="kv"><div><dt>' + T('Card number', '卡号') + '</dt><dd class="t-mono">' + (rev ? '4539 6712 0048 ' + c.last4 : '•••• •••• •••• ' + c.last4) + '</dd></div><div><dt>' + T('Expires', '有效期') + '</dt><dd class="t-mono">' + (rev ? c.exp : '••/••') + '</dd></div><div><dt>' + T('Security code', '安全码') + '</dt><dd class="t-mono">' + (rev ? '418' : '•••') + '</dd></div></dl>' +
+          '<p class="t-caption t-muted">' + (c.frozen ? T('Unfreeze the card to see its details.', '解冻卡片后才能查看信息。') : rev ? T('Hidden again in 30 seconds. Don\'t share these details in chat or email.', '30 秒后自动隐藏。请勿通过聊天或邮件分享这些信息。') : T('We\'ll ask you to confirm it\'s you first.', '查看前需确认是您本人。')) + '</p></section>' +
+      '</div><div class="stack" style="gap:var(--space-5)">' +
+        '<section class="card card-pad stack"><div class="group-head"><h2 class="t-h3">' + T('Limits', '限额') + '</h2><button class="btn btn-ghost btn-sm" data-act="toast" data-msg="' + T('Limit editing uses the same amount input as the Issue a card flow', '限额编辑使用与发卡流程相同的金额输入') + '">' + T('Edit', '编辑') + '</button></div>' + spend(c) +
+          '<dl class="kv"><div><dt>' + T('Monthly limit', '每月限额') + '</dt><dd>US$' + fmt(c.limit) + '</dd></div><div><dt>' + T('Per payment', '单笔限额') + '</dt><dd>US$5,000.00</dd></div><div><dt>' + T('Resets', '重置日期') + '</dt><dd>' + T('1 Jan 2027', '2027年1月1日') + '</dd></div><div><dt>' + T('Funded from', '资金来源') + '</dt><dd>' + T('Treasury wallet · USDC', '资金库钱包 · USDC') + '</dd></div></dl></section>' +
+        '<section class="card card-pad stack" style="gap:0"><h2 class="t-h3" style="margin-bottom:var(--space-2)">' + T('Where it can be used', '可用范围') + '</h2>' +
+          sw(T('Online payments', '线上支付'), T('Websites, apps and subscriptions', '网站、应用和订阅'), true) + sw(T('Payments abroad', '境外支付'), T('Outside the cardholder\'s home country', '持卡人常驻国家以外'), true) + sw(T('Cash withdrawals', '取现'), T('ATMs, up to US$500.00 a day', 'ATM，每日最高 US$500.00'), false) + sw(T('Gambling and betting', '博彩'), T('Blocked for all cards by company policy', '公司政策禁止所有卡片使用'), false) + '</section>' +
+      '</div></div>' +
+      '<section class="card"><div class="card-head"><h2 class="t-h3">' + T('Card payments', '卡片交易') + '</h2><button class="btn btn-ghost btn-sm" data-go="payments">' + T('See all', '查看全部') + '</button></div>' + tx + '</section>';
+  }
+
+  // ---------- Issue a card ----------
+  function issue() {
+    var f = S.flow, body, foot, m = MEMBERS.filter(function (x) { return x[0] === f.holder; })[0], fu = FUNDS.filter(function (x) { return x[0] === f.fund; })[0];
+    var pick = function (key, val, lead, title, sub, end) { return '<button class="pick" role="radio" data-pick="' + key + ':' + val + '" aria-checked="' + (f[key] === val) + '">' + lead + '<span class="row-main"><span class="t-strong" style="display:block;white-space:normal">' + title + '</span><span class="t-small t-muted" style="display:block;white-space:normal">' + sub + '</span></span>' + (end || '') + '<span class="radio"></span></button>'; };
+    if (f.step === 1) {
+      body = '<div class="stack"><h3 class="t-h3">' + T('Who is the card for?', '这张卡给谁用？') + '</h3><div class="picks" role="radiogroup">' + MEMBERS.map(function (x) { return pick('holder', x[0], '<span class="avatar">' + x[1] + '</span>', x[0], x[2]()); }).join('') + '</div><button class="btn btn-ghost btn-sm" style="justify-self:start" data-act="toast" data-msg="' + T('Inviting a teammate is designed with Team', '邀请成员将随团队模块设计') + '">' + ic('plus', 'ico-16') + T('Invite someone new', '邀请新成员') + '</button></div>';
+      foot = '<button class="btn btn-primary btn-lg" data-act="next"' + (f.holder ? '' : ' disabled') + '>' + T('Continue', '继续') + '</button>';
+    } else if (f.step === 2) {
+      body = '<div class="stack"><h3 class="t-h3">' + T('Which kind of card?', '选择卡片类型') + '</h3><div class="picks" role="radiogroup">' +
+        pick('type', 'virtual', '<span class="row-icon acc">' + ic('phone') + '</span>', T('Virtual', '虚拟卡'), T('Ready in seconds. For online payments and phone wallets.', '数秒即可使用，适用于线上支付和手机钱包。')) +
+        pick('type', 'physical', '<span class="row-icon acc">' + ic('card') + '</span>', T('Physical', '实体卡'), T('Cobalt metal card. Arrives in 5 to 7 business days. A virtual copy works straight away.', '钴蓝金属卡，5 至 7 个工作日送达。虚拟卡可立即使用。')) + '</div>' +
+        (f.type === 'physical' ? '<div class="field"><label for="addr">' + T('Deliver to', '寄送地址') + '</label><input class="input" id="addr" value="' + T('18/F, 88 Queensway, Admiralty, Hong Kong', '中国香港金钟道 88 号 18 楼') + '"><span class="hint">' + T('The business address. You can change it.', '默认为企业地址，可修改。') + '</span></div>' : '') + '</div>';
+      foot = '<button class="btn btn-primary btn-lg" data-act="next">' + T('Continue', '继续') + '</button>';
+    } else if (f.step === 3) {
+      body = '<div class="stack"><h3 class="t-h3">' + T('Where does the money come from?', '资金从哪里扣除？') + '</h3><p class="t-small t-muted">' + T('Card payments are taken from this balance and converted at the time of each payment.', '卡片消费将从该余额扣除，并在每笔交易时兑换。') + '</p><div class="picks" role="radiogroup">' + FUNDS.map(function (x) { return pick('fund', x[0], '<span class="flag">' + x[1] + '</span>', x[1], x[2](), '<span class="t-small num" style="flex:none">' + x[3] + '</span>'); }).join('') + '</div></div>';
+      foot = '<button class="btn btn-primary btn-lg" data-act="next">' + T('Continue', '继续') + '</button>';
+    } else if (f.step === 4) {
+      body = '<div class="amount"><label class="t-small t-muted" for="lim">' + T('Monthly limit', '每月限额') + '</label><div class="amount-row"><input id="lim" inputmode="decimal" autocomplete="off" value="' + fmt(f.limit) + '"><span class="currency-select"><span class="flag flag-sm">US</span>USD</span></div><span class="t-small t-muted">' + T('Resets on the 1st of each month', '每月 1 日重置') + '</span></div>' +
+        '<div class="field"><label for="per">' + T('Limit per payment', '单笔限额') + '</label><input class="input num" id="per" inputmode="decimal" value="US$1,000.00"></div>' +
+        '<div class="alert alert-info">' + ic('users') + '<div>' + T('Finance can change these limits at any time. ' + f.holder + ' will see them in the app.', '财务团队可随时调整限额，' + f.holder + ' 可在应用中查看。') + '</div></div>' +
+        '<dl class="kv"><div><dt>' + T('Cardholder', '持卡人') + '</dt><dd>' + f.holder + ' · ' + m[2]() + '</dd></div><div><dt>' + T('Card', '卡片') + '</dt><dd>' + (f.type === 'virtual' ? T('Virtual', '虚拟卡') : T('Physical, arrives in 5 to 7 business days', '实体卡，5 至 7 个工作日送达')) + '</dd></div><div><dt>' + T('Funded from', '资金来源') + '</dt><dd>' + fu[2]() + ' · ' + fu[1] + '</dd></div></dl>';
+      foot = '<button class="btn btn-primary btn-lg" data-act="next">' + T('Issue card', '确认发卡') + '</button>';
+    } else {
+      var nc = { holder: f.holder, type: 'virtual', last4: '6103', exp: '12/30', frozen: false };
+      body = '<div class="result">' + cardFace(nc) + '<h3 class="t-h2" style="margin-top:var(--space-3)">' + T('Card issued', '发卡成功') + '</h3><p class="t-muted" style="max-width:40ch">' + (f.type === 'physical' ? T(f.holder + ' can use the virtual copy now. The physical card arrives in 5 to 7 business days.', f.holder + ' 现在即可使用虚拟卡，实体卡将在 5 至 7 个工作日内送达。') : T(f.holder + ' can use it now. We\'ve let them know.', f.holder + ' 现在即可使用，我们已通知对方。')) + '</p></div>';
+      foot = '<button class="btn btn-secondary btn-lg" data-act="close">' + T('Done', '完成') + '</button><button class="btn btn-primary btn-lg" data-act="toast" data-msg="' + T('Opens the new card\'s detail page', '将打开新卡片的详情页') + '">' + T('View card', '查看卡片') + '</button>';
+    }
+    return dialog(T('Issue a card', '发卡'), '<div class="dialog-body' + (S.still ? ' step' : '') + '">' + body + '</div>', '<div class="dialog-foot">' + foot + '</div>', 'full', { back: f.step > 1 && f.step < 5, step: Math.min(f.step, 4) });
+  }
+
+  // ---------- Transfer and Convert between own accounts ----------
+  function xquote(f) { var rate = PER_USD[f.to] / PER_USD[f.from], fee = Math.round(f.amount * 0.1) / 100; return { rate: rate, fee: fee, gets: Math.max(0, (f.amount - fee) * rate) }; }
+  function xfer() {
+    var f = S.flow, A = acct(f.from), B = acct(f.to), q = B ? xquote(f) : null, body, foot, title = f.kind === 'conv' ? T('Convert', '兑换') : T('Transfer', '转账');
+    var row = function (key, a) { return '<button class="pick" role="radio" data-pick="' + key + ':' + a.id + '" aria-checked="' + (f[key] === a.id) + '"><span class="flag">' + a.flag + '</span><span class="row-main"><span class="t-strong" style="display:block">' + a.name() + ' · ' + a.code + '</span><span class="t-small t-muted num" style="display:block">' + a.bal + '</span></span><span class="radio"></span></button>'; };
+    if (f.step === 1) {
+      body = '<div class="stack"><h3 class="t-small t-strong">' + T('From', '转出账户') + '</h3><div class="picks" role="radiogroup" aria-label="' + T('From', '转出账户') + '">' + ACCOUNTS.filter(function (a) { return NUM[a.id] > 0; }).map(function (a) { return row('from', a); }).join('') + '</div></div>' +
+        '<div class="stack"><h3 class="t-small t-strong">' + T('To', '转入账户') + '</h3><div class="picks" role="radiogroup" aria-label="' + T('To', '转入账户') + '">' + ACCOUNTS.filter(function (a) { return a.id !== f.from; }).map(function (a) { return row('to', a); }).join('') + '</div><p class="t-small t-muted">' + T('Crypto wallets appear here too once the Convert screens for crypto are designed.', '加密钱包的兑换界面设计完成后也会显示在这里。') + '</p></div>';
+      foot = '<button class="btn btn-primary btn-lg" data-act="next"' + (B ? '' : ' disabled') + '>' + T('Continue', '继续') + '</button>';
+    } else if (f.step === 2) {
+      body = '<div class="amount"><label class="t-small t-muted" for="xamt">' + T('From ', '从 ') + A.name() + '</label><div class="amount-row"><input id="xamt" inputmode="decimal" autocomplete="off" value="' + fmt(f.amount) + '"><span class="currency-select"><span class="flag flag-sm">' + A.flag + '</span>' + A.code + '</span></div><span class="t-small num" id="xhelp"></span></div>' +
+        '<div class="swap-line">' + ic('convert', 'ico-16') + '<span class="num">1 ' + A.code + ' = ' + q.rate.toFixed(4) + ' ' + B.code + '</span></div>' +
+        '<div class="amount" style="background:var(--color-surface-sunken)"><span class="t-small t-muted">' + T('To ', '到 ') + B.name() + '</span><div class="amount-row"><span class="amt-lg" id="xgets" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis"></span><span class="currency-select"><span class="flag flag-sm">' + B.flag + '</span>' + B.code + '</span></div></div>' +
+        '<dl class="quote"><div><dt>' + T('Conversion fee (0.10%)', '兑换手续费（0.10%）') + '</dt><dd id="xfee"></dd></div><div><dt>' + T('Arrives', '预计到账') + '</dt><dd>' + T('In a few seconds', '几秒内') + '</dd></div><div class="quote-expiry">' + ic('clock', 'ico-16') + '<span>' + T('Rate held for 24 s', '汇率锁定 24 秒') + '</span><i></i></div></dl>';
+      foot = '<button class="btn btn-primary btn-lg" data-act="next" id="xnext">' + T('Review', '核对') + '</button>';
+    } else if (f.step === 3) {
+      body = '<p class="summary">' + T('You\'re moving <b class="num">' + PRE[f.from] + fmt(f.amount) + '</b> from <b>' + A.name() + '</b> to <b>' + B.name() + '</b>. <b class="num">' + PRE[f.to] + fmt(q.gets) + '</b> arrives in a few seconds.', '您将从<b>' + A.name() + '</b>向<b>' + B.name() + '</b>转入 <b class="num">' + PRE[f.from] + fmt(f.amount) + '</b>，<b class="num">' + PRE[f.to] + fmt(q.gets) + '</b> 将在几秒内到账。') + '</p>' +
+        '<dl class="kv"><div><dt>' + T('Exchange rate', '汇率') + '</dt><dd>1 ' + A.code + ' = ' + q.rate.toFixed(4) + ' ' + B.code + '</dd></div><div><dt>' + T('Conversion fee', '兑换手续费') + '</dt><dd>' + PRE[f.from] + fmt(q.fee) + '</dd></div><div><dt>' + A.name() + T(' after', ' 转出后余额') + '</dt><dd>' + PRE[f.from] + fmt(NUM[f.from] - f.amount) + '</dd></div><div><dt>' + B.name() + T(' after', ' 转入后余额') + '</dt><dd>' + PRE[f.to] + fmt(NUM[f.to] + q.gets) + '</dd></div></dl>' +
+        '<div class="alert alert-info">' + ic('check') + '<div>' + T('Moving money between your own accounts doesn\'t need approval.', '自有账户之间的转账无需审批。') + '</div></div>';
+      foot = '<button class="btn btn-primary btn-lg" data-act="next">' + (f.kind === 'conv' ? T('Convert ', '兑换 ') : T('Transfer ', '转账 ')) + PRE[f.from] + fmt(f.amount) + '</button>';
+    } else {
+      body = '<div class="result"><div class="result-mark">' + sym() + '</div><h3 class="t-h2">' + (f.kind === 'conv' ? T('Converted', '兑换完成') : T('Transfer complete', '转账完成')) + '</h3><p class="t-muted" style="max-width:40ch">' + T(PRE[f.to] + fmt(q.gets) + ' is now in ' + B.name() + '.', PRE[f.to] + fmt(q.gets) + ' 已转入' + B.name() + '。') + '</p></div>' +
+        '<dl class="kv card card-pad"><div><dt>' + A.name() + '</dt><dd>' + PRE[f.from] + fmt(NUM[f.from] - f.amount) + '</dd></div><div><dt>' + B.name() + '</dt><dd>' + PRE[f.to] + fmt(NUM[f.to] + q.gets) + '</dd></div></dl>';
+      foot = '<button class="btn btn-secondary btn-lg" data-act="xfer">' + T('Make another', '再转一笔') + '</button><button class="btn btn-primary btn-lg" data-act="close">' + T('Done', '完成') + '</button>';
+    }
+    return dialog(title, '<div class="dialog-body' + (S.still ? ' step' : '') + '">' + body + '</div>', '<div class="dialog-foot">' + foot + '</div>', 'full', { back: f.step > 1 && f.step < 4, step: Math.min(f.step, 3), of: 3 });
+  }
+  function syncXfer() {
+    var el = document.getElementById('xamt'); if (!el) return;
+    var f = S.flow, a = parseFloat(el.value.replace(/[^0-9.]/g, '')) || 0, over = a > NUM[f.from], help = document.getElementById('xhelp'), A = acct(f.from);
+    f.amount = a; var q = xquote(f);
+    document.getElementById('xgets').textContent = fmt(q.gets);
+    document.getElementById('xfee').textContent = PRE[f.from] + fmt(q.fee);
+    help.textContent = over ? T('That\'s more than your available ', '超出可用余额 ') + A.bal : T('Available ', '可用余额 ') + A.bal;
+    help.style.color = over ? 'var(--color-negative)' : 'var(--color-text-muted)';
+    document.getElementById('xnext').disabled = over || a <= 0;
+  }
+
   // ---------- render ----------
   function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function renderShell() { var c = document.getElementById('content'), y = c ? c.scrollTop : 0; document.getElementById('shell').innerHTML = shell(); document.getElementById('content').scrollTop = y; renderBar(); }
   function renderOverlay(still) {
     S.still = !!still;
-    document.getElementById('overlay').innerHTML = S.overlay === 'launch' ? launcher() : S.overlay === 'more' ? moreSheet() : S.overlay === 'flow' ? flow() : '';
+    document.getElementById('overlay').innerHTML = S.overlay === 'launch' ? launcher() : S.overlay === 'more' ? moreSheet() : S.overlay === 'flow' ? flow() : S.overlay === 'issue' ? issue() : S.overlay === 'xfer' ? xfer() : '';
     if (S.still) { var o = document.querySelector('.overlay'); if (o) { o.style.animation = 'none'; o.firstChild.style.animation = 'none'; } }
-    syncAmount();
+    syncAmount(); syncXfer();
     var d = document.querySelector('.dialog'); if (d && !still) { var b = d.querySelector('[data-act="close"]'); if (b) b.focus(); }
   }
   function renderBar() {
@@ -309,15 +443,17 @@
     var w = document.getElementById('toasts'); w.innerHTML = '<span class="toast" role="status">' + msg + '</span>';
     clearTimeout(toast.t); toast.t = setTimeout(function () { w.innerHTML = ''; }, 3200);
   }
-  function go(r) { S.route = r; S.menu = false; S.overlay = null; try { history.replaceState(null, '', '#' + r); } catch (e) { location.hash = r; } renderShell(); renderOverlay(); document.getElementById('content').scrollTop = 0; }
+  function go(r) { S.card = null; S.reveal = false; S.route = r; S.menu = false; S.overlay = null; try { history.replaceState(null, '', '#' + r); } catch (e) { location.hash = r; } renderShell(); renderOverlay(); document.getElementById('content').scrollTop = 0; }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-go],[data-act],[data-period],[data-to]');
+    var t = e.target.closest('[data-go],[data-act],[data-period],[data-to],[data-card],[data-pick]');
     if (S.menu && (!t || t.dataset.act !== 'menu') && !e.target.closest('.menu')) { S.menu = false; renderShell(); }
     if (!t) return;
     if (t.dataset.go) return go(t.dataset.go);
     if (t.dataset.period) { S.period = t.dataset.period; return renderShell(); }
     if (t.dataset.to) { S.flow.to = t.dataset.to; return renderOverlay(true); }
+    if (t.dataset.card) { S.card = t.dataset.card; S.reveal = false; renderShell(); document.getElementById('content').scrollTop = 0; return; }
+    if (t.dataset.pick) { var kv = t.dataset.pick.split(':'); S.flow[kv[0]] = kv[1]; if (kv[0] === 'from' && S.flow.to === kv[1]) S.flow.to = null; return renderOverlay(true); }
     var a = t.dataset.act, f = S.flow;
     if (a === 'close-bg') { if (e.target !== t) return; a = 'close'; }
     if (a === 'toast') toast(t.dataset.msg);
@@ -335,9 +471,18 @@
     else if (a === 'next') { f.step += 1; renderOverlay(true); }
     else if (a === 'back') { f.step -= 1; renderOverlay(true); }
     else if (a === 'retry') { f.step = 3; renderOverlay(true); }
+    else if (a === 'issue') { S.flow = { step: 1, holder: null, type: 'virtual', fund: 'usdc', limit: 2000 }; S.overlay = 'issue'; renderOverlay(true); }
+    else if (a === 'xfer' || a === 'conv') { S.flow = { step: 1, kind: a, from: 'usd', to: a === 'conv' ? 'hkd' : null, amount: 25000 }; S.overlay = 'xfer'; renderOverlay(true); }
+    else if (a === 'cards-back') { S.card = null; S.reveal = false; renderShell(); }
+    else if (a === 'reveal') { S.reveal = !S.reveal; renderShell(); if (S.reveal) toast(T('Confirmed with passkey (prototype)', '已通过通行密钥确认（原型）')); }
+    else if (a === 'freeze') { var c = CARDS.filter(function (x) { return x.id === S.card; })[0]; c.frozen = !c.frozen; S.reveal = false; renderShell(); toast(c.frozen ? T('Card frozen. New payments will be declined.', '卡片已冻结，新的交易将被拒绝。') : T('Card unfrozen', '卡片已解冻')); }
+    else if (a === 'switch') { t.setAttribute('aria-checked', t.getAttribute('aria-checked') !== 'true'); }
+    else if (a === 'toast-wallet') toast(T('Opens Apple Wallet or Google Wallet on the phone', '将在手机上打开 Apple 钱包或 Google 钱包'));
   });
   document.addEventListener('input', function (e) {
     if (e.target.id === 'amt') syncAmount();
+    if (e.target.id === 'xamt') syncXfer();
+    if (e.target.id === 'lim') S.flow.limit = parseFloat(e.target.value.replace(/[^0-9.]/g, '')) || 0;
     if (/^otp\d$/.test(e.target.id) && e.target.value) { var n = document.getElementById('otp' + (+e.target.id.slice(3) + 1)); if (n) n.focus(); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.overlay) { S.overlay = null; S.flow = null; renderOverlay(); } });
@@ -346,7 +491,10 @@
   window.addEventListener('hashchange', function () { var r = location.hash.slice(1); if (r && r !== S.route) go(r); });
 
   var h = location.hash.slice(1);
-  if (h === 'send') { S.flow = { step: 1, to: null, amount: 12480 }; S.overlay = 'flow'; } else if (h) S.route = h;
-  renderShell(); renderOverlay(S.overlay === 'flow');
+  if (h === 'send') { S.flow = { step: 1, to: null, amount: 12480 }; S.overlay = 'flow'; }
+  else if (h === 'transfer') { S.flow = { step: 1, kind: 'xfer', from: 'usd', to: null, amount: 25000 }; S.overlay = 'xfer'; }
+  else if (h === 'issue-card') { S.route = 'cards'; S.flow = { step: 1, holder: null, type: 'virtual', fund: 'usdc', limit: 2000 }; S.overlay = 'issue'; }
+  else if (h) S.route = h;
+  renderShell(); renderOverlay(!!S.overlay);
   window.__vt = { S: S, renderOverlay: renderOverlay, renderShell: renderShell, setLang: setLang };   // for screenshots and debugging
 })();
