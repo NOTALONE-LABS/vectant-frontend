@@ -581,11 +581,17 @@ export function me(lang: Lang): Me {
   };
 }
 
+/** Lets the borrow area count crypto pledged as loan collateral: it has left the wallet but still belongs to the business. */
+let pledgedValue: () => Decimal.Value = () => 0;
+export const setPledgedValue = (fn: () => Decimal.Value) => {
+  pledgedValue = fn;
+};
+
 export function summary() {
   const h = holdings();
   const sum = (kind: "cash" | "crypto") => h.filter((x) => x.kind === kind).reduce((acc, x) => acc.plus(x.value.amount), new Decimal(0));
   const cash = sum("cash");
-  const crypto = sum("crypto");
+  const crypto = sum("crypto").plus(pledgedValue());
   const { invested, borrowed } = bank().contributions;
   const total = cash.plus(crypto).plus(invested).plus(borrowed);
   return {
