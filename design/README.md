@@ -39,13 +39,13 @@ The app stack named in the brief is React, Tailwind CSS and Radix UI.
 
 ## Decisions made so far
 
-- **Logo:** direction A, the Vector V. One stroke whose second arm travels further than the first.
+- **Logo:** direction B, Magnitude, chosen by the founder on 13 Dec 2026. Three parallel vectors of growing length on one baseline.
 - **Accent:** cobalt, `#3662ed` in light and `#78a2ff` in dark. Neutrals are tinted toward it.
 - **Type:** Inter for everything, numerals at weight 550 with tabular figures. Geist Mono for addresses, IBANs and codes only.
 - **Shape:** 8 px radius on controls, 16 px on cards, 24 px on sheets. Borders carry structure; shadows are only for things that float.
 - **Icons:** Lucide, 1.5 px stroke.
 
-All of these are recommendations until the founder confirms them.
+The logo is confirmed. The rest are recommendations until the founder confirms them.
 
 ## Roadmap
 

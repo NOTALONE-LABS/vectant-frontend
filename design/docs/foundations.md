@@ -83,7 +83,7 @@ Key transitions:
 - **Sheet open (mobile):** the sheet rises from the bottom edge with `duration-sheet` and `ease-enter`; the overlay fades in over `duration-base`. Dragging down past 30% of its height, or a fast flick, dismisses it.
 - **Dialog open (desktop):** fades in and scales from 0.98 over `duration-slow`.
 - **Step change (Move money):** the outgoing step fades and moves 8 px toward the start, the incoming step fades in from 8 px toward the end, `duration-base` in total. Going back reverses the direction. The stepper bar fills over the same time.
-- **Success:** the Vector V draws along its path over `duration-slow`, then the progress timeline fades in. No confetti.
+- **Success:** the three bars of the symbol rise in sequence (short, medium, tall) over `duration-slow` in total, then the progress timeline fades in. The same sequence, looped, is the full-page loading mark. No confetti.
 - **Quote expiry:** a 2 px bar shrinks linearly. It is quiet by design; it turns `warning` only in the last 5 seconds.
 - **Reduced motion:** all duration tokens become 0 ms. Opacity changes remain; nothing moves.
 

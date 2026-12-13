@@ -2,7 +2,7 @@
 
 ## Needs a decision from the founder
 
-1. **Logo direction.** A (Vector V) is recommended and carried through. B (Magnitude) and C (Origin) are in `index.html` for comparison. The V can read as a tick at first glance. That is a pleasant association for a payments product (done, verified), and the longer, steeper second arm and square ends keep it distinct from a tick icon, but it should be a conscious choice.
+1. **Logo direction: decided.** The founder chose B (Magnitude) on 13 Dec 2026. A (Vector V) and C (Origin) stay in `index.html` for the record. Two things to know about B: it does not contain the letter V, so the wordmark carries the name; and rising bars are a familiar shape (signal strength, bar charts), so the trademark check in point 4 matters more for this mark than it would have for A.
 2. **Accent colour.** Cobalt `#3662ed`. Alternatives considered: a deeper ink blue (more bank, less future) and a violet (more crypto). Easy to change: one hue value in `scripts/build_tokens.py` regenerates everything.
 3. **Wordmark case.** Lower case "vectant". An upper-case initial is a one-line change in `scripts/build_logo.py`.
 4. **Trademark check.** No search has been done on the name, the mark or the colour. This needs a legal check before launch.

@@ -6,11 +6,18 @@ out = root.parent / "brand" / "logo"
 WM = (root / "wordmark-path.txt").read_text().strip()   # 'vectant', Inter SemiBold, -2% tracking, outlined
 ACCENT, ACCENT_DK, INK, PAPER = "#3662ed", "#78a2ff", "#0b0e15", "#f8fafe"
 
-# Symbol: a V drawn as one vector path. The right arm runs past the left: direction + magnitude.
-SYM = '<path d="M5.5 9.5 13.6 25.5 26.5 3.5" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="miter" stroke-miterlimit="8"/>'
+# Symbol "Magnitude": three parallel vectors of growing length on a shared baseline.
+# Each bar is a parallelogram: 5 wide, leaning 0.4 units right per unit of height, 2.5 apart.
+BARS = [(2, 8), (9.5, 15), (17, 22)]          # (x of bottom-left corner, height)
+BASE, BAR_W, LEAN = 27, 5, 0.4
+def _bar(x, h):
+    f = lambda v: ("%.2f" % v).rstrip("0").rstrip(".")
+    return f"M{f(x)} {BASE}h{BAR_W}l{f(h*LEAN)} {f(-h)}h{-BAR_W}z"
+SYM_D = "".join(_bar(x, h) for x, h in BARS)
+SYM = '<path d="' + SYM_D + '" fill="{c}"/>'
 def svg(vb, body, title):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="{title}"><title>{title}</title>{body}</svg>\n'
-def symbol(c, w=5): return SYM.format(c=c, w=w)
+def symbol(c, w=None): return SYM.format(c=c)
 def wordmark(c, x=0, base=0, s=1): return f'<path transform="translate({x} {base}) scale({s})" fill="{c}" d="{WM}"/>'
 S = 14/1118  # wordmark scale so x-height = 14 units next to a 32-unit symbol
 def lockup(sym_c, text_c): return symbol(sym_c) + wordmark(text_c, 40, 23.5, S)
@@ -27,8 +34,9 @@ files = {
  # App icon: 1024 canvas, symbol kept inside the central 62% safe area.
  "app-icon.svg": svg("0 0 1024 1024", f'<rect width="1024" height="1024" rx="228" fill="{ACCENT}"/><g transform="translate(192 200) scale(20)">{symbol("#fff", 5)}</g>', "Vectant app icon"),
  "app-icon-dark.svg": svg("0 0 1024 1024", f'<rect width="1024" height="1024" rx="228" fill="{INK}"/><g transform="translate(192 200) scale(20)">{symbol(ACCENT_DK, 5)}</g>', "Vectant app icon"),
- # Favicon: heavier stroke so the V survives at 16 px.
- "favicon.svg": svg("0 0 32 32", f'<rect width="32" height="32" rx="7" fill="{ACCENT}"/><g transform="translate(5.6 6.2) scale(0.65)">{symbol("#fff", 6.4)}</g>', "Vectant"),
+ # Favicon: symbol enlarged inside the square so the three bars stay apart at 16 px.
+ "favicon.svg": svg("0 0 32 32", f'<rect width="32" height="32" rx="7" fill="{ACCENT}"/><g transform="translate(3.9 3.6) scale(0.76)">{symbol("#fff")}</g>', "Vectant"),
 }
 for n, s in files.items(): (out / n).write_text(s)
 print("wrote", len(files), "files; lockup width", W)
+(root / "symbol-path.txt").write_text(SYM_D)
