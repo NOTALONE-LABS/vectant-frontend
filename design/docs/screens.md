@@ -14,7 +14,7 @@ All data is sample data. `screens/app.js` is plain JavaScript written to show la
 | 5.4 | Accounts overview | Designed |
 | 5.4 | Virtual account detail, wallet detail, open account or create wallet | To do |
 | 5.5 | Send: from and to, amount, review, confirm it's you, results (sent, sent for approval, failed) | Designed |
-| 5.5 | Transfer and Convert between own cash accounts | Designed. Crypto conversion still to do |
+| 5.5 | Transfer and Convert between own cash accounts and crypto wallets | Designed |
 | 5.5 | Receive, Scan to pay, Add recipient | To do |
 | 5.7 | Cards: list, card detail, issue a card | Designed (light and dark) |
 | 5.1, 5.13 | Sign-in and onboarding, state patterns | To do |
@@ -68,13 +68,15 @@ Desktop: a 520 px panel centred over the current page with a dimmed overlay. Mob
 
 ## Transfer and Convert
 
-Both launcher entries open the same three-step flow; only the title and the button verb differ. Convert opens with a destination already chosen.
+Both launcher entries open the same three-step flow for moving value between anything the business holds: cash accounts and crypto wallet balances (ETH and USDC on Ethereum, APT on Aptos). Only the title and the button verb differ. Convert opens with a destination already chosen. Deep links: `#transfer`, `#convert`.
 
-1. **From and to.** Two radio lists of the business's own accounts. Accounts with a zero balance are left out of From. The account chosen in From is removed from To.
-2. **Amount.** The same linked amount inputs and quote as Send. The fee line names the percentage. Arrival is "In a few seconds".
-3. **Review.** One sentence, then rate, fee and both balances after the move. An info alert states that moving money between own accounts needs no approval, so there is no "confirm it's you" step and no approval path.
+1. **From and to.** From is a single row showing the current source and its available balance, with Change, which swaps the step for a full list. To is a radio list grouped under "Cash accounts" and "Crypto wallets". Each row shows the name or ticker and, on the second line, the wallet and the balance. Holdings with a zero balance are left out of From. The holding chosen in From is removed from To.
+2. **Amount.** The same linked amount inputs as Send. Decimal places follow the asset: 2 for currencies, USDC and APT, 4 for ETH (up to 8 when typed). The rate line always quotes the dearer unit first so the figure is readable ("1 ETH = US$2,857.21", never "1 USD = 0.00035 ETH"). The quote lists the conversion fee with its percentage, a network fee line that says there is none because the funds stay inside Vectant (shown only when crypto is involved), and arrival. For ETH and APT the expiry reads "Price held for 24 s"; for currencies and USDC it reads "Rate held".
+3. **Review.** One sentence, then price or rate, fee in the source asset, and both balances after the move. When either side is ETH or APT, an amber alert explains that the price moves: buying says the value will rise and fall and can be converted back at the price then; selling says buying back later may cost more or less. USDC does not show this alert. An info alert states that moving money between own accounts and wallets needs no approval, so there is no "confirm it's you" step.
 
-Result: the rising-bars success mark, the amount that arrived, both new balances, and "Make another" beside Done.
+Result: the rising-bars success mark, the amount that arrived, both new balances, the price obtained, and "Make another" beside Done.
+
+This flow never leaves Vectant, so it is not the irreversible on-chain send. Sending crypto to an outside address is a variant of Send (Wallet address tab) and carries the network and irreversibility warnings; that variant is still to design.
 
 ## Cards
 

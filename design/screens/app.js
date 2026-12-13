@@ -384,43 +384,74 @@
     return dialog(T('Issue a card', '发卡'), '<div class="dialog-body' + (S.still ? ' step' : '') + '">' + body + '</div>', '<div class="dialog-foot">' + foot + '</div>', 'full', { back: f.step > 1 && f.step < 5, step: Math.min(f.step, 4) });
   }
 
-  // ---------- Transfer and Convert between own accounts ----------
-  function xquote(f) { var rate = PER_USD[f.to] / PER_USD[f.from], fee = Math.round(f.amount * 0.1) / 100; return { rate: rate, fee: fee, gets: Math.max(0, (f.amount - fee) * rate) }; }
+  // ---------- Transfer and Convert between own accounts (cash and crypto) ----------
+  // One list of everything the business holds. perUsd = units of this asset per 1 USD.
+  function holdings() {
+    var cash = ACCOUNTS.map(function (a) { return { id: a.id, kind: 'cash', code: a.code, mark: a.flag, name: a.name, sub: a.place, num: NUM[a.id], perUsd: PER_USD[a.id], dp: 2, pre: PRE[a.id] }; });
+    var eth = function () { return T('Treasury wallet · Ethereum', '资金库钱包 · Ethereum'); }, apt = function () { return T('Aptos wallet · Aptos', 'Aptos 钱包 · Aptos'); };
+    return cash.concat([
+      { id: 'usdc', kind: 'crypto', stable: true, code: 'USDC', mark: 'USDC', name: function () { return 'USDC'; }, sub: eth, num: 250000, perUsd: 1, dp: 2 },
+      { id: 'eth', kind: 'crypto', code: 'ETH', mark: 'ETH', name: function () { return 'ETH'; }, sub: eth, num: 112.4, perUsd: 1 / 2857.2064, dp: 4 },
+      { id: 'apt', kind: 'crypto', code: 'APT', mark: 'APT', name: function () { return 'APT'; }, sub: apt, num: 1250, perUsd: 1 / 9, dp: 2 }
+    ]);
+  }
+  var hold = function (id) { return holdings().filter(function (h) { return h.id === id; })[0]; };
+  var money = function (h, n) { return h.kind === 'cash' ? h.pre + fmt(n, 2) : fmt(n, h.dp) + ' ' + h.code; };
+  var label = function (h) { return h.kind === 'cash' ? h.name() + ' · ' + h.code : h.code + ' · ' + h.sub().split(' · ')[0]; };
+  function rateLine(A, B) {   // always quote the dearer unit first, so the number is readable: "1 ETH = US$2,857.21"
+    var r = B.perUsd / A.perUsd; if (r < 1) { var x = A; A = B; B = x; r = 1 / r; }
+    return '1 ' + A.code + ' = ' + (B.kind === 'cash' ? B.pre + fmt(r, r >= 100 ? 2 : 4) : fmt(r, 4) + ' ' + B.code);
+  }
+  function xquote(f) {
+    var A = hold(f.from), B = hold(f.to), crypto = A.kind === 'crypto' || B.kind === 'crypto', pct = crypto ? 0.5 : 0.1, fee = f.amount * pct / 100;
+    return { pct: pct, fee: fee, gets: Math.max(0, (f.amount - fee) * B.perUsd / A.perUsd), crypto: crypto, volatile: (A.kind === 'crypto' && !A.stable) || (B.kind === 'crypto' && !B.stable) };
+  }
   function xfer() {
-    var f = S.flow, A = acct(f.from), B = acct(f.to), q = B ? xquote(f) : null, body, foot, title = f.kind === 'conv' ? T('Convert', '兑换') : T('Transfer', '转账');
-    var row = function (key, a) { return '<button class="pick" role="radio" data-pick="' + key + ':' + a.id + '" aria-checked="' + (f[key] === a.id) + '"><span class="flag">' + a.flag + '</span><span class="row-main"><span class="t-strong" style="display:block">' + a.name() + ' · ' + a.code + '</span><span class="t-small t-muted num" style="display:block">' + a.bal + '</span></span><span class="radio"></span></button>'; };
+    var f = S.flow, A = hold(f.from), B = f.to && hold(f.to), q = B ? xquote(f) : null, body, foot, conv = f.kind === 'conv', title = conv ? T('Convert', '兑换') : T('Transfer', '转账');
+    var row = function (key, h) { return '<button class="pick" role="radio" data-pick="' + key + ':' + h.id + '" aria-checked="' + (f[key] === h.id) + '"><span class="flag"' + (h.mark.length > 3 ? ' style="font-size:9px"' : '') + '>' + h.mark + '</span><span class="row-main"><span class="t-strong" style="display:block">' + (h.kind === 'cash' ? h.name() + ' · ' + h.code : h.code) + '</span><span class="t-small t-muted num" style="display:block">' + (h.kind === 'cash' ? '' : h.sub().split(' · ')[0] + ' · ') + money(h, h.num) + '</span></span><span class="radio"></span></button>'; };
+    var group = function (key, list) {
+      var cash = list.filter(function (h) { return h.kind === 'cash'; }), cr = list.filter(function (h) { return h.kind === 'crypto'; });
+      return '<div class="picks" role="radiogroup">' + (cash.length ? '<div class="t-caption t-muted">' + T('Cash accounts', '现金账户') + '</div>' + cash.map(function (h) { return row(key, h); }).join('') : '') + (cr.length ? '<div class="t-caption t-muted" style="margin-top:var(--space-2)">' + T('Crypto wallets', '加密钱包') + '</div>' + cr.map(function (h) { return row(key, h); }).join('') : '') + '</div>';
+    };
     if (f.step === 1) {
-      body = '<div class="stack"><h3 class="t-small t-strong">' + T('From', '转出账户') + '</h3><div class="picks" role="radiogroup" aria-label="' + T('From', '转出账户') + '">' + ACCOUNTS.filter(function (a) { return NUM[a.id] > 0; }).map(function (a) { return row('from', a); }).join('') + '</div></div>' +
-        '<div class="stack"><h3 class="t-small t-strong">' + T('To', '转入账户') + '</h3><div class="picks" role="radiogroup" aria-label="' + T('To', '转入账户') + '">' + ACCOUNTS.filter(function (a) { return a.id !== f.from; }).map(function (a) { return row('to', a); }).join('') + '</div><p class="t-small t-muted">' + T('Crypto wallets appear here too once the Convert screens for crypto are designed.', '加密钱包的兑换界面设计完成后也会显示在这里。') + '</p></div>';
-      foot = '<button class="btn btn-primary btn-lg" data-act="next"' + (B ? '' : ' disabled') + '>' + T('Continue', '继续') + '</button>';
+      body = (f.pickFrom ? '<div class="stack"><h3 class="t-small t-strong">' + T('From', '转出') + '</h3>' + group('from', holdings().filter(function (h) { return h.num > 0; })) + '</div>'
+        : '<div class="stack"><h3 class="t-small t-strong">' + T('From', '转出') + '</h3><button class="pick" data-act="pick-from"><span class="flag"' + (A.mark.length > 3 ? ' style="font-size:9px"' : '') + '>' + A.mark + '</span><span class="row-main"><span class="t-strong" style="display:block">' + label(A) + '</span><span class="t-small t-muted num" style="display:block">' + T('Available ', '可用余额 ') + money(A, A.num) + '</span></span><span class="t-small" style="color:var(--color-accent-text);font-weight:550">' + T('Change', '更改') + '</span></button></div>' +
+          '<div class="stack"><h3 class="t-small t-strong">' + T('To', '转入') + '</h3>' + group('to', holdings().filter(function (h) { return h.id !== f.from; })) + '</div>');
+      foot = f.pickFrom ? '' : '<button class="btn btn-primary btn-lg" data-act="next"' + (B ? '' : ' disabled') + '>' + T('Continue', '继续') + '</button>';
     } else if (f.step === 2) {
-      body = '<div class="amount"><label class="t-small t-muted" for="xamt">' + T('From ', '从 ') + A.name() + '</label><div class="amount-row"><input id="xamt" inputmode="decimal" autocomplete="off" value="' + fmt(f.amount) + '"><span class="currency-select"><span class="flag flag-sm">' + A.flag + '</span>' + A.code + '</span></div><span class="t-small num" id="xhelp"></span></div>' +
-        '<div class="swap-line">' + ic('convert', 'ico-16') + '<span class="num">1 ' + A.code + ' = ' + q.rate.toFixed(4) + ' ' + B.code + '</span></div>' +
-        '<div class="amount" style="background:var(--color-surface-sunken)"><span class="t-small t-muted">' + T('To ', '到 ') + B.name() + '</span><div class="amount-row"><span class="amt-lg" id="xgets" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis"></span><span class="currency-select"><span class="flag flag-sm">' + B.flag + '</span>' + B.code + '</span></div></div>' +
-        '<dl class="quote"><div><dt>' + T('Conversion fee (0.10%)', '兑换手续费（0.10%）') + '</dt><dd id="xfee"></dd></div><div><dt>' + T('Arrives', '预计到账') + '</dt><dd>' + T('In a few seconds', '几秒内') + '</dd></div><div class="quote-expiry">' + ic('clock', 'ico-16') + '<span>' + T('Rate held for 24 s', '汇率锁定 24 秒') + '</span><i></i></div></dl>';
+      var pill = function (h) { return '<span class="currency-select"><span class="flag flag-sm"' + (h.mark.length > 2 ? ' style="font-size:7px"' : '') + '>' + h.mark + '</span>' + h.code + '</span>'; };
+      body = '<div class="amount"><label class="t-small t-muted" for="xamt">' + T('From ', '从 ') + label(A) + '</label><div class="amount-row"><input id="xamt" inputmode="decimal" autocomplete="off" value="' + fmt(f.amount, A.dp) + '">' + pill(A) + '</div><span class="t-small num" id="xhelp"></span></div>' +
+        '<div class="swap-line">' + ic('convert', 'ico-16') + '<span class="num">' + rateLine(A, B) + '</span></div>' +
+        '<div class="amount" style="background:var(--color-surface-sunken)"><span class="t-small t-muted">' + T('To ', '到 ') + label(B) + '</span><div class="amount-row"><span class="amt-lg" id="xgets" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis"></span>' + pill(B) + '</div></div>' +
+        '<dl class="quote"><div><dt>' + T('Conversion fee (' + q.pct.toFixed(2) + '%)', '兑换手续费（' + q.pct.toFixed(2) + '%）') + '</dt><dd id="xfee"></dd></div>' +
+        (q.crypto ? '<div><dt>' + T('Network fee', '网络费') + '</dt><dd>' + T('None, it stays inside Vectant', '无，资金未离开 Vectant') + '</dd></div>' : '') +
+        '<div><dt>' + T('Arrives', '预计到账') + '</dt><dd>' + T('In a few seconds', '几秒内') + '</dd></div><div class="quote-expiry">' + ic('clock', 'ico-16') + '<span>' + (q.volatile ? T('Price held for 24 s', '价格锁定 24 秒') : T('Rate held for 24 s', '汇率锁定 24 秒')) + '</span><i></i></div></dl>';
       foot = '<button class="btn btn-primary btn-lg" data-act="next" id="xnext">' + T('Review', '核对') + '</button>';
     } else if (f.step === 3) {
-      body = '<p class="summary">' + T('You\'re moving <b class="num">' + PRE[f.from] + fmt(f.amount) + '</b> from <b>' + A.name() + '</b> to <b>' + B.name() + '</b>. <b class="num">' + PRE[f.to] + fmt(q.gets) + '</b> arrives in a few seconds.', '您将从<b>' + A.name() + '</b>向<b>' + B.name() + '</b>转入 <b class="num">' + PRE[f.from] + fmt(f.amount) + '</b>，<b class="num">' + PRE[f.to] + fmt(q.gets) + '</b> 将在几秒内到账。') + '</p>' +
-        '<dl class="kv"><div><dt>' + T('Exchange rate', '汇率') + '</dt><dd>1 ' + A.code + ' = ' + q.rate.toFixed(4) + ' ' + B.code + '</dd></div><div><dt>' + T('Conversion fee', '兑换手续费') + '</dt><dd>' + PRE[f.from] + fmt(q.fee) + '</dd></div><div><dt>' + A.name() + T(' after', ' 转出后余额') + '</dt><dd>' + PRE[f.from] + fmt(NUM[f.from] - f.amount) + '</dd></div><div><dt>' + B.name() + T(' after', ' 转入后余额') + '</dt><dd>' + PRE[f.to] + fmt(NUM[f.to] + q.gets) + '</dd></div></dl>' +
-        '<div class="alert alert-info">' + ic('check') + '<div>' + T('Moving money between your own accounts doesn\'t need approval.', '自有账户之间的转账无需审批。') + '</div></div>';
-      foot = '<button class="btn btn-primary btn-lg" data-act="next">' + (f.kind === 'conv' ? T('Convert ', '兑换 ') : T('Transfer ', '转账 ')) + PRE[f.from] + fmt(f.amount) + '</button>';
+      var volCoin = (B.kind === 'crypto' && !B.stable) ? B : (A.kind === 'crypto' && !A.stable) ? A : null;
+      body = '<p class="summary">' + T('You\'re converting <b class="num">' + money(A, f.amount) + '</b> from <b>' + label(A) + '</b> into <b class="num">' + money(B, q.gets) + '</b> in <b>' + label(B) + '</b>. It arrives in a few seconds.', '您将把<b>' + label(A) + '</b>中的 <b class="num">' + money(A, f.amount) + '</b> 兑换为 <b class="num">' + money(B, q.gets) + '</b>，转入<b>' + label(B) + '</b>，几秒内到账。') + '</p>' +
+        '<dl class="kv"><div><dt>' + (q.volatile ? T('Price', '价格') : T('Exchange rate', '汇率')) + '</dt><dd>' + rateLine(A, B) + '</dd></div><div><dt>' + T('Conversion fee', '兑换手续费') + '</dt><dd>' + money(A, q.fee) + '</dd></div><div><dt>' + label(A) + T(' after', ' 兑换后') + '</dt><dd>' + money(A, A.num - f.amount) + '</dd></div><div><dt>' + label(B) + T(' after', ' 兑换后') + '</dt><dd>' + money(B, B.num + q.gets) + '</dd></div></dl>' +
+        (volCoin ? '<div class="alert alert-warning">' + ic('alert') + '<div><strong>' + T('The price of ' + volCoin.code + ' moves.', volCoin.code + ' 的价格会波动。') + '</strong> ' + (volCoin === B ? T('After this, the value of your ' + B.code + ' will rise and fall with the market. You can convert back at any time at the price then.', '兑换后，您持有的 ' + B.code + ' 价值将随市场涨跌。您可随时按当时价格换回。') : T('You\'re selling at the price shown. If you buy back later, the price may be different.', '您将按所示价格卖出。之后买回时价格可能不同。')) + '</div></div>' : '') +
+        '<div class="alert alert-info">' + ic('check') + '<div>' + T('Moving money between your own accounts and wallets doesn\'t need approval.', '自有账户与钱包之间的资金调拨无需审批。') + '</div></div>';
+      foot = '<button class="btn btn-primary btn-lg" data-act="next">' + (conv ? T('Convert ', '兑换 ') : T('Transfer ', '转账 ')) + money(A, f.amount) + '</button>';
     } else {
-      body = '<div class="result"><div class="result-mark">' + sym() + '</div><h3 class="t-h2">' + (f.kind === 'conv' ? T('Converted', '兑换完成') : T('Transfer complete', '转账完成')) + '</h3><p class="t-muted" style="max-width:40ch">' + T(PRE[f.to] + fmt(q.gets) + ' is now in ' + B.name() + '.', PRE[f.to] + fmt(q.gets) + ' 已转入' + B.name() + '。') + '</p></div>' +
-        '<dl class="kv card card-pad"><div><dt>' + A.name() + '</dt><dd>' + PRE[f.from] + fmt(NUM[f.from] - f.amount) + '</dd></div><div><dt>' + B.name() + '</dt><dd>' + PRE[f.to] + fmt(NUM[f.to] + q.gets) + '</dd></div></dl>';
-      foot = '<button class="btn btn-secondary btn-lg" data-act="xfer">' + T('Make another', '再转一笔') + '</button><button class="btn btn-primary btn-lg" data-act="close">' + T('Done', '完成') + '</button>';
+      body = '<div class="result"><div class="result-mark">' + sym() + '</div><h3 class="t-h2">' + (conv ? T('Converted', '兑换完成') : T('Transfer complete', '转账完成')) + '</h3><p class="t-muted" style="max-width:40ch">' + T(money(B, q.gets) + ' is now in ' + label(B) + '.', money(B, q.gets) + ' 已转入' + label(B) + '。') + '</p></div>' +
+        '<dl class="kv card card-pad"><div><dt>' + label(A) + '</dt><dd>' + money(A, A.num - f.amount) + '</dd></div><div><dt>' + label(B) + '</dt><dd>' + money(B, B.num + q.gets) + '</dd></div><div><dt>' + T('Price you got', '成交价格') + '</dt><dd>' + rateLine(A, B) + '</dd></div></dl>';
+      foot = '<button class="btn btn-secondary btn-lg" data-act="' + f.kind + '">' + T('Make another', '再来一笔') + '</button><button class="btn btn-primary btn-lg" data-act="close">' + T('Done', '完成') + '</button>';
     }
-    return dialog(title, '<div class="dialog-body' + (S.still ? ' step' : '') + '">' + body + '</div>', '<div class="dialog-foot">' + foot + '</div>', 'full', { back: f.step > 1 && f.step < 4, step: Math.min(f.step, 3), of: 3 });
+    return dialog(title, '<div class="dialog-body' + (S.still ? ' step' : '') + '">' + body + '</div>', foot ? '<div class="dialog-foot">' + foot + '</div>' : '', 'full', { back: (f.step > 1 && f.step < 4) || f.pickFrom, step: Math.min(f.step, 3), of: 3 });
   }
   function syncXfer() {
     var el = document.getElementById('xamt'); if (!el) return;
-    var f = S.flow, a = parseFloat(el.value.replace(/[^0-9.]/g, '')) || 0, over = a > NUM[f.from], help = document.getElementById('xhelp'), A = acct(f.from);
+    var f = S.flow, A = hold(f.from), B = hold(f.to), a = parseFloat(el.value.replace(/[^0-9.]/g, '')) || 0, over = a > A.num, help = document.getElementById('xhelp');
     f.amount = a; var q = xquote(f);
-    document.getElementById('xgets').textContent = fmt(q.gets);
-    document.getElementById('xfee').textContent = PRE[f.from] + fmt(q.fee);
-    help.textContent = over ? T('That\'s more than your available ', '超出可用余额 ') + A.bal : T('Available ', '可用余额 ') + A.bal;
+    document.getElementById('xgets').textContent = fmt(q.gets, B.dp);
+    document.getElementById('xfee').textContent = money(A, q.fee);
+    help.textContent = (over ? T('That\'s more than your available ', '超出可用余额 ') : T('Available ', '可用余额 ')) + money(A, A.num);
     help.style.color = over ? 'var(--color-negative)' : 'var(--color-text-muted)';
     document.getElementById('xnext').disabled = over || a <= 0;
   }
+  var XDEF = { usd: 25000, hkd: 100000, eur: 20000, usdc: 25000, eth: 5, apt: 500 };
 
   // ---------- render ----------
   function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
@@ -453,7 +484,7 @@
     if (t.dataset.period) { S.period = t.dataset.period; return renderShell(); }
     if (t.dataset.to) { S.flow.to = t.dataset.to; return renderOverlay(true); }
     if (t.dataset.card) { S.card = t.dataset.card; S.reveal = false; renderShell(); document.getElementById('content').scrollTop = 0; return; }
-    if (t.dataset.pick) { var kv = t.dataset.pick.split(':'); S.flow[kv[0]] = kv[1]; if (kv[0] === 'from' && S.flow.to === kv[1]) S.flow.to = null; return renderOverlay(true); }
+    if (t.dataset.pick) { var kv = t.dataset.pick.split(':'); S.flow[kv[0]] = kv[1]; if (kv[0] === 'from' && S.overlay === 'xfer') { if (S.flow.to === kv[1]) S.flow.to = null; S.flow.amount = XDEF[kv[1]]; S.flow.pickFrom = false; } return renderOverlay(true); }
     var a = t.dataset.act, f = S.flow;
     if (a === 'close-bg') { if (e.target !== t) return; a = 'close'; }
     if (a === 'toast') toast(t.dataset.msg);
@@ -469,10 +500,11 @@
     else if (a === 'flow') { S.flow = { step: 1, to: null, amount: 12480 }; S.overlay = 'flow'; renderOverlay(true); }
     else if (a === 'close') { S.overlay = null; S.flow = null; renderOverlay(); }
     else if (a === 'next') { f.step += 1; renderOverlay(true); }
-    else if (a === 'back') { f.step -= 1; renderOverlay(true); }
+    else if (a === 'back') { if (f.pickFrom) f.pickFrom = false; else f.step -= 1; renderOverlay(true); }
     else if (a === 'retry') { f.step = 3; renderOverlay(true); }
     else if (a === 'issue') { S.flow = { step: 1, holder: null, type: 'virtual', fund: 'usdc', limit: 2000 }; S.overlay = 'issue'; renderOverlay(true); }
-    else if (a === 'xfer' || a === 'conv') { S.flow = { step: 1, kind: a, from: 'usd', to: a === 'conv' ? 'hkd' : null, amount: 25000 }; S.overlay = 'xfer'; renderOverlay(true); }
+    else if (a === 'xfer' || a === 'conv') { S.flow = { step: 1, kind: a, from: 'usd', to: a === 'conv' ? 'eth' : null, amount: 25000 }; S.overlay = 'xfer'; renderOverlay(true); }
+    else if (a === 'pick-from') { f.pickFrom = true; renderOverlay(true); }
     else if (a === 'cards-back') { S.card = null; S.reveal = false; renderShell(); }
     else if (a === 'reveal') { S.reveal = !S.reveal; renderShell(); if (S.reveal) toast(T('Confirmed with passkey (prototype)', '已通过通行密钥确认（原型）')); }
     else if (a === 'freeze') { var c = CARDS.filter(function (x) { return x.id === S.card; })[0]; c.frozen = !c.frozen; S.reveal = false; renderShell(); toast(c.frozen ? T('Card frozen. New payments will be declined.', '卡片已冻结，新的交易将被拒绝。') : T('Card unfrozen', '卡片已解冻')); }
@@ -492,6 +524,7 @@
 
   var h = location.hash.slice(1);
   if (h === 'send') { S.flow = { step: 1, to: null, amount: 12480 }; S.overlay = 'flow'; }
+  else if (h === 'convert') { S.flow = { step: 1, kind: 'conv', from: 'usd', to: 'eth', amount: 25000 }; S.overlay = 'xfer'; }
   else if (h === 'transfer') { S.flow = { step: 1, kind: 'xfer', from: 'usd', to: null, amount: 25000 }; S.overlay = 'xfer'; }
   else if (h === 'issue-card') { S.route = 'cards'; S.flow = { step: 1, holder: null, type: 'virtual', fund: 'usdc', limit: 2000 }; S.overlay = 'issue'; }
   else if (h) S.route = h;

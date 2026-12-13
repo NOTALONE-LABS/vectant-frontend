@@ -61,4 +61,4 @@ The logo is confirmed. The rest are recommendations until the founder confirms t
 | 3 | Remaining P1 screens: sign-in and onboarding, account and wallet detail, the other Move money variants (Transfer, Convert, Receive, Scan to pay, Add recipient), Home first run, state patterns | Not started |
 | 4 | P2 and P3 areas: Payments, Earn, Borrow, Trade, Team, Settings. Flow for simple trade | Not started |
 
-The original brief is in `docs/DESIGN_BRIEF.md`.
+The design brief is in `docs/DESIGN_BRIEF.md`. The founder's original product brief is in `docs/ORIGINAL_BRIEF.md`.
