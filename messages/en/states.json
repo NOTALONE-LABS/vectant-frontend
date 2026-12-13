@@ -11,7 +11,9 @@
     "not_pending": "This was already decided by someone else.",
     "invalid_code": "That code didn't work. Try again.",
     "not_cancellable": "This can't be cancelled any more.",
-    "unknown": "Something went wrong on our side. Try again in a moment."
+    "unknown": "Something went wrong on our side. Try again in a moment.",
+    "invalid_currency": "That currency isn't available yet.",
+    "already_open": "You already have an account in this currency."
   },
   "restrictedTitle": "Not available to your role",
   "restrictedBody": "Ask an admin if you need access.",

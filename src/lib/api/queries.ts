@@ -4,6 +4,7 @@ import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClie
 import { useLocale } from "use-intl";
 import { api } from "./client";
 import type {
+  AccountProduct,
   AttentionItem, BalanceSummary, CashAccount, Cashflow, CashflowPeriod, Holding, Listed, Me, Member, Notification, Page,
   Quote, QuoteRequest, Rates, Recipient, Role, SendRequest, Transaction, TransactionQuery, TransferRequest, Wallet,
 } from "./types";
@@ -47,7 +48,8 @@ export const useHoldings = () => useApiQuery<{ items: Holding[] }>(["holdings"],
 /* ---------------------------------------------------------------- accounts and wallets */
 export const useCashAccounts = () => useApiQuery<Listed<CashAccount>>(["accounts"], "/accounts");
 export const useCashAccount = (id: string) => useApiQuery<CashAccount>(["accounts", id], `/accounts/${id}`);
-export const useOpenAccount = () => useApiMutation((body: { currency: string }) => api.post<CashAccount>("/accounts", body));
+export const useAccountProducts = () => useApiQuery<{ items: AccountProduct[] }>(["account-products"], "/accounts/products");
+export const useOpenAccount = () => useApiMutation((body: { currency: string; name?: string }) => api.post<CashAccount>("/accounts", body));
 export const useWallets = () => useApiQuery<Listed<Wallet>>(["wallets"], "/wallets");
 export const useWallet = (id: string) => useApiQuery<Wallet>(["wallets", id], `/wallets/${id}`);
 export const useCreateWallet = () => useApiMutation((body: { chain: string; name: string }) => api.post<Wallet>("/wallets", body));

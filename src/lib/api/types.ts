@@ -80,6 +80,22 @@ export interface CashAccount {
   rails: { name: string; details: AccountDetail[] }[];
 }
 
+export type Region = "americas" | "europe" | "middle_east" | "asia_pacific" | "africa";
+
+/** A named virtual account the business can open (`GET /accounts/products`). */
+export interface AccountProduct {
+  currency: string;
+  region: Region;
+  jurisdiction: { code: string; name: string };
+  /** Each rail lists the detail fields a payer will be given. */
+  rails: { name: string; fields: string[] }[];
+  /** Typical time to issue the details, e.g. "About 1 business day". */
+  eta: string;
+  available: boolean;
+  /** True when the business already has an account in this currency. */
+  opened: boolean;
+}
+
 export interface Holding {
   /** Unique across the business: the account id for cash, `${walletId}:${asset}` for crypto. */
   id: string;

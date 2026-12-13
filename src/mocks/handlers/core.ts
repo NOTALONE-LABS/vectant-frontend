@@ -1,4 +1,5 @@
 import Decimal from "decimal.js";
+import { ACCOUNT_PRODUCTS, productFor } from "../db/account-products";
 import { http, HttpResponse } from "msw";
 import type { CashflowPeriod, QuoteRequest, SendRequest, TransactionKind, TransactionStatus, TransferRequest } from "@/lib/api/types";
 import * as db from "../db/core";
@@ -46,21 +47,31 @@ export const coreHandlers = [
     const total = items.reduce((acc, a) => acc.plus(db.toUsd(a.balance)), new Decimal(0));
     return { items, total: { amount: total.toFixed(2), asset: db.REPORTING } };
   })),
+  http.get(route("/accounts/products"), handle(({ lang }) => {
+    const opened = new Set(db.bank().accounts.map((a) => a.currency));
+    return { items: localise(ACCOUNT_PRODUCTS.map((p) => ({ ...p, available: true, opened: opened.has(p.currency) })), lang) };
+  })),
   http.get(route("/accounts/:id"), handle(({ params, lang }) => {
     const a = db.bank().accounts.find((x) => x.id === params.id);
     if (!a) throw new db.MockError(404, "not_found");
     return db.viewAccount(a, lang);
   })),
   http.post(route("/accounts"), handle(async ({ request, lang }) => {
-    const { currency } = (await request.json()) as { currency: string; name?: string };
-    const places: Record<string, [string, ReturnType<typeof T>]> = {
-      USD: ["US", T("United States", "美国")], HKD: ["HK", T("Hong Kong", "中国香港")], EUR: ["EU", T("Lithuania", "立陶宛")],
-      SGD: ["SG", T("Singapore", "新加坡")], GBP: ["GB", T("United Kingdom", "英国")],
-    };
-    const [code, name] = places[currency] ?? ["US", T("United States", "美国")];
+    const { currency, name } = (await request.json()) as { currency: string; name?: string };
+    const product = productFor(currency);
+    if (!product) throw new db.MockError(400, "invalid_currency");
+    if (db.bank().accounts.some((a) => a.currency === currency)) throw new db.MockError(409, "already_open");
+    const pending = T("Issued when the account opens", "账户开通后提供");
     const row: db.AccountRow = {
-      id: newId("acc"), name: T(`${currency} account`, `${currency} 账户`), currency, jurisdiction: { code, name }, balance: "0", status: "pending",
-      rails: [{ name: T("Local transfers", "本地转账"), details: [{ label: T("Account holder", "账户名称"), value: db.BUSINESSES[0].name, copy: true }, { label: T("Account number", "账号"), value: T("Ready in about 1 business day", "约 1 个工作日内开通") as unknown as string }] }],
+      id: newId("acc"),
+      name: name ? T(name, name) : T(`${currency} account`, `${currency} 账户`),
+      currency, jurisdiction: product.jurisdiction, balance: "0", status: "pending",
+      rails: product.rails.map((r) => ({
+        name: r.name,
+        details: r.fields.map((label, i) => (i === 0 && label.en === "Account holder"
+          ? { label, value: db.BUSINESSES[0].name, copy: true }
+          : { label, value: pending as unknown as string })),
+      })),
     };
     db.bank().accounts.push(row);
     db.saveBank();

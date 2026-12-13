@@ -11,7 +11,9 @@
     "not_pending": "此事项已由他人处理。",
     "invalid_code": "验证码无效，请重试。",
     "not_cancellable": "此操作已无法取消。",
-    "unknown": "系统出现问题，请稍后重试。"
+    "unknown": "系统出现问题，请稍后重试。",
+    "invalid_currency": "暂不支持该币种。",
+    "already_open": "你已开通该币种账户。"
   },
   "restrictedTitle": "您的角色无法使用此功能",
   "restrictedBody": "如需访问权限，请联系管理员。",

@@ -23,7 +23,7 @@ export function Switch({ checked, onCheckedChange, label, hint, disabled }: { ch
         disabled={disabled}
         className="relative h-6 w-10 shrink-0 rounded-full bg-border-strong transition-colors duration-base data-[state=checked]:bg-accent disabled:opacity-60"
       >
-        <RadixSwitch.Thumb className="block size-5 translate-x-0.5 rounded-full bg-white shadow-sm transition-transform duration-base data-[state=checked]:translate-x-[18px] rtl:data-[state=checked]:-translate-x-[18px]" />
+        <RadixSwitch.Thumb className="block size-5 translate-x-0.5 rounded-full bg-[#fff] shadow-sm transition-transform duration-base data-[state=checked]:translate-x-[18px] rtl:data-[state=checked]:-translate-x-[18px]" />
       </RadixSwitch.Root>
     </div>
   );
@@ -40,7 +40,7 @@ export function Checkbox({ checked, onCheckedChange, label, hint }: { checked: b
         className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-xs border-[1.5px] border-border-strong bg-surface data-[state=checked]:border-accent data-[state=checked]:bg-accent"
       >
         <RadixCheckbox.Indicator>
-          <Check className="size-3.5 text-accent-foreground" strokeWidth={2.5} />
+          <Check className="size-[14px] text-accent-foreground" strokeWidth={2.5} />
         </RadixCheckbox.Indicator>
       </RadixCheckbox.Root>
       <label htmlFor={id} className="cursor-pointer">
@@ -79,7 +79,7 @@ export function Segmented<V extends string>({ value, onChange, options, label }:
           type="button"
           aria-pressed={o.value === value}
           onClick={() => onChange(o.value)}
-          className="h-7 whitespace-nowrap rounded-[5px] px-2.5 text-body-small font-medium text-text-muted aria-pressed:bg-surface-sunken aria-pressed:text-text"
+          className="h-[28px] whitespace-nowrap rounded-[5px] px-[10px] text-body-small font-medium text-text-muted aria-pressed:bg-surface-sunken aria-pressed:text-text"
         >
           {o.label}
         </button>

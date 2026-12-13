@@ -71,7 +71,7 @@ export function PickCard({ checked, onSelect, title, detail, lead, end, tabIndex
       )}
     >
       <span aria-hidden="true" className={cn("grid size-5 shrink-0 place-items-center rounded-full border-[1.5px]", checked ? "border-accent" : "border-border-strong")}>
-        {checked && <span className="size-2.5 rounded-full bg-accent" />}
+        {checked && <span className="size-[10px] rounded-full bg-accent" />}
       </span>
       {lead}
       <span className="min-w-0 flex-1">

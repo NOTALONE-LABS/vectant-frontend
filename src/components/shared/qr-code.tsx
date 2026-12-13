@@ -13,7 +13,7 @@ export function QrCode({ value, size = 184, label }: { value: string; size?: num
     return { d, n };
   }, [value]);
   return (
-    <span className="inline-grid rounded-lg bg-white p-3">
+    <span className="inline-grid rounded-lg bg-[#fff] p-3">
       <svg viewBox={`0 0 ${path.n} ${path.n}`} width={size} height={size} role="img" aria-label={label} shapeRendering="crispEdges">
         <path d={path.d} fill="#0b0f14" />
       </svg>

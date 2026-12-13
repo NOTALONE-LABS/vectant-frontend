@@ -28,7 +28,7 @@ export function FieldShell({ label, hint, error, optional, id, children, classNa
       {children}
       {error ? (
         <p id={`${id}-msg`} className="flex items-start gap-1.5 text-body-small text-negative">
-          <CircleAlert className="mt-0.5 size-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          <CircleAlert className="mt-0.5 size-[14px] shrink-0" strokeWidth={1.5} aria-hidden="true" />
           {error}
         </p>
       ) : hint ? (
@@ -59,7 +59,7 @@ export function TextField({ label, hint, error, optional, mono, leading, trailin
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? `${id}-msg` : undefined}
-          className={cn(inputClass, "h-[44px]", mono && "font-mono text-mono tracking-wide", leading && "ps-9", trailing && "pe-11")}
+          className={cn(inputClass, "h-[44px]", mono && "font-mono text-mono tracking-wide", leading && "ps-[36px]!", trailing && "pe-[44px]!")}
           {...props}
         />
         {trailing && <span className="absolute end-1">{trailing}</span>}
@@ -101,7 +101,7 @@ export function TextareaField({ label, hint, error, optional, className, ...prop
   const id = useId();
   return (
     <FieldShell label={label} hint={hint} error={error} optional={optional} id={id} className={className}>
-      <textarea id={id} aria-invalid={error ? true : undefined} className={cn(inputClass, "min-h-24 py-2.5")} {...props} />
+      <textarea id={id} aria-invalid={error ? true : undefined} className={cn(inputClass, "min-h-24 py-[10px]")} {...props} />
     </FieldShell>
   );
 }
@@ -117,7 +117,7 @@ export function FilterSelect({ label, options, className, ...props }: Omit<Selec
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-text-muted" strokeWidth={1.5} aria-hidden="true" />
+      <ChevronDown className="pointer-events-none absolute end-[10px] top-1/2 size-4 -translate-y-1/2 text-text-muted" strokeWidth={1.5} aria-hidden="true" />
     </div>
   );
 }

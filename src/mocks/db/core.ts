@@ -97,6 +97,7 @@ export const ROLE_LABEL: Record<Role, Text> = {
 /** US dollars per unit. */
 export const RATES: Record<string, string> = {
   USD: "1", HKD: "0.128200", EUR: "1.051303", SGD: "0.745101", GBP: "1.2640", AUD: "0.6550", CNY: "0.1375", JPY: "0.006650",
+  AED: "0.272294", PHP: "0.017150", NGN: "0.000648", KES: "0.007740", GHS: "0.064500", THB: "0.029300", MYR: "0.224000", IDR: "0.0000615", VND: "0.0000394",
   USDC: "1", ETH: "2857.21", APT: "9",
 };
 export const toUsd = (money: Money) => new Decimal(money.amount).mul(RATES[money.asset] ?? 1);

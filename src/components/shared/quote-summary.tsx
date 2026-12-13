@@ -39,7 +39,7 @@ export function ExpiryBar({ expiresAt, priceMoves }: { expiresAt: string; priceM
   return (
     <div className="grid gap-1.5">
       <p className={cn("flex items-center gap-1.5 text-caption", ending ? "text-warning" : "text-text-muted")}>
-        <Clock className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+        <Clock className="size-[14px]" strokeWidth={1.5} aria-hidden="true" />
         {left === 0 ? t("refreshing") : priceMoves ? t("priceHeld", { seconds: left }) : t("rateHeld")}
       </p>
       <div className="h-0.5 overflow-hidden rounded-full bg-border" aria-hidden="true">

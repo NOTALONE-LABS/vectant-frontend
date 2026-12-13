@@ -54,7 +54,7 @@ export function FlowPanel({ open, onOpenChange, title, step, steps, onBack, foot
               "md:h-auto md:max-h-[min(860px,100%)] md:max-w-flow md:animate-rise md:rounded-2xl md:border",
             )}
           >
-            <span aria-hidden="true" className="mx-auto mt-2 block h-1 w-9 rounded-full bg-border-strong md:hidden" />
+            <span aria-hidden="true" className="mx-auto mt-2 block h-1 w-[36px] rounded-full bg-border-strong md:hidden" />
             <div className="flex items-center gap-2 px-3 pt-3">
               <IconButton aria-label={t("back")} onClick={onBack} className={cn(!onBack && "invisible")} tabIndex={onBack ? 0 : -1}>
                 <ChevronLeft strokeWidth={1.5} />
