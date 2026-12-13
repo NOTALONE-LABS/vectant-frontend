@@ -19,6 +19,9 @@
 8. **Home: Borrowed is outside the split bar.** It is a liability, so it is shown as a negative figure beside Cash, Crypto and Invested, and is not a segment of the proportional bar.
 9. **Scope of this delivery.** Brand, tokens, a first set of components, the app shell, Home, Accounts and the Send flow. The brief asks for a pause for feedback here; the remaining screens, the full component library and the other flows follow (see `README.md`).
 
+10. **Help and chat are additions.** The brief has no help area. The founder asked for one, so Help is reachable from the top bar, the workspace menu and the More sheet, and chat opens from Help and from failure screens. Neither is in the main navigation.
+11. **ETH and APT do not convert straight to cash.** This follows the founder's rule that only stablecoins convert to and from cash. The flow hides those destinations and tells the user to convert to USDC first. If the product should instead do both steps in one go, the flow needs one extra line in the quote and no other change.
+
 ## Open product questions that affect design
 
 1. Which jurisdictions and currencies launch first? This sets the account-details layouts (IBAN, routing and account number, FPS, and so on) and the flags needed.
@@ -26,4 +29,6 @@
 3. Which card scheme and issuer will the physical card use? Their brand rules set the size and position of the scheme mark, and whether a numberless metal card is available.
 4. Reporting currency default: USD, or chosen at onboarding?
 5. Is there a preferred Chinese name or transliteration for Vectant, or does the Latin wordmark stand alone in Chinese contexts?
-6. Tailwind version (v3 or v4)? The preset is written for v3; v4 needs an `@theme` mapping of the same variables.
+6. Who answers chat: an AI assistant first with hand-over to staff (as designed), or staff only? What are the real support hours and reply times? The design shows "under 2 minutes" as a placeholder.
+7. Should converting ETH or APT to cash be one step for the user (chained through USDC automatically), or two as designed?
+8. Tailwind version (v3 or v4)? The preset is written for v3; v4 needs an `@theme` mapping of the same variables.

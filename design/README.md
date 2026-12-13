@@ -56,7 +56,7 @@ The logo is confirmed. The rest are recommendations until the founder confirms t
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Brand directions, logo assets, tokens, foundations, first core components, card face | Done |
-| 2 | App shell (5.2), Home, Accounts overview, Send money flow, Transfer and Convert, Cards (list, detail, issue a card) | Done, awaiting feedback |
+| 2 | App shell (5.2), Home, Accounts overview, Send money flow, Transfer and Convert (cash and crypto), Cards (list, detail, issue a card), Help centre and support chat | Done, awaiting feedback |
 | 2b | Full component library (brief section 6) with all states; remaining shell pieces (command palette, notifications, business switcher) | Not started |
 | 3 | Remaining P1 screens: sign-in and onboarding, account and wallet detail, the other Move money variants (Transfer, Convert, Receive, Scan to pay, Add recipient), Home first run, state patterns | Not started |
 | 4 | P2 and P3 areas: Payments, Earn, Borrow, Trade, Team, Settings. Flow for simple trade | Not started |

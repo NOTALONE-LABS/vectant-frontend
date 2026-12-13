@@ -38,6 +38,11 @@
     globe: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.700 2.500 14.300 0 17M12 3.500c-2.500 2.700-2.500 14.300 0 17"/>',
     moon: '<path d="M19.500 14A8 8 0 0 1 10 4.500a8 8 0 1 0 9.500 9.500Z"/>',
     logout: '<path d="M14 4.500h3.500a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14M10 8l-4 4 4 4M6 12h9"/>',
+    help: '<circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.500a2.400 2.400 0 1 1 3.500 2.100c-.8.500-1.200 1-1.200 1.900M12 16.700v.1"/>',
+    chat: '<path d="M4 6.500A2.500 2.500 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v8a2.500 2.500 0 0 1-2.500 2.500H10l-4.500 3.500V17A2.500 2.500 0 0 1 4 14.500v-8Z"/>',
+    mail: '<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 5.500 7.500-5.500"/>',
+    up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    book: '<path d="M5 4.500h10.500A2.500 2.500 0 0 1 18 7v13H7.500A2.500 2.500 0 0 1 5 17.500v-13ZM5 17.500A2.500 2.500 0 0 1 7.500 15H18"/>',
     lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     eye: '<path d="M2.500 12s3.500-6.500 9.500-6.500 9.500 6.500 9.500 6.500-3.500 6.500-9.500 6.500S2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.500"/>',
     snow: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/>',
@@ -92,7 +97,7 @@
       { id: 'borrow', icon: 'borrow', label: function () { return T('Borrow', '借贷'); } },
       { id: 'trade', icon: 'trade', label: function () { return T('Trade', '交易'); } } ] }
   ];
-  var navLabel = function (id) { var r; NAV.forEach(function (g) { g.items.forEach(function (i) { if (i.id === id) r = i.label(); }); }); return r || (id === 'team' ? T('Team', '团队') : T('Settings', '设置')); };
+  var navLabel = function (id) { var r; NAV.forEach(function (g) { g.items.forEach(function (i) { if (i.id === id) r = i.label(); }); }); return r || (id === 'team' ? T('Team', '团队') : id === 'help' ? T('Help', '帮助') : T('Settings', '设置')); };
 
   var TABLET = window.matchMedia('(max-width: 1023px)');
   function shell() {
@@ -104,7 +109,8 @@
     var menu = !S.menu ? '' : '<div class="menu" role="menu">' +
       '<button class="nav-item" role="menuitem" data-act="toast" data-msg="' + T('Business switcher comes with the shell detail screens', '企业切换器将在后续界面中提供') + '">' + ic('updown') + T('Switch business', '切换企业') + '</button><hr>' +
       '<button class="nav-item" role="menuitem" data-go="team">' + ic('users') + T('Team', '团队') + '</button>' +
-      '<button class="nav-item" role="menuitem" data-go="settings">' + ic('settings') + T('Settings', '设置') + '</button><hr>' +
+      '<button class="nav-item" role="menuitem" data-go="settings">' + ic('settings') + T('Settings', '设置') + '</button>' +
+      '<button class="nav-item" role="menuitem" data-go="help">' + ic('help') + T('Help', '帮助') + '</button><hr>' +
       '<button class="nav-item" role="menuitem" data-act="lang">' + ic('globe') + T('Language', '语言') + '<small>' + T('English', '简体中文') + '</small></button>' +
       '<button class="nav-item" role="menuitem" data-act="theme">' + ic('moon') + T('Theme', '主题') + '<small>' + (isDark() ? T('Dark', '深色') : T('Light', '浅色')) + '</small></button><hr>' +
       '<button class="nav-item" role="menuitem" data-act="toast" data-msg="' + T('Signed out (prototype)', '已退出（原型）') + '">' + ic('logout') + T('Sign out', '退出登录') + '</button></div>';
@@ -124,6 +130,7 @@
           (S.collapsed && !narrow ? '<button class="ibtn collapse-hint" data-act="collapse" aria-label="' + T('Expand sidebar', '展开侧边栏') + '">' + ic('panel') + '</button>' : '') +
           '<button class="search" data-act="toast" data-msg="' + T('Command palette is designed in the next round', '命令面板将在下一轮设计') + '">' + ic('search', 'ico-16') + '<span>' + T('Search or jump to', '搜索或跳转') + '</span><kbd>⌘K</kbd></button>' +
           '<div class="top-end"><button class="ibtn m-only" aria-label="' + T('Search', '搜索') + '" data-act="toast" data-msg="' + T('Search is designed in the next round', '搜索将在下一轮设计') + '">' + ic('search') + '</button>' +
+          '<button class="ibtn" data-go="help" aria-label="' + T('Help', '帮助') + '" title="' + T('Help', '帮助') + '">' + ic('help') + '</button>' +
           '<button class="ibtn" aria-label="' + T('Notifications, 3 new', '通知，3 条新消息') + '" data-act="toast" data-msg="' + T('Notifications panel is designed in the next round', '通知面板将在下一轮设计') + '">' + ic('bell') + '<span class="dot"></span></button></div>' +
         '</header>' +
         '<main class="content" id="content"><div class="content-in">' + page() + '</div></main>' +
@@ -139,6 +146,7 @@
     if (S.route === 'home') return home();
     if (S.route === 'accounts') return accounts();
     if (S.route === 'cards') return S.card ? cardDetail() : cards();
+    if (S.route === 'help') return help();
     return '<div class="card placeholder"><div class="row-icon acc" style="width:56px;height:56px">' + ic('clock', 'ico-24') + '</div><h1 class="t-h2">' + navLabel(S.route) + '</h1><p class="t-muted" style="max-width:44ch">' +
       T('This area is designed in a later phase. Home, Accounts and Move money are ready to review.', '此模块将在后续阶段设计。首页、账户和转账付款已可预览。') + '</p><button class="btn btn-secondary" data-go="home">' + T('Back to Home', '返回首页') + '</button></div>';
   }
@@ -232,7 +240,7 @@
     return dialog(T('Move money', '转账付款'), '<div class="launch">' + items + '</div>', '', 'dialog-sm');
   }
   function moreSheet() {
-    var items = [['payments', 'swap'], ['earn', 'earn'], ['borrow', 'borrow'], ['trade', 'trade'], ['team', 'users'], ['settings', 'settings']].map(function (i) {
+    var items = [['payments', 'swap'], ['earn', 'earn'], ['borrow', 'borrow'], ['trade', 'trade'], ['team', 'users'], ['settings', 'settings'], ['help', 'help']].map(function (i) {
       return '<button class="row row-btn" data-go="' + i[0] + '"><span class="row-icon">' + ic(i[1]) + '</span><span class="row-main"><span class="t-strong">' + navLabel(i[0]) + '</span></span>' + (i[0] === 'payments' ? '<span class="badge">2</span>' : '') + ic('right', 'ico-16') + '</button>';
     }).join('');
     return dialog(T('More', '更多'), '<div class="launch">' + items + '</div>', '', 'dialog-sm');
@@ -278,7 +286,8 @@
       title = T('Send money', '付款');
       if (failed) {
         body = '<div class="result"><div class="result-mark neg">' + ic('x', 'ico-24') + '</div><h3 class="t-h2">' + T('Payment failed', '付款失败') + '</h3><p class="t-muted" style="max-width:40ch">' + T('We couldn\'t send US$' + fmt(f.amount) + ' to ' + to.name + '. No money has left your account.', '未能向 ' + to.name + ' 支付 US$' + fmt(f.amount) + '。您的账户未被扣款。') + '</p></div>' +
-          '<div class="alert alert-negative">' + ic('alert') + '<div>' + T('The recipient\'s bank didn\'t accept the account details. Check them with the recipient and try again.', '收款银行未接受该账户信息。请与收款人核对后重试。') + ' <span class="t-mono t-muted">VT-8842-1907</span></div></div>';
+          '<div class="alert alert-negative">' + ic('alert') + '<div>' + T('The recipient\'s bank didn\'t accept the account details. Check them with the recipient and try again.', '收款银行未接受该账户信息。请与收款人核对后重试。') + ' <span class="t-mono t-muted">VT-8842-1907</span></div></div>' +
+          '<button class="btn btn-ghost" data-act="chat" data-ctx="failed">' + ic('chat', 'ico-16') + T('Get help with this payment', '就这笔付款寻求帮助') + '</button>';
         foot = '<button class="btn btn-secondary btn-lg" data-act="close">' + T('Close', '关闭') + '</button><button class="btn btn-primary btn-lg" data-act="retry">' + T('Try again', '重试') + '</button>';
       } else if (needs) {
         body = '<div class="result"><div class="result-mark warn">' + ic('clock', 'ico-24') + '</div><h3 class="t-h2">' + T('Sent for approval', '已提交审批') + '</h3><p class="t-muted" style="max-width:40ch">' + T('US$' + fmt(f.amount) + ' to ' + to.name + ' will go out as soon as one more person in Finance approves it.', '向 ' + to.name + ' 支付的 US$' + fmt(f.amount) + ' 将在财务团队再有 1 人批准后发出。') + '</p></div>' +
@@ -395,6 +404,9 @@
       { id: 'apt', kind: 'crypto', code: 'APT', mark: 'APT', name: function () { return 'APT'; }, sub: apt, num: 1250, perUsd: 1 / 9, dp: 2 }
     ]);
   }
+  // What can convert into what. Cash to cash always (it settles over stablecoin rails in the background; the user never sees that).
+  // Cash and stablecoins both ways. Crypto to crypto always. Other crypto (ETH, APT) does not convert straight to cash.
+  var canConvert = function (A, B) { if (A.id === B.id) return false; if (A.kind === 'cash' && B.kind === 'cash') return true; if (A.kind === 'crypto' && B.kind === 'crypto') return true; return !!(A.kind === 'crypto' ? A.stable : B.stable); };
   var hold = function (id) { return holdings().filter(function (h) { return h.id === id; })[0]; };
   var money = function (h, n) { return h.kind === 'cash' ? h.pre + fmt(n, 2) : fmt(n, h.dp) + ' ' + h.code; };
   var label = function (h) { return h.kind === 'cash' ? h.name() + ' · ' + h.code : h.code + ' · ' + h.sub().split(' · ')[0]; };
@@ -416,7 +428,8 @@
     if (f.step === 1) {
       body = (f.pickFrom ? '<div class="stack"><h3 class="t-small t-strong">' + T('From', '转出') + '</h3>' + group('from', holdings().filter(function (h) { return h.num > 0; })) + '</div>'
         : '<div class="stack"><h3 class="t-small t-strong">' + T('From', '转出') + '</h3><button class="pick" data-act="pick-from"><span class="flag"' + (A.mark.length > 3 ? ' style="font-size:9px"' : '') + '>' + A.mark + '</span><span class="row-main"><span class="t-strong" style="display:block">' + label(A) + '</span><span class="t-small t-muted num" style="display:block">' + T('Available ', '可用余额 ') + money(A, A.num) + '</span></span><span class="t-small" style="color:var(--color-accent-text);font-weight:550">' + T('Change', '更改') + '</span></button></div>' +
-          '<div class="stack"><h3 class="t-small t-strong">' + T('To', '转入') + '</h3>' + group('to', holdings().filter(function (h) { return h.id !== f.from; })) + '</div>');
+          '<div class="stack"><h3 class="t-small t-strong">' + T('To', '转入') + '</h3>' + group('to', holdings().filter(function (h) { return canConvert(A, h); })) +
+          '<p class="t-small t-muted">' + ic('help', 'ico-16') + ' ' + (A.kind === 'cash' ? T('Cash converts to other currencies and to stablecoins such as USDC. To buy ETH or APT, convert to USDC first.', '现金可兑换为其他币种或 USDC 等稳定币。如需买入 ETH 或 APT，请先兑换为 USDC。') : A.stable ? T('USDC converts to any of your cash accounts and to other crypto.', 'USDC 可兑换至您的任一现金账户，也可兑换为其他加密资产。') : T(A.code + ' converts to other crypto. To move it into a cash account, convert to USDC first.', A.code + ' 可兑换为其他加密资产。如需转入现金账户，请先兑换为 USDC。')) + '</p></div>');
       foot = f.pickFrom ? '' : '<button class="btn btn-primary btn-lg" data-act="next"' + (B ? '' : ' disabled') + '>' + T('Continue', '继续') + '</button>';
     } else if (f.step === 2) {
       var pill = function (h) { return '<span class="currency-select"><span class="flag flag-sm"' + (h.mark.length > 2 ? ' style="font-size:7px"' : '') + '>' + h.mark + '</span>' + h.code + '</span>'; };
@@ -453,6 +466,92 @@
   }
   var XDEF = { usd: 25000, hkd: 100000, eur: 20000, usdc: 25000, eth: 5, apt: 500 };
 
+  // ---------- Help centre ----------
+  var TOPICS = [
+    ['file', function () { return T('Getting verified', '企业认证'); }, function () { return T('Documents, owners, review times', '文件、所有人与审核时间'); }, 6],
+    ['wallet', function () { return T('Accounts and wallets', '账户与钱包'); }, function () { return T('Account details, deposits, statements', '账户信息、充值与对账单'); }, 9],
+    ['swap', function () { return T('Sending and converting', '付款与兑换'); }, function () { return T('Fees, arrival times, approvals', '手续费、到账时间与审批'); }, 12],
+    ['card', function () { return T('Cards', '卡片'); }, function () { return T('Limits, freezing, declined payments', '限额、冻结与交易被拒'); }, 8],
+    ['earn', function () { return T('Earn and borrow', '理财与借贷'); }, function () { return T('Rates, risks, collateral health', '利率、风险与抵押健康度'); }, 7],
+    ['trade', function () { return T('Trading', '交易'); }, function () { return T('Orders, margin, market hours', '订单、保证金与交易时间'); }, 10],
+    ['users', function () { return T('Team and security', '团队与安全'); }, function () { return T('Roles, passkeys, sign-in problems', '角色、通行密钥与登录问题'); }, 11]
+  ];
+  function faqs() { return [
+    [T('What can I convert, and into what?', '我可以兑换哪些资产？'), T('You can convert between any of your cash accounts, and between cash and stablecoins such as USDC, in both directions. Crypto converts to other crypto. To move ETH or APT into a cash account, convert it to USDC first, then to cash.', '您可以在任意现金账户之间兑换，也可以在现金与 USDC 等稳定币之间双向兑换。加密资产之间可以互相兑换。如需将 ETH 或 APT 转入现金账户，请先兑换为 USDC，再兑换为现金。')],
+    [T('Why does my payment need approval?', '为什么我的付款需要审批？'), T('Your company sets approval rules in Team. A typical rule is that payments above a set amount need a second person from Finance. The review step always tells you who can approve, and they are notified straight away.', '贵公司在“团队”中设置审批规则。常见规则是超过一定金额的付款需财务团队的第二人批准。核对步骤会说明谁可以批准，系统会立即通知他们。')],
+    [T('Can I cancel or reverse a payment?', '付款可以取消或撤回吗？'), T('You can cancel a payment while it is waiting for approval or scheduled. Once a bank payment is sent, ask us to recall it and we will try, but the recipient\'s bank decides. Crypto sent to an outside address can\'t be reversed.', '等待审批或已排期的付款可以取消。银行付款发出后，您可以申请撤回，我们会尽力处理，但最终由收款银行决定。发送到外部地址的加密资产无法撤回。')],
+    [T('What happens when I freeze a card?', '冻结卡片后会怎样？'), T('New payments are declined straight away. Refunds still arrive. Nothing is cancelled, and you can unfreeze the card at any time with one tap.', '新的交易会立即被拒绝，退款仍可到账。卡片不会被注销，您可随时一键解冻。')],
+    [T('How are card payments funded?', '卡片消费从哪里扣款？'), T('Each card draws on the wallet balance chosen when it was issued. The amount is converted at the time of each payment, and you see the rate in the payment\'s detail.', '每张卡从发卡时选定的钱包余额中扣款，金额在每笔交易时兑换，您可以在交易详情中查看汇率。')],
+    [T('How long does business verification take?', '企业认证需要多长时间？'), T('Most reviews finish within a few business days once every document is in. If something is missing, we list exactly what on your verification page and email you.', '资料齐全后，大多数审核会在数个工作日内完成。如有缺失，我们会在认证页面逐项列出并发送邮件通知。')]
+  ]; }
+  function help() {
+    var topics = TOPICS.map(function (x) { return '<button class="card card-interactive topic" data-act="toast" data-msg="' + T('Topic pages follow the article template in docs/screens.md', '专题页面将沿用文档中的文章模板') + '"><span class="row-icon acc">' + ic(x[0]) + '</span><span style="min-width:0"><span class="t-strong" style="display:block">' + x[1]() + '</span><span class="t-small t-muted" style="display:block">' + x[2]() + '</span></span><span class="t-small t-muted num" style="margin-inline-start:auto;flex:none">' + x[3] + '</span></button>'; }).join('');
+    var qa = faqs().map(function (q, i) { return '<details class="faq"' + (i === 0 ? ' open' : '') + '><summary><span>' + q[0] + '</span>' + ic('chev') + '</summary><p>' + q[1] + '</p></details>'; }).join('');
+    return '<div class="help-hero"><h1 class="t-h1">' + T('How can we help?', '需要什么帮助？') + '</h1>' +
+        '<label class="search help-search">' + ic('search') + '<span class="sr">' + T('Search help', '搜索帮助') + '</span><input id="help-q" type="search" placeholder="' + T('Search, for example “payment approval”', '搜索，例如“付款审批”') + '"></label></div>' +
+      '<div class="cols cols-2-1"><div class="stack" style="gap:var(--space-6)">' +
+        '<section class="stack"><h2 class="t-h3">' + T('Browse by topic', '按主题浏览') + '</h2><div class="topic-grid">' + topics + '</div></section>' +
+        '<section class="stack"><h2 class="t-h3">' + T('Common questions', '常见问题') + '</h2><div class="card faq-list">' + qa + '</div></section>' +
+      '</div><div class="stack" style="gap:var(--space-4)">' +
+        '<section class="card card-pad stack"><div class="acct-top"><span class="row-icon acc">' + ic('chat') + '</span><div><h2 class="t-h3">' + T('Chat with us', '在线咨询') + '</h2><p class="t-small t-muted">' + T('Usually answered in under 2 minutes', '通常 2 分钟内回复') + '</p></div></div>' +
+          '<p class="t-small t-muted">' + T('Start with the assistant for instant answers. You can ask for a person at any point.', '先由智能助手即时解答，您可随时转接人工客服。') + '</p><button class="btn btn-primary" data-act="chat">' + T('Start a chat', '开始咨询') + '</button></section>' +
+        '<section class="card"><button class="row row-btn" data-act="toast" data-msg="' + T('Opens the email form with your business and user attached', '将打开邮件表单，并附上您的企业和用户信息') + '" style="border-radius:var(--radius-xl) var(--radius-xl) 0 0"><span class="row-icon">' + ic('mail') + '</span><span class="row-main"><span class="t-strong" style="display:block">' + T('Email support', '邮件支持') + '</span><span class="t-small t-muted" style="display:block">' + T('Reply within one business day', '一个工作日内回复') + '</span></span>' + ic('right', 'ico-16') + '</button>' +
+          '<button class="row row-btn" data-act="toast" data-msg="' + T('Opens the developer and partner documentation', '将打开开发者与合作伙伴文档') + '"><span class="row-icon">' + ic('book') + '</span><span class="row-main"><span class="t-strong" style="display:block">' + T('Guides', '使用指南') + '</span><span class="t-small t-muted" style="display:block">' + T('Step-by-step set-up for each feature', '各项功能的分步设置说明') + '</span></span>' + ic('right', 'ico-16') + '</button></section>' +
+        '<section class="card card-pad status-line"><span class="status-dot" aria-hidden="true"></span><div><div class="t-small t-strong">' + T('All services are working', '所有服务运行正常') + '</div><div class="t-caption t-muted">' + T('Checked 2 minutes ago', '2 分钟前检查') + '</div></div></section>' +
+      '</div></div>';
+  }
+
+  // ---------- Support chat ----------
+  var CHAT = { open: false, msgs: [], ctx: null, human: false, typing: false };
+  function chatReplies() { return {
+    where: [T('Where is my payment?', '我的付款到哪了？'), T('Your most recent payment is HK$97,344.00 to Shenzhen Brightway Components. It is waiting for one more approval from Finance. Daniel Wong and Priya Raman have been notified.', '您最近的一笔付款是向 Shenzhen Brightway Components 支付 HK$97,344.00，目前还需财务团队 1 人批准。已通知 Daniel Wong 和 Priya Raman。')],
+    failed: [T('Why did a payment fail?', '付款为什么失败？'), T('The €4,200.00 payment to Nordwind GmbH was rejected by the recipient\'s bank because the account details didn\'t match. No money left your account. Check the IBAN with Nordwind and send it again.', '向 Nordwind GmbH 支付的 €4,200.00 因账户信息不符被收款银行拒收，您的账户未被扣款。请与 Nordwind 核对 IBAN 后重新付款。')],
+    limit: [T('Change a card limit', '调整卡片限额'), T('Open Cards, choose the card, then Edit under Limits. You need the Finance or Admin role. The new limit applies to the next payment.', '打开“卡片”，选择卡片，在“限额”下点击“编辑”。需要财务或管理员角色。新限额从下一笔交易起生效。')],
+    person: [T('Talk to a person', '转人工客服'), '']
+  }; }
+  function chatView() {
+    if (!CHAT.open) return '';
+    var R = chatReplies(), bubbles = CHAT.msgs.map(function (m) {
+      if (m.who === 'sys') return '<div class="chat-sys">' + m.text() + '</div>';
+      return '<div class="chat-msg ' + m.who + '">' + (m.who !== 'me' ? '<span class="chat-from">' + (m.who === 'bot' ? T('Vectant assistant · automated', 'Vectant 智能助手 · 自动回复') : 'Jonas · ' + T('Vectant support', 'Vectant 客服')) + '</span>' : '') + '<div class="bubble">' + m.text() + '</div></div>';
+    }).join('');
+    var chips = CHAT.human ? '' : '<div class="chat-chips">' + ['where', 'failed', 'limit', 'person'].map(function (k) { return '<button class="chip-btn" data-chat="' + k + '">' + R[k][0] + '</button>'; }).join('') + '</div>';
+    return '<section class="chat" role="dialog" aria-label="' + T('Support chat', '在线客服') + '"><span class="grabber"></span>' +
+      '<header class="chat-head"><span class="row-icon acc" style="width:36px;height:36px">' + sym('chat-sym') + '</span><div class="row-main"><div class="t-strong">' + T('Vectant support', 'Vectant 客服') + '</div><div class="t-caption t-muted"><span class="status-dot" aria-hidden="true"></span> ' + (CHAT.human ? T('You\'re chatting with Jonas', '正在与 Jonas 对话') : T('Assistant now, people within 2 minutes', '智能助手在线，人工 2 分钟内接入')) + '</div></div><button class="ibtn" data-act="chat-close" aria-label="' + T('Close chat', '关闭对话') + '">' + ic('x') + '</button></header>' +
+      '<div class="chat-body" id="chat-body">' +
+        (CHAT.ctx ? '<div class="chat-ctx"><span class="row-icon neg" style="width:32px;height:32px">' + ic('x', 'ico-16') + '</span><div class="row-main"><div class="t-small t-strong">' + T('About: payment to Nordwind GmbH', '关于：向 Nordwind GmbH 的付款') + '</div><div class="t-caption t-muted num">€4,200.00 · ' + T('Failed', '失败') + ' · VT-8842-1907</div></div></div>' : '') +
+        bubbles + (CHAT.typing ? '<div class="chat-msg bot"><div class="bubble typing" aria-label="' + T('Typing', '正在输入') + '"><i></i><i></i><i></i></div></div>' : '') + '</div>' + chips +
+      '<form class="chat-input" id="chat-form"><label class="sr" for="chat-text">' + T('Message', '消息') + '</label><input id="chat-text" autocomplete="off" placeholder="' + T('Write a message', '输入消息') + '"><button class="btn btn-primary icon-btn" type="submit" aria-label="' + T('Send', '发送') + '">' + ic('up') + '</button></form>' +
+      '<p class="chat-note">' + ic('lock', 'ico-16') + T('We\'ll never ask for your password, codes or full card number.', '我们绝不会索要您的密码、验证码或完整卡号。') + '</p></section>';
+  }
+  function renderChat(keep) {
+    var el = document.getElementById('chat'); if (!el) { el = document.createElement('div'); el.id = 'chat'; document.body.appendChild(el); }
+    var v = keep && document.getElementById('chat-text') ? document.getElementById('chat-text').value : '';
+    el.innerHTML = chatView(); el.className = keep ? 'still' : '';
+    var b = document.getElementById('chat-body'); if (b) b.scrollTop = b.scrollHeight;
+    var i = document.getElementById('chat-text'); if (i) { i.value = v; }
+  }
+  function chatOpen(ctx) {
+    CHAT.open = true; CHAT.ctx = ctx || null; CHAT.human = false;
+    CHAT.msgs = [{ who: 'bot', text: function () { return ctx ? T('Hi Mei Ling. I can see the failed payment to Nordwind GmbH. Would you like to know why it failed, or talk to a person?', '美玲，您好。我看到了向 Nordwind GmbH 付款失败的记录。您想了解失败原因，还是转接人工客服？') : T('Hi Mei Ling. Ask me anything about your accounts, payments or cards, or pick a question below.', '美玲，您好。您可以询问账户、付款或卡片相关的问题，或从下方选择一个问题。'); } }];
+    renderChat();
+  }
+  function chatSay(k, free) {
+    var R = chatReplies;
+    CHAT.msgs.push({ who: 'me', text: free ? function () { return free; } : function () { return R()[k][0]; } });
+    CHAT.typing = true; renderChat(true);
+    setTimeout(function () {
+      CHAT.typing = false;
+      if (CHAT.human) CHAT.msgs.push({ who: 'agent', text: function () { return T('Thanks, I\'m looking into that now.', '好的，我这就为您查看。'); } });
+      else if (free || k === 'person') {
+        CHAT.human = true;
+        CHAT.msgs.push({ who: 'sys', text: function () { return T('Jonas from Vectant support joined. He can see this conversation.', 'Vectant 客服 Jonas 已加入，并可查看此前的对话。'); } });
+        CHAT.msgs.push({ who: 'agent', text: function () { return T('Hi Mei Ling, Jonas here. I\'ve read the conversation so you don\'t need to repeat anything. How can I help?', '美玲，您好，我是 Jonas。我已阅读之前的对话，您无需重复说明。请问需要什么帮助？'); } });
+      } else CHAT.msgs.push({ who: 'bot', text: function () { return R()[k][1]; } });
+      renderChat(true);
+    }, 900);
+  }
+
   // ---------- render ----------
   function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function renderShell() { var c = document.getElementById('content'), y = c ? c.scrollTop : 0; document.getElementById('shell').innerHTML = shell(); document.getElementById('content').scrollTop = y; renderBar(); }
@@ -469,7 +568,7 @@
       '<div class="seg"><button data-act="set-theme" data-v="light" aria-pressed="' + !isDark() + '">' + T('Light', '浅色') + '</button><button data-act="set-theme" data-v="dark" aria-pressed="' + isDark() + '">' + T('Dark', '深色') + '</button></div>' +
       '<div class="seg" title="' + T('Result of the Send flow', '付款流程的结果') + '"><button data-act="set-outcome" data-v="auto" aria-pressed="' + (S.outcome === 'auto') + '">' + T('Succeeds', '成功') + '</button><button data-act="set-outcome" data-v="failed" aria-pressed="' + (S.outcome === 'failed') + '">' + T('Fails', '失败') + '</button></div>';
   }
-  function setLang(l) { S.lang = l; root.lang = l === 'zh' ? 'zh-Hans' : 'en'; renderShell(); renderOverlay(true); }
+  function setLang(l) { S.lang = l; root.lang = l === 'zh' ? 'zh-Hans' : 'en'; renderShell(); renderOverlay(true); renderChat(true); }
   function toast(msg) {
     var w = document.getElementById('toasts'); w.innerHTML = '<span class="toast" role="status">' + msg + '</span>';
     clearTimeout(toast.t); toast.t = setTimeout(function () { w.innerHTML = ''; }, 3200);
@@ -477,14 +576,15 @@
   function go(r) { S.card = null; S.reveal = false; S.route = r; S.menu = false; S.overlay = null; try { history.replaceState(null, '', '#' + r); } catch (e) { location.hash = r; } renderShell(); renderOverlay(); document.getElementById('content').scrollTop = 0; }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-go],[data-act],[data-period],[data-to],[data-card],[data-pick]');
+    var t = e.target.closest('[data-go],[data-act],[data-period],[data-to],[data-card],[data-pick],[data-chat]');
     if (S.menu && (!t || t.dataset.act !== 'menu') && !e.target.closest('.menu')) { S.menu = false; renderShell(); }
     if (!t) return;
     if (t.dataset.go) return go(t.dataset.go);
     if (t.dataset.period) { S.period = t.dataset.period; return renderShell(); }
     if (t.dataset.to) { S.flow.to = t.dataset.to; return renderOverlay(true); }
+    if (t.dataset.chat) return chatSay(t.dataset.chat);
     if (t.dataset.card) { S.card = t.dataset.card; S.reveal = false; renderShell(); document.getElementById('content').scrollTop = 0; return; }
-    if (t.dataset.pick) { var kv = t.dataset.pick.split(':'); S.flow[kv[0]] = kv[1]; if (kv[0] === 'from' && S.overlay === 'xfer') { if (S.flow.to === kv[1]) S.flow.to = null; S.flow.amount = XDEF[kv[1]]; S.flow.pickFrom = false; } return renderOverlay(true); }
+    if (t.dataset.pick) { var kv = t.dataset.pick.split(':'); S.flow[kv[0]] = kv[1]; if (kv[0] === 'from' && S.overlay === 'xfer') { if (S.flow.to && !canConvert(hold(kv[1]), hold(S.flow.to))) S.flow.to = null; S.flow.amount = XDEF[kv[1]]; S.flow.pickFrom = false; } return renderOverlay(true); }
     var a = t.dataset.act, f = S.flow;
     if (a === 'close-bg') { if (e.target !== t) return; a = 'close'; }
     if (a === 'toast') toast(t.dataset.msg);
@@ -503,8 +603,10 @@
     else if (a === 'back') { if (f.pickFrom) f.pickFrom = false; else f.step -= 1; renderOverlay(true); }
     else if (a === 'retry') { f.step = 3; renderOverlay(true); }
     else if (a === 'issue') { S.flow = { step: 1, holder: null, type: 'virtual', fund: 'usdc', limit: 2000 }; S.overlay = 'issue'; renderOverlay(true); }
-    else if (a === 'xfer' || a === 'conv') { S.flow = { step: 1, kind: a, from: 'usd', to: a === 'conv' ? 'eth' : null, amount: 25000 }; S.overlay = 'xfer'; renderOverlay(true); }
+    else if (a === 'xfer' || a === 'conv') { S.flow = { step: 1, kind: a, from: 'usd', to: a === 'conv' ? 'usdc' : null, amount: 25000 }; S.overlay = 'xfer'; renderOverlay(true); }
     else if (a === 'pick-from') { f.pickFrom = true; renderOverlay(true); }
+    else if (a === 'chat') { var cx = t.dataset.ctx; S.overlay = null; S.flow = null; renderOverlay(); chatOpen(cx); }
+    else if (a === 'chat-close') { CHAT.open = false; renderChat(); }
     else if (a === 'cards-back') { S.card = null; S.reveal = false; renderShell(); }
     else if (a === 'reveal') { S.reveal = !S.reveal; renderShell(); if (S.reveal) toast(T('Confirmed with passkey (prototype)', '已通过通行密钥确认（原型）')); }
     else if (a === 'freeze') { var c = CARDS.filter(function (x) { return x.id === S.card; })[0]; c.frozen = !c.frozen; S.reveal = false; renderShell(); toast(c.frozen ? T('Card frozen. New payments will be declined.', '卡片已冻结，新的交易将被拒绝。') : T('Card unfrozen', '卡片已解冻')); }
@@ -517,6 +619,7 @@
     if (e.target.id === 'lim') S.flow.limit = parseFloat(e.target.value.replace(/[^0-9.]/g, '')) || 0;
     if (/^otp\d$/.test(e.target.id) && e.target.value) { var n = document.getElementById('otp' + (+e.target.id.slice(3) + 1)); if (n) n.focus(); }
   });
+  document.addEventListener('submit', function (e) { if (e.target.id !== 'chat-form') return; e.preventDefault(); var i = document.getElementById('chat-text'), v = i.value.trim().replace(/[<>&]/g, ''); if (!v) return; i.value = ''; chatSay(null, v); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.overlay) { S.overlay = null; S.flow = null; renderOverlay(); } });
   new MutationObserver(function () { renderShell(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   TABLET.addEventListener('change', function () { renderShell(); });
@@ -524,10 +627,11 @@
 
   var h = location.hash.slice(1);
   if (h === 'send') { S.flow = { step: 1, to: null, amount: 12480 }; S.overlay = 'flow'; }
-  else if (h === 'convert') { S.flow = { step: 1, kind: 'conv', from: 'usd', to: 'eth', amount: 25000 }; S.overlay = 'xfer'; }
+  else if (h === 'convert') { S.flow = { step: 1, kind: 'conv', from: 'usd', to: 'usdc', amount: 25000 }; S.overlay = 'xfer'; }
   else if (h === 'transfer') { S.flow = { step: 1, kind: 'xfer', from: 'usd', to: null, amount: 25000 }; S.overlay = 'xfer'; }
   else if (h === 'issue-card') { S.route = 'cards'; S.flow = { step: 1, holder: null, type: 'virtual', fund: 'usdc', limit: 2000 }; S.overlay = 'issue'; }
+  else if (h === 'chat') { S.route = 'help'; setTimeout(function () { chatOpen(); }, 0); }
   else if (h) S.route = h;
   renderShell(); renderOverlay(!!S.overlay);
-  window.__vt = { S: S, renderOverlay: renderOverlay, renderShell: renderShell, setLang: setLang };   // for screenshots and debugging
+  window.__vt = { CHAT: CHAT, chatOpen: chatOpen, chatSay: chatSay, S: S, renderOverlay: renderOverlay, renderShell: renderShell, setLang: setLang };   // for screenshots and debugging
 })();

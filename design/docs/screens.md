@@ -1,6 +1,6 @@
 # Screens and flows
 
-Open `screens/index.html`. It is one responsive, clickable prototype, not a set of static pictures: resize the window to see desktop (1440), tablet and mobile (390). The Preview control switches language (English, Simplified Chinese), theme (light, dark) and whether the Send flow succeeds or fails. Deep links: `#home`, `#accounts`, `#cards`, `#send`, `#transfer`, `#issue-card`.
+Open `screens/index.html`. It is one responsive, clickable prototype, not a set of static pictures: resize the window to see desktop (1440), tablet and mobile (390). The Preview control switches language (English, Simplified Chinese), theme (light, dark) and whether the Send flow succeeds or fails. Deep links: `#home`, `#accounts`, `#cards`, `#help`, `#chat`, `#send`, `#transfer`, `#convert`, `#issue-card`.
 
 All data is sample data. `screens/app.js` is plain JavaScript written to show layout, copy and behaviour. Do not port it; rebuild each piece in React on Radix using the notes below.
 
@@ -17,6 +17,7 @@ All data is sample data. `screens/app.js` is plain JavaScript written to show la
 | 5.5 | Transfer and Convert between own cash accounts and crypto wallets | Designed |
 | 5.5 | Receive, Scan to pay, Add recipient | To do |
 | 5.7 | Cards: list, card detail, issue a card | Designed (light and dark) |
+| New | Help centre with FAQ, and support chat (asked for by the founder, not in the brief) | Designed |
 | 5.1, 5.13 | Sign-in and onboarding, state patterns | To do |
 
 Anything marked "to do" shows a toast in the prototype that says so.
@@ -70,6 +71,17 @@ Desktop: a 520 px panel centred over the current page with a dimmed overlay. Mob
 
 Both launcher entries open the same three-step flow for moving value between anything the business holds: cash accounts and crypto wallet balances (ETH and USDC on Ethereum, APT on Aptos). Only the title and the button verb differ. Convert opens with a destination already chosen. Deep links: `#transfer`, `#convert`.
 
+**Conversion rules (from the founder, 13 Dec 2026).** `canConvert` in `screens/app.js` is the reference.
+
+| From | To | Allowed |
+|---|---|---|
+| Cash | Cash in another currency | Yes. It settles over stablecoin rails in the background. The interface never mentions this: the user sees one rate and one fee |
+| Cash | Stablecoin (USDC), and back | Yes, for every currency the business has a virtual account in |
+| Crypto | Crypto (including stablecoins) | Yes |
+| Cash | Other crypto (ETH, APT), and back | Not directly. The destination is hidden, and a one-line hint under the list says to convert to USDC first |
+
+Destinations that are not allowed are hidden, not disabled, in line with the navigation rule. The hint under the To list changes with the source so the user always knows why something is missing.
+
 1. **From and to.** From is a single row showing the current source and its available balance, with Change, which swaps the step for a full list. To is a radio list grouped under "Cash accounts" and "Crypto wallets". Each row shows the name or ticker and, on the second line, the wallet and the balance. Holdings with a zero balance are left out of From. The holding chosen in From is removed from To.
 2. **Amount.** The same linked amount inputs as Send. Decimal places follow the asset: 2 for currencies, USDC and APT, 4 for ETH (up to 8 when typed). The rate line always quotes the dearer unit first so the figure is readable ("1 ETH = US$2,857.21", never "1 USD = 0.00035 ETH"). The quote lists the conversion fee with its percentage, a network fee line that says there is none because the funds stay inside Vectant (shown only when crypto is involved), and arrival. For ETH and APT the expiry reads "Price held for 24 s"; for currencies and USDC it reads "Rate held".
 3. **Review.** One sentence, then price or rate, fee in the source asset, and both balances after the move. When either side is ETH or APT, an amber alert explains that the price moves: buying says the value will rise and fall and can be converted back at the price then; selling says buying back later may cost more or less. USDC does not show this alert. An info alert states that moving money between own accounts and wallets needs no approval, so there is no "confirm it's you" step.
@@ -77,6 +89,29 @@ Both launcher entries open the same three-step flow for moving value between any
 Result: the rising-bars success mark, the amount that arrived, both new balances, the price obtained, and "Make another" beside Done.
 
 This flow never leaves Vectant, so it is not the irreversible on-chain send. Sending crypto to an outside address is a variant of Send (Wallet address tab) and carries the network and irreversibility warnings; that variant is still to design.
+
+## Help centre
+
+Reached from the question-mark button in the top bar, from the workspace menu, and from the More sheet on mobile. It is not a main navigation item.
+
+- **Search** first: a 48 px field under the title. Results replace the page content as the user types (article titles with the matching line); the empty result state offers chat.
+- **Browse by topic:** seven cards that mirror the product areas, each with an icon, a one-line scope and an article count. Auto-fill grid, minimum 260 px.
+- **Common questions:** an accordion (Radix `Accordion`, single item open at a time, first one open by default). The chevron rotates over `duration-base`. Answers stay under 68 characters wide.
+- **Side column (stacks under the content below 1280):** Chat with us (the one primary button on the page), Email support and Guides as rows, and a service status line with a green dot plus words.
+- **Article template (not drawn):** breadcrumb back to the topic, `h1` title, body at reading width (640), a "Was this helpful?" row, and the same Chat card at the end.
+- The FAQ answers in the prototype are placeholder copy written to fit the design. Times and terms must be replaced with the real ones.
+
+## Support chat
+
+- **Desktop:** a 384 px floating panel anchored to the bottom corner, non-modal, so the user can keep working and look things up while chatting. It stays open across pages. **Mobile:** a full-height sheet.
+- **Header:** symbol, "Vectant support", and one status line that always says who is answering: the assistant now, or the named person.
+- **Who is speaking is never ambiguous.** Each incoming message is labelled "Vectant assistant · automated" or with the agent's name. The assistant uses a neutral bubble, a person uses the cobalt-tinted bubble, the user's own messages are solid cobalt and end-aligned. A centred system line marks the hand-over ("Jonas from Vectant support joined. He can see this conversation.").
+- **Suggested questions** sit above the input as chips while the assistant is answering, and always include "Talk to a person". They disappear once a person joins.
+- **Context.** When chat is opened from a specific item (for example "Get help with this payment" on a failed payment), a context card for that item is pinned at the top of the conversation and sent along, so nobody has to ask for a reference number.
+- **Input:** a single line that grows to four lines, send button, Enter sends. On mobile the input is 16 px to stop iOS zooming.
+- **Safety line** under the input: "We'll never ask for your password, codes or full card number." Card numbers typed into chat should be masked before sending.
+- Typing indicator: three dots, static under reduced motion. New messages scroll into view unless the user has scrolled up.
+- The replies in the prototype are scripted samples.
 
 ## Cards
 
