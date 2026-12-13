@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Notifications",
+  "markAll": "Mark all as read",
+  "unread": "Unread:",
+  "emptyTitle": "You're all caught up",
+  "emptyBody": "Approvals, payments and alerts will show up here.",
+  "settings": "Notification settings"
+}

@@ -1,5 +1,8 @@
-import { SectionPlaceholder } from "@/features/shell/section-placeholder";
+import type { Metadata } from "next";
+import { SettingsPage } from "@/features/settings/settings-page";
+
+export const metadata: Metadata = { title: "Settings" };
 
 export default function Page() {
-  return <SectionPlaceholder section="settings" />;
+  return <SettingsPage />;
 }

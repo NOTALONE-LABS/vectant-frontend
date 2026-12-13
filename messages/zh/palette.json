@@ -1,1 +1,26 @@
-{}
+{
+  "title": "搜索或跳转",
+  "placeholder": "搜索、跳转页面或开始操作",
+  "empty": "没有与“{query}”匹配的结果。请尝试页面名称、操作或收款人。",
+  "groups": {
+    "actions": "操作",
+    "recipients": "向收款人付款",
+    "goTo": "前往",
+    "preferences": "偏好设置"
+  },
+  "addRecipient": "添加收款人",
+  "invite": "邀请成员加入团队",
+  "chat": "联系客服",
+  "approvals": "审批",
+  "language": "切换语言",
+  "theme": "切换主题",
+  "sendTo": "付款给 {name}",
+  "keywords": {
+    "send": "pay payment transfer wire 付款 转账 汇款",
+    "convert": "exchange fx swap 兑换 换汇",
+    "receive": "deposit account details address 收款 存款 地址",
+    "help": "support question problem 客服 帮助"
+  },
+  "footerMove": "↑ ↓ 移动",
+  "footerRun": "Enter 打开"
+}

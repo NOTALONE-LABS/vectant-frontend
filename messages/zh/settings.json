@@ -1,1 +1,192 @@
-{}
+{
+  "title": "设置",
+  "sections": {
+    "business": {
+      "title": "企业资料",
+      "body": "公司信息与认证文件"
+    },
+    "security": {
+      "title": "安全",
+      "body": "通行密钥、两步验证、钱包和设备"
+    },
+    "notifications": {
+      "title": "通知",
+      "body": "通知哪些事项，以及通过什么方式"
+    },
+    "preferences": {
+      "title": "偏好设置",
+      "body": "语言、主题、币种和时区"
+    }
+  },
+  "business": {
+    "details": "公司信息",
+    "edit": "编辑信息",
+    "verified": "已认证",
+    "verification": {
+      "approved": "已认证",
+      "in_review": "审核中",
+      "action_required": "需要处理",
+      "rejected": "未通过",
+      "not_started": "未认证"
+    },
+    "legalName": "法定名称",
+    "tradingName": "经营名称",
+    "registrationNumber": "注册编号",
+    "country": "注册地",
+    "incorporatedOn": "成立日期",
+    "industry": "行业",
+    "address": "注册地址",
+    "addressHint": "更改地址后，可能需要重新提交地址证明。",
+    "website": "网站",
+    "email": "联系邮箱",
+    "emailError": "请输入有效的邮箱地址，例如 name@company.com。",
+    "phone": "电话",
+    "lockedNote": "法定名称、注册编号和注册地来自公司注册处。如需更改，请联系客服。",
+    "saved": "公司信息已保存",
+    "documents": "文件",
+    "neededTitle": "{count, plural, other {我们需要您提供 # 份文件}}",
+    "neededBody": "请在下方上传。在此之前，部分限额会保持较低。审核通常需要一个工作日。",
+    "status": {
+      "verified": "已认证",
+      "in_review": "审核中",
+      "needed": "待提交"
+    },
+    "upload": "上传",
+    "uploaded": "已上传{name}。我们将在一个工作日内完成审核。",
+    "uploadedOn": "{file} · {date} 上传",
+    "tooBig": "文件超过 10 MB。请上传更小的 PDF、JPG 或 PNG 文件。"
+  },
+  "security": {
+    "passkeys": "通行密钥",
+    "passkeysBody": "使用指纹、面容或设备 PIN 登录和确认付款。无需记忆，也不怕钓鱼。",
+    "addPasskey": "添加通行密钥",
+    "addPasskeyBody": "您的设备会要求您用指纹、面容或 PIN 确认。",
+    "passkeyName": "名称",
+    "passkeyNameHint": "方便区分不同的通行密钥，例如“工作电脑”。",
+    "createPasskey": "创建通行密钥",
+    "passkeyAdded": "已添加通行密钥 {name}",
+    "added": "{date} 添加",
+    "lastUsed": "最近使用：{when}",
+    "remove": "移除",
+    "removePasskey": "移除通行密钥",
+    "removePasskeyBody": "之后将无法再使用 {name} 登录。",
+    "passkeyRemoved": "已移除通行密钥 {name}",
+    "lastMethod": "请至少保留一种登录方式。请先添加另一个通行密钥或开启身份验证器应用。",
+    "twoStep": "两步验证",
+    "twoStepBody": "在新设备登录，或在不使用通行密钥确认敏感操作时，进行第二次验证。",
+    "methods": {
+      "app": "身份验证器应用",
+      "sms": "短信"
+    },
+    "appHint": "来自 Google Authenticator、1Password 等应用的 6 位验证码。",
+    "smsHint": "验证码将发送至 {phone}。安全性低于验证器应用。",
+    "twoStepOn": "已开启{method}",
+    "twoStepOff": "已关闭{method}",
+    "turnOff": "关闭{method}",
+    "turnOffBody": "如果他人得知您的密码或邮箱，您的账户将更容易被登录。",
+    "turnOffAction": "关闭",
+    "wallets": "钱包",
+    "walletsBody": "您的加密钱包在注册时已自动创建。只有您的企业持有密钥，请将每个钱包备份到安全的地方。",
+    "backUp": "备份钱包",
+    "backedUpOn": "{date} 已备份",
+    "notBackedUp": "未备份",
+    "backupTitle": "备份 {chain} 钱包",
+    "backupWarningTitle": "Vectant 无法为您恢复此钱包。",
+    "backupWarningBody": "如果您丢失了所有设备和备份，任何人（包括我们）都无法取回此钱包中的资金。",
+    "backupPoint1": "备份在存储前，会在本设备上用您的通行密钥加密。",
+    "backupPoint2": "Vectant 的任何人都不会向您索要备份。",
+    "backupPoint3": "添加或更换通行密钥后，请重新备份。",
+    "backupSave": "保存加密备份",
+    "backupDone": "备份已保存",
+    "backupDoneBody": "您可以在新设备上用通行密钥恢复 {chain} 钱包。",
+    "sessions": "已登录的设备",
+    "thisDevice": "本设备",
+    "current": "当前",
+    "active": "{when} 活跃",
+    "signOut": "退出登录",
+    "signedOut": "已退出 {device}",
+    "signOutOthers": "退出所有其他设备",
+    "signOutOthersBody": "{count, plural, other {其他 # 台设备需要重新登录。}}",
+    "signedOutOthers": "已退出所有其他设备"
+  },
+  "notifications": {
+    "intro": "选择要接收哪些通知以及接收方式。更改会立即保存。",
+    "event": "事项",
+    "saved": "通知设置已保存",
+    "locked": "始终开启",
+    "lockedBody": "始终开启，以便您第一时间了解新的登录和安全变更。",
+    "channels": {
+      "app": "应用内",
+      "email": "邮件",
+      "push": "手机"
+    },
+    "events": {
+      "approvals": {
+        "title": "审批",
+        "body": "有付款等待您审批"
+      },
+      "payments_sent": {
+        "title": "已发出的付款",
+        "body": "您发出的款项已到账"
+      },
+      "payments_received": {
+        "title": "收到款项",
+        "body": "有资金存入您的账户"
+      },
+      "payments_failed": {
+        "title": "付款失败",
+        "body": "一笔付款未能完成"
+      },
+      "card_spend": {
+        "title": "卡片消费",
+        "body": "您持有卡片的每笔消费"
+      },
+      "card_declined": {
+        "title": "卡片付款被拒",
+        "body": "卡片付款被拒及原因"
+      },
+      "loan_health": {
+        "title": "贷款健康度",
+        "body": "贷款接近上限"
+      },
+      "team": {
+        "title": "团队变动",
+        "body": "有人加入、离开或更换角色"
+      },
+      "security": {
+        "title": "安全提醒",
+        "body": "新的登录和安全变更"
+      }
+    }
+  },
+  "preferences": {
+    "language": "语言",
+    "languageHint": "用于应用界面和我们发送的邮件。",
+    "theme": "主题",
+    "themeHint": "“跟随系统”会与设备保持一致。",
+    "themes": {
+      "light": "浅色",
+      "dark": "深色",
+      "system": "跟随系统"
+    },
+    "currency": "报告币种",
+    "currencyHint": "跨币种的合计和对账单将以此币种显示。",
+    "timeZone": "时区",
+    "timeZoneHint": "用于对账单、截止时间和定时付款。",
+    "saved": "偏好设置已保存",
+    "zones": {
+      "Asia_Hong_Kong": "中国香港（GMT+8）",
+      "Asia_Singapore": "新加坡（GMT+8）",
+      "Asia_Shanghai": "上海（GMT+8）",
+      "Europe_London": "伦敦（GMT+0）",
+      "Europe_Berlin": "柏林（GMT+1）",
+      "America_New_York": "纽约（GMT−5）",
+      "UTC": "协调世界时（UTC）"
+    }
+  },
+  "workspace": {
+    "switched": "已切换到 {name}",
+    "businesses": "您的企业",
+    "current": "当前企业"
+  }
+}

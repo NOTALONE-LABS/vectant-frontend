@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useTranslations } from "use-intl";
 import { IconButton } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/primitives";
-import { toast } from "@/components/ui/toast";
+import { NotificationsPanel } from "@/features/notifications/notifications-panel";
+import { openPalette } from "@/features/palette/store";
 import { useMe } from "@/lib/api/queries";
 import { useLocalePath } from "@/lib/i18n/navigation";
 import { initials } from "@/lib/utils";
@@ -17,7 +18,6 @@ export function Topbar() {
   const href = useLocalePath();
   const { data: me } = useMe();
   const { toggleCollapsed } = useShell();
-  const soon = () => toast(t("common.comingSoon"));
   const unread = me?.counts.notificationsUnread ?? 0;
 
   return (
@@ -37,7 +37,7 @@ export function Topbar() {
       </IconButton>
 
       <button
-        onClick={soon}
+        onClick={openPalette}
         className="hidden h-[36px] max-w-[400px] flex-1 cursor-text items-center gap-2 rounded-md border border-border bg-surface px-3 text-start text-text-muted md:flex"
       >
         <Search className="size-4" strokeWidth={1.5} aria-hidden="true" />
@@ -46,7 +46,7 @@ export function Topbar() {
       </button>
 
       <div className="ms-auto flex items-center gap-1">
-        <IconButton aria-label={t("shell.search")} onClick={soon} className="md:!hidden">
+        <IconButton aria-label={t("shell.search")} onClick={openPalette} className="md:!hidden">
           <Search strokeWidth={1.5} />
         </IconButton>
         <Link
@@ -57,10 +57,12 @@ export function Topbar() {
         >
           <CircleHelp className="size-5" strokeWidth={1.5} />
         </Link>
-        <IconButton aria-label={t("shell.notifications", { count: unread })} onClick={soon}>
-          <Bell strokeWidth={1.5} />
-          {unread > 0 && <span className="absolute end-[9px] top-[9px] size-2 rounded-full bg-accent shadow-[0_0_0_2px_var(--color-background)]" />}
-        </IconButton>
+        <NotificationsPanel>
+          <IconButton aria-label={t("shell.notifications", { count: unread })}>
+            <Bell strokeWidth={1.5} />
+            {unread > 0 && <span className="absolute end-[9px] top-[9px] size-2 rounded-full bg-accent shadow-[0_0_0_2px_var(--color-background)]" />}
+          </IconButton>
+        </NotificationsPanel>
       </div>
     </header>
   );
